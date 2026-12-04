@@ -1,5 +1,7 @@
 # Dual-Objective Screen Bench
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24836227.svg)](https://doi.org/10.5281/zenodo.24836227)
+
 **Practical Limits of Training-Free Model Combination for Small-Budget Dual-Objective Protein Screening**
 
 [License: MIT (Code)](LICENSE)
@@ -132,7 +134,7 @@ conda activate screen-bench
 
 ### 2. Download and verify the 5-model score matrix
 
-Download `dual-objective-benchmark-v1.0.tar.gz` from the [GitHub v1.0.0 Release Assets](https://github.com/ZhaoZixian118/dual-objective-screen-bench/releases) or from Zenodo (`[Zenodo DOI]`), extract it into `release/benchmark/`, and verify checksums:
+Download `dual-objective-benchmark-v1.0.tar.gz` from the [GitHub v1.0.0 Release Assets](https://github.com/ZhaoZixian118/dual-objective-screen-bench/releases) or from Zenodo (DOI: 10.5281/zenodo.24836227), extract it into `release/benchmark/`, and verify checksums:
 
 ```bash
 tar -xzf dual-objective-benchmark-v1.0.tar.gz -C release/benchmark/
@@ -177,6 +179,6 @@ If you use this benchmark, score matrix, or evaluation pipeline, please cite:
   title   = {Practical Limits of Training-Free Model Combination for Small-Budget Dual-Objective Protein Screening},
   author  = {Zhao, Zixian},
   year    = {2026},
-  note    = {Code and benchmark archived at https://github.com/ZhaoZixian118/dual-objective-screen-bench and Zenodo DOI: [Zenodo DOI]}
+  note    = {Code and benchmark archived at https://github.com/ZhaoZixian118/dual-objective-screen-bench and Zenodo DOI: 10.5281/zenodo.24836227}
 }
 ```

@@ -3,8 +3,7 @@ message: "If you use this benchmark, score matrix, or analysis code, please cite
 title: "Dual-Objective Screen Bench: Practical Limits of Training-Free Model Combination for Small-Budget Dual-Objective Protein Screening"
 version: "1.0.0"
 date-released: "2026-12-04"
-# Reserved Zenodo DOI: uncomment and fill after pressing "Reserve DOI"
-# doi: "10.5281/zenodo.XXXXXXX"
+doi: "10.5281/zenodo.24836227"
 authors:
   - family-names: "Zhao"
     given-names: "Zixian"
