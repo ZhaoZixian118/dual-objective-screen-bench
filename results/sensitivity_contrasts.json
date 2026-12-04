@@ -1,0 +1,51 @@
+{
+ "P70": {
+  "estimate": -0.0352328431372549,
+  "t": -2.1253130016457873,
+  "p_wild": 0.0617,
+  "ci_low": -0.065257,
+  "ci_high": -0.003983,
+  "n_clusters": 8.0,
+  "n_genes": 24.0
+ },
+ "P80": {
+  "estimate": -0.017463235294117637,
+  "t": -1.3114715588033252,
+  "p_wild": 0.244,
+  "ci_low": -0.041667,
+  "ci_high": 0.005208,
+  "n_clusters": 8.0,
+  "n_genes": 24.0
+ },
+ "P90": {
+  "estimate": -0.012561274509803919,
+  "t": -1.215916143014216,
+  "p_wild": 0.2419,
+  "ci_low": -0.03125,
+  "ci_high": 0.008272,
+  "n_clusters": 8.0,
+  "n_genes": 24.0
+ },
+ "convergence_check": {
+  "p_at_B1000": 0.243,
+  "p_at_B5000": 0.2446,
+  "p_at_B20000": 0.2446,
+  "note": "p \u5df2\u6536\u655b\uff1b\u65e9\u671f 0.5132 \u662f bootstrap \u96f6\u5047\u8bbe\u4e2d\u5fc3\u5316 bug \u9020\u6210\u7684\uff0c\u975e\u8499\u7279\u5361\u6d1b\u566a\u58f0"
+ },
+ "note": "PREREG \u00a77b \u7684 P70/80/90 \u654f\u611f\u6027\u626b\u63cf\uff0c\u4e3b\u5bf9\u6bd4 C2 vs S_act\uff0cB=24\uff0cesm2_650m \u00d7 thermompnn",
+ "C4_sensitivity": {
+  "P70": {
+   "estimate": 0.02237,
+   "p_wild": 0.2674
+  },
+  "P80": {
+   "estimate": 0.02604,
+   "p_wild": 0.0082
+  },
+  "P90": {
+   "estimate": -0.00521,
+   "p_wild": 0.704
+  },
+  "note": "C4 \u7684\u663e\u8457\u6027\u53ea\u5728 P80 \u4e00\u6863\u51fa\u73b0\uff1bP70 \u4e0d\u663e\u8457\u3001P90 \u7b26\u53f7\u7ffb\u8d1f\u3002\u6309 PREREG \u00a77b(c)\uff0c\u4e09\u6863\u5e76\u5217\u5448\u73b0\u3002"
+ }
+}

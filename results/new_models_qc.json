@@ -1,0 +1,390 @@
+{
+ "saprot_650m": {
+  "ARAF": {
+   "n": 4999,
+   "n_esm": 4999,
+   "n_common": 4999,
+   "finite": true,
+   "rho_esm2": 0.39285220942399623,
+   "rho_abundance": 0.12455070605957928
+  },
+  "BRAF": {
+   "n": 12895,
+   "n_esm": 12895,
+   "n_common": 12895,
+   "finite": true,
+   "rho_esm2": 0.5238309964426805,
+   "rho_abundance": 0.26058461034659314
+  },
+  "CYP2C9": {
+   "n": 4421,
+   "n_esm": 4421,
+   "n_common": 4421,
+   "finite": true,
+   "rho_esm2": 0.6416080691204368,
+   "rho_abundance": 0.37816165398368945
+  },
+  "EGFR": {
+   "n": 8468,
+   "n_esm": 8469,
+   "n_common": 8468,
+   "finite": true,
+   "rho_esm2": 0.5575296497083236,
+   "rho_abundance": 0.34603620237493177
+  },
+  "ERBB2": {
+   "n": 8751,
+   "n_esm": 8753,
+   "n_common": 8751,
+   "finite": true,
+   "rho_esm2": 0.5462036363194385,
+   "rho_abundance": 0.3470778021115761
+  },
+  "G6PD": {
+   "n": 8217,
+   "n_esm": 8217,
+   "n_common": 8217,
+   "finite": true,
+   "rho_esm2": 0.5224014983475684,
+   "rho_abundance": 0.14834781493539095
+  },
+  "GCK": {
+   "n": 8255,
+   "n_esm": 8255,
+   "n_common": 8255,
+   "finite": true,
+   "rho_esm2": 0.5002659881147989,
+   "rho_abundance": 0.20832777300390187
+  },
+  "GRB2": {
+   "n": 4070,
+   "n_esm": 4070,
+   "n_common": 4070,
+   "finite": true,
+   "rho_esm2": 0.4507801715690879,
+   "rho_abundance": 0.2184403259924577
+  },
+  "KRAS": {
+   "n": 3511,
+   "n_esm": 3511,
+   "n_common": 3511,
+   "finite": true,
+   "rho_esm2": 0.34638836945933127,
+   "rho_abundance": 0.05856522099063439
+  },
+  "KSR1": {
+   "n": 12830,
+   "n_esm": 12830,
+   "n_common": 12830,
+   "finite": true,
+   "rho_esm2": 0.6073328126076664,
+   "rho_abundance": 0.2712423734052657
+  },
+  "KSR2": {
+   "n": 8645,
+   "n_esm": 8646,
+   "n_common": 8645,
+   "finite": true,
+   "rho_esm2": 0.6826963854439614,
+   "rho_abundance": 0.3021486387234125
+  },
+  "MAP2K1": {
+   "n": 7118,
+   "n_esm": 7118,
+   "n_common": 7117,
+   "finite": true,
+   "rho_esm2": 0.5982079896358973,
+   "rho_abundance": 0.12419161662615431
+  },
+  "MAP2K2": {
+   "n": 7328,
+   "n_esm": 7328,
+   "n_common": 7328,
+   "finite": true,
+   "rho_esm2": 0.615355264268269,
+   "rho_abundance": 0.24131775170411915
+  },
+  "MET": {
+   "n": 7530,
+   "n_esm": 7531,
+   "n_common": 7530,
+   "finite": true,
+   "rho_esm2": 0.7439661527460557,
+   "rho_abundance": -0.04492537425846695
+  },
+  "MRAS": {
+   "n": 3839,
+   "n_esm": 3839,
+   "n_common": 3839,
+   "finite": true,
+   "rho_esm2": 0.6201717469065924,
+   "rho_abundance": 0.2958730012836904
+  },
+  "NUDT15": {
+   "n": 2844,
+   "n_esm": 2844,
+   "n_common": 2844,
+   "finite": true,
+   "rho_esm2": 0.48784137097730257,
+   "rho_abundance": 0.26205843207355456
+  },
+  "PRKN": {
+   "n": 8747,
+   "n_esm": 8747,
+   "n_common": 8747,
+   "finite": true,
+   "rho_esm2": 0.4595816786315941,
+   "rho_abundance": 0.1441391695357111
+  },
+  "PTEN": {
+   "n": 3927,
+   "n_esm": 3927,
+   "n_common": 3927,
+   "finite": true,
+   "rho_esm2": 0.4323409844369874,
+   "rho_abundance": 0.28376367296802685
+  },
+  "PTPN11": {
+   "n": 10440,
+   "n_esm": 10440,
+   "n_common": 10439,
+   "finite": true,
+   "rho_esm2": 0.5692120944549912,
+   "rho_abundance": 0.14069285012170385
+  },
+  "RAF1": {
+   "n": 11775,
+   "n_esm": 11775,
+   "n_common": 11775,
+   "finite": true,
+   "rho_esm2": 0.5807245253304182,
+   "rho_abundance": 0.4134739486614895
+  },
+  "RET": {
+   "n": 8548,
+   "n_esm": 8549,
+   "n_common": 8548,
+   "finite": true,
+   "rho_esm2": 0.7350809286418322,
+   "rho_abundance": 0.08140966258153044
+  },
+  "SOS1": {
+   "n": 7535,
+   "n_esm": 7535,
+   "n_common": 7535,
+   "finite": true,
+   "rho_esm2": 0.4004356210268555,
+   "rho_abundance": 0.1639255673324178
+  },
+  "SOS2": {
+   "n": 7587,
+   "n_esm": 7587,
+   "n_common": 7587,
+   "finite": true,
+   "rho_esm2": 0.37335139898435826,
+   "rho_abundance": 0.09419639256319534
+  },
+  "VKORC1": {
+   "n": 727,
+   "n_esm": 727,
+   "n_common": 727,
+   "finite": true,
+   "rho_esm2": 0.38198438207400964,
+   "rho_abundance": 0.25310252460431604
+  }
+ },
+ "esmif1": {
+  "ARAF": {
+   "n": 4999,
+   "n_esm": 4999,
+   "n_common": 4999,
+   "finite": true,
+   "rho_esm2": 0.5937604007545351,
+   "rho_abundance": 0.24969892112723077
+  },
+  "BRAF": {
+   "n": 12895,
+   "n_esm": 12895,
+   "n_common": 12895,
+   "finite": true,
+   "rho_esm2": 0.41669902646580437,
+   "rho_abundance": 0.014753082788141055
+  },
+  "CYP2C9": {
+   "n": 4421,
+   "n_esm": 4421,
+   "n_common": 4421,
+   "finite": true,
+   "rho_esm2": 0.694757094568116,
+   "rho_abundance": 0.5824003552821331
+  },
+  "EGFR": {
+   "n": 8468,
+   "n_esm": 8469,
+   "n_common": 8468,
+   "finite": true,
+   "rho_esm2": 0.035220190887639405,
+   "rho_abundance": -0.046724737142883645
+  },
+  "ERBB2": {
+   "n": 8751,
+   "n_esm": 8753,
+   "n_common": 8751,
+   "finite": true,
+   "rho_esm2": 0.11949261872891218,
+   "rho_abundance": 0.039094636830861854
+  },
+  "G6PD": {
+   "n": 8217,
+   "n_esm": 8217,
+   "n_common": 8217,
+   "finite": true,
+   "rho_esm2": 0.4766242987764186,
+   "rho_abundance": 0.46041969117219805
+  },
+  "GCK": {
+   "n": 8255,
+   "n_esm": 8255,
+   "n_common": 8255,
+   "finite": true,
+   "rho_esm2": 0.6223835763224048,
+   "rho_abundance": 0.38630599755377465
+  },
+  "GRB2": {
+   "n": 4070,
+   "n_esm": 4070,
+   "n_common": 4070,
+   "finite": true,
+   "rho_esm2": 0.6083965349479842,
+   "rho_abundance": 0.36258012045915017
+  },
+  "KRAS": {
+   "n": 3511,
+   "n_esm": 3511,
+   "n_common": 3511,
+   "finite": true,
+   "rho_esm2": 0.7669743307199266,
+   "rho_abundance": 0.3748669772573002
+  },
+  "KSR1": {
+   "n": 12830,
+   "n_esm": 12830,
+   "n_common": 12830,
+   "finite": true,
+   "rho_esm2": 0.20967566237649235,
+   "rho_abundance": 0.09666409785046577
+  },
+  "KSR2": {
+   "n": 8645,
+   "n_esm": 8646,
+   "n_common": 8645,
+   "finite": true,
+   "rho_esm2": 0.10955292786966855,
+   "rho_abundance": 0.004513809246745068
+  },
+  "MAP2K1": {
+   "n": 7118,
+   "n_esm": 7118,
+   "n_common": 7117,
+   "finite": true,
+   "rho_esm2": 0.6327798226223472,
+   "rho_abundance": 0.16944116812352475
+  },
+  "MAP2K2": {
+   "n": 7328,
+   "n_esm": 7328,
+   "n_common": 7328,
+   "finite": true,
+   "rho_esm2": 0.6465811303135358,
+   "rho_abundance": 0.32337038962539455
+  },
+  "MET": {
+   "n": 7530,
+   "n_esm": 7531,
+   "n_common": 7530,
+   "finite": true,
+   "rho_esm2": 0.059594500563975424,
+   "rho_abundance": 0.0629998775086966
+  },
+  "MRAS": {
+   "n": 3839,
+   "n_esm": 3839,
+   "n_common": 3839,
+   "finite": true,
+   "rho_esm2": 0.7641928090305782,
+   "rho_abundance": 0.4668041395524354
+  },
+  "NUDT15": {
+   "n": 2844,
+   "n_esm": 2844,
+   "n_common": 2844,
+   "finite": true,
+   "rho_esm2": 0.36454938296654005,
+   "rho_abundance": 0.5594542434435374
+  },
+  "PRKN": {
+   "n": 8747,
+   "n_esm": 8747,
+   "n_common": 8747,
+   "finite": true,
+   "rho_esm2": 0.5544415252131047,
+   "rho_abundance": 0.4563417549631865
+  },
+  "PTEN": {
+   "n": 3927,
+   "n_esm": 3927,
+   "n_common": 3927,
+   "finite": true,
+   "rho_esm2": 0.6411883673916924,
+   "rho_abundance": 0.503073887582002
+  },
+  "PTPN11": {
+   "n": 10440,
+   "n_esm": 10440,
+   "n_common": 10439,
+   "finite": true,
+   "rho_esm2": 0.7112294268817378,
+   "rho_abundance": 0.15833846154530418
+  },
+  "RAF1": {
+   "n": 11775,
+   "n_esm": 11775,
+   "n_common": 11775,
+   "finite": true,
+   "rho_esm2": 0.6374256302082978,
+   "rho_abundance": 0.4680331420242162
+  },
+  "RET": {
+   "n": 8548,
+   "n_esm": 8549,
+   "n_common": 8548,
+   "finite": true,
+   "rho_esm2": 0.0929270799265914,
+   "rho_abundance": -0.00022293463511347547
+  },
+  "SOS1": {
+   "n": 7535,
+   "n_esm": 7535,
+   "n_common": 7535,
+   "finite": true,
+   "rho_esm2": 0.09995768175710251,
+   "rho_abundance": -0.023347835980231133
+  },
+  "SOS2": {
+   "n": 7587,
+   "n_esm": 7587,
+   "n_common": 7587,
+   "finite": true,
+   "rho_esm2": 0.12279644249123767,
+   "rho_abundance": 0.04546289181624697
+  },
+  "VKORC1": {
+   "n": 727,
+   "n_esm": 727,
+   "n_common": 727,
+   "finite": true,
+   "rho_esm2": 0.6556694745492302,
+   "rho_abundance": 0.557359387962286
+  }
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "meta": {
+  "quantity": "mean ESM-2-only minus ThermoMPNN-only top-12 dual-positive rate, 14-cluster weighting",
+  "definition": "Per protein, the top-12 ESM-2 pool excluding the top-12 ThermoMPNN pool vs the reverse; dual-positive rate = fraction at P80 on both observed axes; difference averaged within cluster then across 14 clusters.",
+  "seed": 20261126,
+  "n_boot": 20000,
+  "source": "results/canonical_results.json -> tail.per_gene",
+  "canonical_field_already_present": "results/canonical_results.json -> tail.diff_cluster14.ci_boot_t"
+ },
+ "tail_diff_14cluster": {
+  "n_units": 14,
+  "estimate": 0.027281746031746025,
+  "se": 0.026692634934449306,
+  "t": 1.0220701739915685,
+  "ci_t": [
+   -0.03038418583904199,
+   0.08494767790253405
+  ],
+  "ci_boot_t": [
+   -0.028602530889192658,
+   0.0874531699518318
+  ],
+  "ci_boot_t_webb": [
+   -0.029987158187278234,
+   0.08435164330387845
+  ],
+  "p_two_sided_t": 0.3253918678906315,
+  "p_wild": 0.34055,
+  "unit_means": [
+   -0.08333333333333334,
+   0.027777777777777776,
+   0.0,
+   0.0,
+   0.020833333333333332,
+   0.0,
+   0.0,
+   0.24999999999999994,
+   0.16666666666666666,
+   0.08333333333333334,
+   0.08333333333333333,
+   0.0,
+   0.0,
+   -0.16666666666666669
+  ]
+ },
+ "canonical_ci_t_for_comparison": [
+  -0.03038418583904199,
+  0.08494767790253405
+ ],
+ "ci_boot_t_equals_canonical": true,
+ "n_genes": 24,
+ "genes": [
+  "ARAF",
+  "BRAF",
+  "CYP2C9",
+  "EGFR",
+  "ERBB2",
+  "G6PD",
+  "GCK",
+  "GRB2",
+  "KRAS",
+  "KSR1",
+  "KSR2",
+  "MAP2K1",
+  "MAP2K2",
+  "MET",
+  "MRAS",
+  "NUDT15",
+  "PRKN",
+  "PTEN",
+  "PTPN11",
+  "RAF1",
+  "RET",
+  "SOS1",
+  "SOS2",
+  "VKORC1"
+ ]
+}

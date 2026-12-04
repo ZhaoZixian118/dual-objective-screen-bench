@@ -1,0 +1,11 @@
+gene,readout,identifier,title,num_variants,vehicle_identifier,vehicle_title
+ARAF,abundance (HSP90i),urn:mavedb:00001314-0-2,ARAF abundance — HSP90i (standardized),12682,urn:mavedb:00001314-0-3,ARAF abundance — baseline (standardized)
+BRAF,abundance (HSP90i),urn:mavedb:00001315-0-2,BRAF abundance — HSP90i (standardized),15704,urn:mavedb:00001315-0-3,BRAF abundance — baseline (standardized)
+EGFR,abundance (HSP90i),urn:mavedb:00001308-0-2,EGFR abundance — HSP90i (standardized),10029,urn:mavedb:00001308-0-1,EGFR abundance — DMSO (standardized)
+KSR2,abundance (HSP90i),urn:mavedb:00001318-0-1,KSR2 abundance — HSP90i (standardized),10297,urn:mavedb:00001318-0-2,KSR2 abundance — baseline (standardized)
+MAP2K1,abundance (HSP90i),urn:mavedb:00001306-0-2,MAP2K1 abundance — HSP90i (standardized),8108,urn:mavedb:00001306-0-1,MAP2K1 abundance — DMSO (standardized)
+MAP2K2,abundance (HSP90i),urn:mavedb:00001307-0-2,MAP2K2 abundance — HSP90i (standardized),8559,urn:mavedb:00001307-0-1,MAP2K2 abundance — DMSO (standardized)
+MET,abundance (HSP90i),urn:mavedb:00001310-0-2,MET abundance — HSP90i (standardized),9286,urn:mavedb:00001310-0-1,MET abundance — DMSO (standardized)
+RAF1,abundance (HSP90i),urn:mavedb:00001316-0-1,RAF1 abundance — HSP90i (standardized),13814,urn:mavedb:00001316-0-2,RAF1 abundance — baseline (standardized)
+RET,abundance (HSP90i),urn:mavedb:00001311-0-1,RET abundance — HSP90i (standardized),9660,urn:mavedb:00001311-0-2,RET abundance — baseline (standardized)
+SOS2,abundance (HSP90i),urn:mavedb:00001313-0-2,SOS2 abundance — HSP90i (standardized),8580,urn:mavedb:00001313-0-1,SOS2 abundance — DMSO (standardized)

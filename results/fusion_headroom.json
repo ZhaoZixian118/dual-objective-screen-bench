@@ -1,0 +1,204 @@
+{
+ "n_enzymes": 24,
+ "mean_dp_alpha0": 0.099,
+ "mean_dp_oracle": 0.1493,
+ "mean_dp_best_alpha_global": 0.1128,
+ "best_alpha_global": 0.05,
+ "mean_dp_loco_cluster_weighted": 0.2194,
+ "mean_dp_loco_enzyme_weighted": 0.1042,
+ "n_clusters": 8,
+ "per_enzyme": [
+  {
+   "gene": "CYP2C9",
+   "tier": "T1",
+   "base": 0.0934,
+   "dp_alpha0": 0.5416666666666666,
+   "dp_best_alpha": 0.75,
+   "best_alpha": 0.15
+  },
+  {
+   "gene": "G6PD",
+   "tier": "T1",
+   "base": 0.0459,
+   "dp_alpha0": 0.16666666666666666,
+   "dp_best_alpha": 0.16666666666666666,
+   "best_alpha": 0.0
+  },
+  {
+   "gene": "GCK",
+   "tier": "T1",
+   "base": 0.0498,
+   "dp_alpha0": 0.25,
+   "dp_best_alpha": 0.2916666666666667,
+   "best_alpha": 0.7
+  },
+  {
+   "gene": "NUDT15",
+   "tier": "T1",
+   "base": 0.0499,
+   "dp_alpha0": 0.08333333333333333,
+   "dp_best_alpha": 0.125,
+   "best_alpha": 0.05
+  },
+  {
+   "gene": "PRKN",
+   "tier": "T1",
+   "base": 0.05,
+   "dp_alpha0": 0.0,
+   "dp_best_alpha": 0.08333333333333333,
+   "best_alpha": 0.2
+  },
+  {
+   "gene": "PTEN",
+   "tier": "T1",
+   "base": 0.0446,
+   "dp_alpha0": 0.25,
+   "dp_best_alpha": 0.2916666666666667,
+   "best_alpha": 0.1
+  },
+  {
+   "gene": "VKORC1",
+   "tier": "T1",
+   "base": 0.0536,
+   "dp_alpha0": 0.16666666666666666,
+   "dp_best_alpha": 0.20833333333333334,
+   "best_alpha": 0.05
+  },
+  {
+   "gene": "ARAF",
+   "tier": "T2",
+   "base": 0.0368,
+   "dp_alpha0": 0.08333333333333333,
+   "dp_best_alpha": 0.08333333333333333,
+   "best_alpha": 0.0
+  },
+  {
+   "gene": "BRAF",
+   "tier": "T2",
+   "base": 0.0119,
+   "dp_alpha0": 0.041666666666666664,
+   "dp_best_alpha": 0.08333333333333333,
+   "best_alpha": 0.8
+  },
+  {
+   "gene": "EGFR",
+   "tier": "T2",
+   "base": 0.0347,
+   "dp_alpha0": 0.041666666666666664,
+   "dp_best_alpha": 0.08333333333333333,
+   "best_alpha": 0.05
+  },
+  {
+   "gene": "ERBB2",
+   "tier": "T2",
+   "base": 0.0347,
+   "dp_alpha0": 0.041666666666666664,
+   "dp_best_alpha": 0.125,
+   "best_alpha": 0.35
+  },
+  {
+   "gene": "GRB2",
+   "tier": "T2",
+   "base": 0.0349,
+   "dp_alpha0": 0.0,
+   "dp_best_alpha": 0.0,
+   "best_alpha": 0.0
+  },
+  {
+   "gene": "KRAS",
+   "tier": "T2",
+   "base": 0.0393,
+   "dp_alpha0": 0.08333333333333333,
+   "dp_best_alpha": 0.20833333333333334,
+   "best_alpha": 1.0
+  },
+  {
+   "gene": "KSR1",
+   "tier": "T2",
+   "base": 0.004,
+   "dp_alpha0": 0.0,
+   "dp_best_alpha": 0.0,
+   "best_alpha": 0.0
+  },
+  {
+   "gene": "KSR2",
+   "tier": "T2",
+   "base": 0.0057,
+   "dp_alpha0": 0.0,
+   "dp_best_alpha": 0.0,
+   "best_alpha": 0.0
+  },
+  {
+   "gene": "MAP2K1",
+   "tier": "T2",
+   "base": 0.0363,
+   "dp_alpha0": 0.08333333333333333,
+   "dp_best_alpha": 0.125,
+   "best_alpha": 0.2
+  },
+  {
+   "gene": "MAP2K2",
+   "tier": "T2",
+   "base": 0.0371,
+   "dp_alpha0": 0.0,
+   "dp_best_alpha": 0.125,
+   "best_alpha": 0.05
+  },
+  {
+   "gene": "MET",
+   "tier": "T2",
+   "base": 0.0118,
+   "dp_alpha0": 0.041666666666666664,
+   "dp_best_alpha": 0.041666666666666664,
+   "best_alpha": 0.0
+  },
+  {
+   "gene": "MRAS",
+   "tier": "T2",
+   "base": 0.0505,
+   "dp_alpha0": 0.375,
+   "dp_best_alpha": 0.4583333333333333,
+   "best_alpha": 0.05
+  },
+  {
+   "gene": "PTPN11",
+   "tier": "T2",
+   "base": 0.0421,
+   "dp_alpha0": 0.0,
+   "dp_best_alpha": 0.08333333333333333,
+   "best_alpha": 0.4
+  },
+  {
+   "gene": "RAF1",
+   "tier": "T2",
+   "base": 0.0161,
+   "dp_alpha0": 0.125,
+   "dp_best_alpha": 0.125,
+   "best_alpha": 0.0
+  },
+  {
+   "gene": "RET",
+   "tier": "T2",
+   "base": 0.019,
+   "dp_alpha0": 0.0,
+   "dp_best_alpha": 0.125,
+   "best_alpha": 0.95
+  },
+  {
+   "gene": "SOS1",
+   "tier": "T2",
+   "base": 0.0084,
+   "dp_alpha0": 0.0,
+   "dp_best_alpha": 0.0,
+   "best_alpha": 0.0
+  },
+  {
+   "gene": "SOS2",
+   "tier": "T2",
+   "base": 0.0116,
+   "dp_alpha0": 0.0,
+   "dp_best_alpha": 0.0,
+   "best_alpha": 0.0
+  }
+ ]
+}

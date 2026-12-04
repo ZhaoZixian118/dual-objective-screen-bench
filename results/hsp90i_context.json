@@ -1,0 +1,2078 @@
+{
+ "generated": "2026-11-27",
+ "verdict": "abundance-axis analysis feasible for 10/17 Tier-2 genes; HSP90i DP-P/ZHR not computable because no HSP90i activity arm exists",
+ "source": {
+  "api": "https://api.mavedb.org/api/v1",
+  "search_endpoint": "POST /api/v1/score-sets/search",
+  "search_body": {
+   "text": "HSP90i"
+  },
+  "n_hsp90i_score_sets": 23,
+  "n_hsp90i_abundance_score_sets": 23,
+  "n_hsp90i_activity_score_sets": 0,
+  "publication_doi": "10.64898/2026.10.04.756099",
+  "publication_title": "Massively scaled variant effect mapping across the MAPK pathway reveals the importance of molecular and cellular context",
+  "first_author": "Simon",
+  "published_date": "2026-10-16",
+  "license": "CC0"
+ },
+ "hsp90i_score_sets": [
+  {
+   "urn": "urn:mavedb:00001314-0-2",
+   "title": "ARAF abundance — HSP90i (standardized)",
+   "num_variants": 12682
+  },
+  {
+   "urn": "urn:mavedb:00001314-b-1",
+   "title": "ARAF (C-terminal construct) abundance — HSP90i",
+   "num_variants": 6851
+  },
+  {
+   "urn": "urn:mavedb:00001314-d-1",
+   "title": "ARAF (N-terminal construct) abundance — HSP90i",
+   "num_variants": 5839
+  },
+  {
+   "urn": "urn:mavedb:00001315-0-2",
+   "title": "BRAF abundance — HSP90i (standardized)",
+   "num_variants": 15704
+  },
+  {
+   "urn": "urn:mavedb:00001315-b-1",
+   "title": "BRAF (C-terminal construct) abundance — HSP90i",
+   "num_variants": 7433
+  },
+  {
+   "urn": "urn:mavedb:00001315-f-1",
+   "title": "BRAF (N-terminal construct) abundance — HSP90i",
+   "num_variants": 8272
+  },
+  {
+   "urn": "urn:mavedb:00001308-0-2",
+   "title": "EGFR abundance — HSP90i (standardized)",
+   "num_variants": 10029
+  },
+  {
+   "urn": "urn:mavedb:00001308-b-1",
+   "title": "EGFR abundance — HSP90i",
+   "num_variants": 10029
+  },
+  {
+   "urn": "urn:mavedb:00001318-0-1",
+   "title": "KSR2 abundance — HSP90i (standardized)",
+   "num_variants": 10297
+  },
+  {
+   "urn": "urn:mavedb:00001318-a-1",
+   "title": "KSR2 (C-terminal construct) abundance — HSP90i",
+   "num_variants": 10297
+  },
+  {
+   "urn": "urn:mavedb:00001306-0-2",
+   "title": "MAP2K1 abundance — HSP90i (standardized)",
+   "num_variants": 8108
+  },
+  {
+   "urn": "urn:mavedb:00001306-b-1",
+   "title": "MAP2K1 abundance — HSP90i",
+   "num_variants": 8108
+  },
+  {
+   "urn": "urn:mavedb:00001307-0-2",
+   "title": "MAP2K2 abundance — HSP90i (standardized)",
+   "num_variants": 8559
+  },
+  {
+   "urn": "urn:mavedb:00001307-b-1",
+   "title": "MAP2K2 abundance — HSP90i",
+   "num_variants": 8559
+  },
+  {
+   "urn": "urn:mavedb:00001310-0-2",
+   "title": "MET abundance — HSP90i (standardized)",
+   "num_variants": 9286
+  },
+  {
+   "urn": "urn:mavedb:00001310-b-1",
+   "title": "MET abundance — HSP90i",
+   "num_variants": 9286
+  },
+  {
+   "urn": "urn:mavedb:00001316-0-1",
+   "title": "RAF1 abundance — HSP90i (standardized)",
+   "num_variants": 13814
+  },
+  {
+   "urn": "urn:mavedb:00001316-a-1",
+   "title": "RAF1 (C-terminal construct) abundance — HSP90i",
+   "num_variants": 6813
+  },
+  {
+   "urn": "urn:mavedb:00001316-d-1",
+   "title": "RAF1 (N-terminal construct) abundance — HSP90i",
+   "num_variants": 7009
+  },
+  {
+   "urn": "urn:mavedb:00001311-a-1",
+   "title": "RET abundance — HSP90i",
+   "num_variants": 9660
+  },
+  {
+   "urn": "urn:mavedb:00001311-0-1",
+   "title": "RET abundance — HSP90i (standardized)",
+   "num_variants": 9660
+  },
+  {
+   "urn": "urn:mavedb:00001313-0-2",
+   "title": "SOS2 abundance — HSP90i (standardized)",
+   "num_variants": 8580
+  },
+  {
+   "urn": "urn:mavedb:00001313-b-1",
+   "title": "SOS2 abundance — HSP90i",
+   "num_variants": 8580
+  }
+ ],
+ "tier2_coverage": {
+  "n_tier2_genes": 17,
+  "genes_with_hsp90i_abundance": [
+   "ARAF",
+   "BRAF",
+   "EGFR",
+   "KSR2",
+   "MAP2K1",
+   "MAP2K2",
+   "MET",
+   "RAF1",
+   "RET",
+   "SOS2"
+  ],
+  "genes_without_hsp90i": [
+   "ERBB2",
+   "GRB2",
+   "KRAS",
+   "KSR1",
+   "MRAS",
+   "PTPN11",
+   "SOS1"
+  ],
+  "n_with_hsp90i_abundance": 10,
+  "n_with_hsp90i_activity": 0
+ },
+ "arms": {
+  "ARAF": {
+   "hsp90i_urn": "urn:mavedb:00001314-0-2",
+   "hsp90i_title": "ARAF abundance — HSP90i (standardized)",
+   "hsp90i_num_variants": 12682,
+   "hsp90i_meta_analyzes": [
+    "urn:mavedb:00001314-b-1",
+    "urn:mavedb:00001314-d-1"
+   ],
+   "vehicle_urn": "urn:mavedb:00001314-0-3",
+   "vehicle_title": "ARAF abundance — baseline (standardized)",
+   "vehicle_num_variants": 5882,
+   "vehicle_meta_analyzes": [
+    "urn:mavedb:00001314-e-1"
+   ],
+   "n_parsed_hsp90i_target": 10837,
+   "n_parsed_vehicle_target": 5037,
+   "n_paired": 4999,
+   "n_model_paired": 4966,
+   "model_position_min": 2,
+   "model_position_max": 296,
+   "target_length": 606
+  },
+  "BRAF": {
+   "hsp90i_urn": "urn:mavedb:00001315-0-2",
+   "hsp90i_title": "BRAF abundance — HSP90i (standardized)",
+   "hsp90i_num_variants": 15704,
+   "hsp90i_meta_analyzes": [
+    "urn:mavedb:00001315-b-1",
+    "urn:mavedb:00001315-f-1"
+   ],
+   "vehicle_urn": "urn:mavedb:00001315-0-3",
+   "vehicle_title": "BRAF abundance — baseline (standardized)",
+   "vehicle_num_variants": 15393,
+   "vehicle_meta_analyzes": [
+    "urn:mavedb:00001315-g-1",
+    "urn:mavedb:00001315-c-1"
+   ],
+   "n_parsed_hsp90i_target": 13349,
+   "n_parsed_vehicle_target": 13082,
+   "n_paired": 13050,
+   "n_model_paired": 12867,
+   "model_position_min": 2,
+   "model_position_max": 766,
+   "target_length": 766
+  },
+  "EGFR": {
+   "hsp90i_urn": "urn:mavedb:00001308-0-2",
+   "hsp90i_title": "EGFR abundance — HSP90i (standardized)",
+   "hsp90i_num_variants": 10029,
+   "hsp90i_meta_analyzes": [
+    "urn:mavedb:00001308-b-1"
+   ],
+   "vehicle_urn": "urn:mavedb:00001308-0-1",
+   "vehicle_title": "EGFR abundance — DMSO (standardized)",
+   "vehicle_num_variants": 9996,
+   "vehicle_meta_analyzes": [
+    "urn:mavedb:00001308-a-1"
+   ],
+   "n_parsed_hsp90i_target": 8908,
+   "n_parsed_vehicle_target": 8878,
+   "n_paired": 8847,
+   "n_model_paired": 8447,
+   "model_position_min": 671,
+   "model_position_max": 1210,
+   "target_length": 1210
+  },
+  "KSR2": {
+   "hsp90i_urn": "urn:mavedb:00001318-0-1",
+   "hsp90i_title": "KSR2 abundance — HSP90i (standardized)",
+   "hsp90i_num_variants": 10297,
+   "hsp90i_meta_analyzes": [
+    "urn:mavedb:00001318-a-1"
+   ],
+   "vehicle_urn": "urn:mavedb:00001318-0-2",
+   "vehicle_title": "KSR2 abundance — baseline (standardized)",
+   "vehicle_num_variants": 10308,
+   "vehicle_meta_analyzes": [
+    "urn:mavedb:00001318-b-1"
+   ],
+   "n_parsed_hsp90i_target": 8712,
+   "n_parsed_vehicle_target": 8721,
+   "n_paired": 8709,
+   "n_model_paired": 8633,
+   "model_position_min": 487,
+   "model_position_max": 950,
+   "target_length": 950
+  },
+  "MAP2K1": {
+   "hsp90i_urn": "urn:mavedb:00001306-0-2",
+   "hsp90i_title": "MAP2K1 abundance — HSP90i (standardized)",
+   "hsp90i_num_variants": 8108,
+   "hsp90i_meta_analyzes": [
+    "urn:mavedb:00001306-b-1"
+   ],
+   "vehicle_urn": "urn:mavedb:00001306-0-1",
+   "vehicle_title": "MAP2K1 abundance — DMSO (standardized)",
+   "vehicle_num_variants": 8377,
+   "vehicle_meta_analyzes": [
+    "urn:mavedb:00001306-a-1"
+   ],
+   "n_parsed_hsp90i_target": 6884,
+   "n_parsed_vehicle_target": 7120,
+   "n_paired": 6880,
+   "n_model_paired": 6878,
+   "model_position_min": 2,
+   "model_position_max": 393,
+   "target_length": 393
+  },
+  "MAP2K2": {
+   "hsp90i_urn": "urn:mavedb:00001307-0-2",
+   "hsp90i_title": "MAP2K2 abundance — HSP90i (standardized)",
+   "hsp90i_num_variants": 8559,
+   "hsp90i_meta_analyzes": [
+    "urn:mavedb:00001307-b-1"
+   ],
+   "vehicle_urn": "urn:mavedb:00001307-0-1",
+   "vehicle_title": "MAP2K2 abundance — DMSO (standardized)",
+   "vehicle_num_variants": 8612,
+   "vehicle_meta_analyzes": [
+    "urn:mavedb:00001307-a-1"
+   ],
+   "n_parsed_hsp90i_target": 7312,
+   "n_parsed_vehicle_target": 7352,
+   "n_paired": 7307,
+   "n_model_paired": 7284,
+   "model_position_min": 2,
+   "model_position_max": 400,
+   "target_length": 400
+  },
+  "MET": {
+   "hsp90i_urn": "urn:mavedb:00001310-0-2",
+   "hsp90i_title": "MET abundance — HSP90i (standardized)",
+   "hsp90i_num_variants": 9286,
+   "hsp90i_meta_analyzes": [
+    "urn:mavedb:00001310-b-1"
+   ],
+   "vehicle_urn": "urn:mavedb:00001310-0-1",
+   "vehicle_title": "MET abundance — DMSO (standardized)",
+   "vehicle_num_variants": 9282,
+   "vehicle_meta_analyzes": [
+    "urn:mavedb:00001310-a-1"
+   ],
+   "n_parsed_hsp90i_target": 8207,
+   "n_parsed_vehicle_target": 8207,
+   "n_paired": 8205,
+   "n_model_paired": 7530,
+   "model_position_min": 955,
+   "model_position_max": 1390,
+   "target_length": 1390
+  },
+  "RAF1": {
+   "hsp90i_urn": "urn:mavedb:00001316-0-1",
+   "hsp90i_title": "RAF1 abundance — HSP90i (standardized)",
+   "hsp90i_num_variants": 13814,
+   "hsp90i_meta_analyzes": [
+    "urn:mavedb:00001316-a-1",
+    "urn:mavedb:00001316-d-1"
+   ],
+   "vehicle_urn": "urn:mavedb:00001316-0-2",
+   "vehicle_title": "RAF1 abundance — baseline (standardized)",
+   "vehicle_num_variants": 14042,
+   "vehicle_meta_analyzes": [
+    "urn:mavedb:00001316-b-1",
+    "urn:mavedb:00001316-e-1"
+   ],
+   "n_parsed_hsp90i_target": 11831,
+   "n_parsed_vehicle_target": 11967,
+   "n_paired": 11810,
+   "n_model_paired": 11632,
+   "model_position_min": 2,
+   "model_position_max": 648,
+   "target_length": 648
+  },
+  "RET": {
+   "hsp90i_urn": "urn:mavedb:00001311-0-1",
+   "hsp90i_title": "RET abundance — HSP90i (standardized)",
+   "hsp90i_num_variants": 9660,
+   "hsp90i_meta_analyzes": [
+    "urn:mavedb:00001311-a-1"
+   ],
+   "vehicle_urn": "urn:mavedb:00001311-0-2",
+   "vehicle_title": "RET abundance — baseline (standardized)",
+   "vehicle_num_variants": 9657,
+   "vehicle_meta_analyzes": [
+    "urn:mavedb:00001311-b-1"
+   ],
+   "n_parsed_hsp90i_target": 8557,
+   "n_parsed_vehicle_target": 8555,
+   "n_paired": 8552,
+   "n_model_paired": 8545,
+   "model_position_min": 660,
+   "model_position_max": 1114,
+   "target_length": 1114
+  },
+  "SOS2": {
+   "hsp90i_urn": "urn:mavedb:00001313-0-2",
+   "hsp90i_title": "SOS2 abundance — HSP90i (standardized)",
+   "hsp90i_num_variants": 8580,
+   "hsp90i_meta_analyzes": [
+    "urn:mavedb:00001313-b-1"
+   ],
+   "vehicle_urn": "urn:mavedb:00001313-0-1",
+   "vehicle_title": "SOS2 abundance — DMSO (standardized)",
+   "vehicle_num_variants": 8606,
+   "vehicle_meta_analyzes": [
+    "urn:mavedb:00001313-a-1"
+   ],
+   "n_parsed_hsp90i_target": 7563,
+   "n_parsed_vehicle_target": 7587,
+   "n_paired": 7406,
+   "n_model_paired": 7406,
+   "model_position_min": 534,
+   "model_position_max": 1031,
+   "target_length": 1332
+  }
+ },
+ "reliability": {
+  "ARAF": {
+   "n": 4999,
+   "hsp90i": {
+    "split_half_rho": 0.539526119037333,
+    "spearman_brown": 0.7785174068598224,
+    "within_sd": 0.04632292911419758,
+    "between_sd": 0.08638800647900002
+   },
+   "vehicle": {
+    "split_half_rho": 0.46915829052965463,
+    "spearman_brown": 0.7261326066868626,
+    "within_sd": 0.13042135591394216,
+    "between_sd": 0.2378653576767334
+   }
+  },
+  "BRAF": {
+   "n": 13050,
+   "hsp90i": {
+    "split_half_rho": 0.5951094974794643,
+    "spearman_brown": 0.8151369778764392,
+    "within_sd": 0.0715342186916443,
+    "between_sd": 0.1554523779682213
+   },
+   "vehicle": {
+    "split_half_rho": 0.6414509343341374,
+    "spearman_brown": 0.8429415339367953,
+    "within_sd": 0.06630600815044939,
+    "between_sd": 0.12688656275671426
+   }
+  },
+  "EGFR": {
+   "n": 8847,
+   "hsp90i": {
+    "split_half_rho": 0.7571997966081904,
+    "spearman_brown": 0.903436110932064,
+    "within_sd": 0.045205158969269,
+    "between_sd": 0.1616678486189201
+   },
+   "vehicle": {
+    "split_half_rho": 0.626312594530357,
+    "spearman_brown": 0.8341102606486166,
+    "within_sd": 0.07436521637049984,
+    "between_sd": 0.14761845044155836
+   }
+  },
+  "KSR2": {
+   "n": 8709,
+   "hsp90i": {
+    "split_half_rho": 0.5312490650141068,
+    "spearman_brown": 0.7727266133426841,
+    "within_sd": 0.05340513984694619,
+    "between_sd": 0.06963673101990772
+   },
+   "vehicle": {
+    "split_half_rho": 0.5217042036537869,
+    "spearman_brown": 0.7659323536911434,
+    "within_sd": 0.07377617596150586,
+    "between_sd": 0.0865035997399818
+   }
+  },
+  "MAP2K1": {
+   "n": 6880,
+   "hsp90i": {
+    "split_half_rho": 0.4273978635544217,
+    "spearman_brown": 0.69128560731692,
+    "within_sd": 0.7152349100053567,
+    "between_sd": 1.2055627354086844
+   },
+   "vehicle": {
+    "split_half_rho": 0.3179823651525188,
+    "spearman_brown": 0.5831098175812665,
+    "within_sd": 0.6824997559610377,
+    "between_sd": 0.8168006219306476
+   }
+  },
+  "MAP2K2": {
+   "n": 7307,
+   "hsp90i": {
+    "split_half_rho": 0.7173512778425036,
+    "spearman_brown": 0.8839083150023751,
+    "within_sd": 0.5296295047331729,
+    "between_sd": 1.3035294312566101
+   },
+   "vehicle": {
+    "split_half_rho": 0.36795817878458537,
+    "spearman_brown": 0.6359030672995835,
+    "within_sd": 0.6444865679727497,
+    "between_sd": 0.8503867162454396
+   }
+  },
+  "MET": {
+   "n": 8205,
+   "hsp90i": {
+    "split_half_rho": 0.4867291869683144,
+    "spearman_brown": 0.7399130279055142,
+    "within_sd": 0.006813958396496946,
+    "between_sd": 0.008300815096631109
+   },
+   "vehicle": {
+    "split_half_rho": 0.6114084464837678,
+    "spearman_brown": 0.8251805829145696,
+    "within_sd": 0.01614011678984456,
+    "between_sd": 0.012706888937088412
+   }
+  },
+  "RAF1": {
+   "n": 11810,
+   "hsp90i": {
+    "split_half_rho": 0.7683411634248093,
+    "spearman_brown": 0.9086764495013081,
+    "within_sd": 0.030048616970981937,
+    "between_sd": 0.0643570172136946
+   },
+   "vehicle": {
+    "split_half_rho": 0.7041270660070378,
+    "spearman_brown": 0.8771421462295936,
+    "within_sd": 0.10460421631027403,
+    "between_sd": 0.21001159960698634
+   }
+  },
+  "RET": {
+   "n": 8552,
+   "hsp90i": {
+    "split_half_rho": 0.6218556480911029,
+    "spearman_brown": 0.831464791146557,
+    "within_sd": 0.01600985987093401,
+    "between_sd": 0.021605774240512902
+   },
+   "vehicle": {
+    "split_half_rho": 0.42362761822253353,
+    "spearman_brown": 0.6879844374474959,
+    "within_sd": 0.030086221700481284,
+    "between_sd": 0.03708948469139508
+   }
+  },
+  "SOS2": {
+   "n": 7406,
+   "hsp90i": {
+    "split_half_rho": 0.7720710666126778,
+    "spearman_brown": 0.9104102988545049,
+    "within_sd": 0.09047572129951385,
+    "between_sd": 0.24671266115914514
+   },
+   "vehicle": {
+    "split_half_rho": 0.6901168481129133,
+    "spearman_brown": 0.8698097786034844,
+    "within_sd": 0.06515036389435579,
+    "between_sd": 0.11254003311720344
+   }
+  }
+ },
+ "correlations": {
+  "by_gene": {
+   "ARAF": {
+    "esm2_650m": {
+     "n": 4966,
+     "rho_vehicle": 0.16588513280118514,
+     "rho_hsp90i": 0.21020654229980842,
+     "delta": 0.04432140949862329,
+     "rho_vehicle_disattenuated": 0.1946702090668553,
+     "rho_hsp90i_disattenuated": 0.23823856518614756,
+     "delta_disattenuated": 0.043568356119292245,
+     "rho_delta_abundance": -0.12613157532107522,
+     "rho_delta_abundance_disattenuated": -0.14784075407146496,
+     "delta_reliability": 0.7278791876568591,
+     "delta_reliability_ok": true,
+     "rho_activity_vehicle": 0.005405972158992224
+    },
+    "thermompnn": {
+     "n": 4966,
+     "rho_vehicle": 0.1269108427793321,
+     "rho_hsp90i": 0.10609072432402275,
+     "delta": -0.020820118455309344,
+     "rho_vehicle_disattenuated": 0.1489329385913894,
+     "rho_hsp90i_disattenuated": 0.12023841725375899,
+     "delta_disattenuated": -0.02869452133763041,
+     "rho_delta_abundance": -0.11329370058590416,
+     "rho_delta_abundance_disattenuated": -0.13279328418383904,
+     "delta_reliability": 0.7278791876568591,
+     "delta_reliability_ok": true,
+     "rho_activity_vehicle": -0.01199519458026331
+    },
+    "mpnn": {
+     "n": 4966,
+     "rho_vehicle": 0.25453387188955445,
+     "rho_hsp90i": 0.2268227896469777,
+     "delta": -0.027711082242576762,
+     "rho_vehicle_disattenuated": 0.29870164503965557,
+     "rho_hsp90i_disattenuated": 0.257070666620563,
+     "delta_disattenuated": -0.04163097841909258,
+     "rho_delta_abundance": -0.22267701321765765,
+     "rho_delta_abundance_disattenuated": -0.26100314266811014,
+     "delta_reliability": 0.7278791876568591,
+     "delta_reliability_ok": true,
+     "rho_activity_vehicle": 0.04426541304506029
+    }
+   },
+   "BRAF": {
+    "esm2_650m": {
+     "n": 12867,
+     "rho_vehicle": 0.19758823669193815,
+     "rho_hsp90i": 0.42820715347964616,
+     "delta": 0.23061891678770802,
+     "rho_vehicle_disattenuated": 0.21520995611739915,
+     "rho_hsp90i_disattenuated": 0.47428416029898784,
+     "delta_disattenuated": 0.25907420418158866,
+     "rho_delta_abundance": 0.3633344545024309,
+     "rho_delta_abundance_disattenuated": 0.4284521098508253,
+     "delta_reliability": 0.7191319679992745,
+     "delta_reliability_ok": true,
+     "rho_activity_vehicle": -0.04279821193555696
+    },
+    "thermompnn": {
+     "n": 12867,
+     "rho_vehicle": 0.18198499421172723,
+     "rho_hsp90i": 0.354339397979916,
+     "delta": 0.17235440376818875,
+     "rho_vehicle_disattenuated": 0.19821515326033037,
+     "rho_hsp90i_disattenuated": 0.3924679035978355,
+     "delta_disattenuated": 0.19425275033750514,
+     "rho_delta_abundance": 0.3077356628961712,
+     "rho_delta_abundance_disattenuated": 0.36288877206751324,
+     "delta_reliability": 0.7191319679992745,
+     "delta_reliability_ok": true,
+     "rho_activity_vehicle": 0.016946255307314747
+    },
+    "mpnn": {
+     "n": 12867,
+     "rho_vehicle": 0.2343732840373008,
+     "rho_hsp90i": 0.4028813616117235,
+     "delta": 0.1685080775744227,
+     "rho_vehicle_disattenuated": 0.25527564301005895,
+     "rho_hsp90i_disattenuated": 0.4462331998412346,
+     "delta_disattenuated": 0.19095755683117566,
+     "rho_delta_abundance": 0.30182687191495383,
+     "rho_delta_abundance_disattenuated": 0.35592099367160784,
+     "delta_reliability": 0.7191319679992745,
+     "delta_reliability_ok": true,
+     "rho_activity_vehicle": -0.013642396366497592
+    }
+   },
+   "EGFR": {
+    "esm2_650m": {
+     "n": 8447,
+     "rho_vehicle": 0.27987753492635586,
+     "rho_hsp90i": 0.42361570979731367,
+     "delta": 0.1437381748709578,
+     "rho_vehicle_disattenuated": 0.306447659182235,
+     "rho_hsp90i_disattenuated": 0.4456801942618825,
+     "delta_disattenuated": 0.1392325350796475,
+     "rho_delta_abundance": 0.32877095808742923,
+     "rho_delta_abundance_disattenuated": 0.42462461497687437,
+     "delta_reliability": 0.5994825725605479,
+     "delta_reliability_ok": true,
+     "rho_activity_vehicle": 0.48318332037946504
+    },
+    "thermompnn": {
+     "n": 8447,
+     "rho_vehicle": 0.38040838377724984,
+     "rho_hsp90i": 0.5392656844045848,
+     "delta": 0.15885730062733494,
+     "rho_vehicle_disattenuated": 0.4165223863805644,
+     "rho_hsp90i_disattenuated": 0.5673539234397073,
+     "delta_disattenuated": 0.15083153705914287,
+     "rho_delta_abundance": 0.35740036203145265,
+     "rho_delta_abundance_disattenuated": 0.4616009637926829,
+     "delta_reliability": 0.5994825725605479,
+     "delta_reliability_ok": true,
+     "rho_activity_vehicle": 0.30489701356782783
+    },
+    "mpnn": {
+     "n": 8447,
+     "rho_vehicle": 0.3859921814226265,
+     "rho_hsp90i": 0.5470558888732314,
+     "delta": 0.16106370745060494,
+     "rho_vehicle_disattenuated": 0.42263628086739125,
+     "rho_hsp90i_disattenuated": 0.575549889171449,
+     "delta_disattenuated": 0.15291360830405776,
+     "rho_delta_abundance": 0.33904892006083254,
+     "rho_delta_abundance_disattenuated": 0.4378991318961661,
+     "delta_reliability": 0.5994825725605479,
+     "delta_reliability_ok": true,
+     "rho_activity_vehicle": 0.3021934386436846
+    }
+   },
+   "KSR2": {
+    "esm2_650m": {
+     "n": 8633,
+     "rho_vehicle": 0.3418864919795915,
+     "rho_hsp90i": 0.3447370239812642,
+     "delta": 0.0028505320016727342,
+     "rho_vehicle_disattenuated": 0.39064901589871126,
+     "rho_hsp90i_disattenuated": 0.3921705643734751,
+     "delta_disattenuated": 0.001521548474763823,
+     "rho_delta_abundance": -0.09949642447695803,
+     "rho_delta_abundance_disattenuated": -0.27407555365025804,
+     "delta_reliability": 0.13178753901607956,
+     "delta_reliability_ok": false,
+     "rho_activity_vehicle": -0.3157673548699271
+    },
+    "thermompnn": {
+     "n": 8633,
+     "rho_vehicle": 0.3364932807698593,
+     "rho_hsp90i": 0.3426469002945095,
+     "delta": 0.006153619524650211,
+     "rho_vehicle_disattenuated": 0.38448658274899344,
+     "rho_hsp90i_disattenuated": 0.38979285345522596,
+     "delta_disattenuated": 0.005306270706232519,
+     "rho_delta_abundance": -0.09577566070348069,
+     "rho_delta_abundance_disattenuated": -0.2638262366865737,
+     "delta_reliability": 0.13178753901607956,
+     "delta_reliability_ok": false,
+     "rho_activity_vehicle": -0.31638585920957474
+    },
+    "mpnn": {
+     "n": 8633,
+     "rho_vehicle": 0.3666060903417715,
+     "rho_hsp90i": 0.35818284147750046,
+     "delta": -0.008423248864271038,
+     "rho_vehicle_disattenuated": 0.4188943166056297,
+     "rho_hsp90i_disattenuated": 0.4074664376599147,
+     "delta_disattenuated": -0.011427878945715009,
+     "rho_delta_abundance": -0.1178819340849048,
+     "rho_delta_abundance_disattenuated": -0.3247207778523309,
+     "delta_reliability": 0.13178753901607956,
+     "delta_reliability_ok": false,
+     "rho_activity_vehicle": -0.37238546119477833
+    }
+   },
+   "MAP2K1": {
+    "esm2_650m": {
+     "n": 6878,
+     "rho_vehicle": 0.15237224687252302,
+     "rho_hsp90i": 0.3109456578696713,
+     "delta": 0.1585734109971483,
+     "rho_vehicle_disattenuated": 0.199540334041981,
+     "rho_hsp90i_disattenuated": 0.37398633950697374,
+     "delta_disattenuated": 0.17444600546499275,
+     "rho_delta_abundance": 0.26021613335024074,
+     "rho_delta_abundance_disattenuated": 0.38370102706534215,
+     "delta_reliability": 0.45992023239939656,
+     "delta_reliability_ok": true,
+     "rho_activity_vehicle": -0.02661418062756047
+    },
+    "thermompnn": {
+     "n": 6879,
+     "rho_vehicle": 0.17343848837663758,
+     "rho_hsp90i": 0.3191821229852812,
+     "delta": 0.14574363460864362,
+     "rho_vehicle_disattenuated": 0.22712780454936826,
+     "rho_hsp90i_disattenuated": 0.38389265387768257,
+     "delta_disattenuated": 0.1567648493283143,
+     "rho_delta_abundance": 0.255361172534165,
+     "rho_delta_abundance_disattenuated": 0.37654215713861505,
+     "delta_reliability": 0.45992023239939656,
+     "delta_reliability_ok": true,
+     "rho_activity_vehicle": -0.12469384354810607
+    },
+    "mpnn": {
+     "n": 6879,
+     "rho_vehicle": 0.13979922451311666,
+     "rho_hsp90i": 0.3003833654828034,
+     "delta": 0.16058414096968676,
+     "rho_vehicle_disattenuated": 0.18307522879474944,
+     "rho_hsp90i_disattenuated": 0.3612826629429397,
+     "delta_disattenuated": 0.17820743414819026,
+     "rho_delta_abundance": 0.2510456345303327,
+     "rho_delta_abundance_disattenuated": 0.3701786917258797,
+     "delta_reliability": 0.45992023239939656,
+     "delta_reliability_ok": true,
+     "rho_activity_vehicle": -0.08137236971448412
+    }
+   },
+   "MAP2K2": {
+    "esm2_650m": {
+     "n": 7284,
+     "rho_vehicle": 0.27166604062645594,
+     "rho_hsp90i": 0.5264111355790125,
+     "delta": 0.2547450949525566,
+     "rho_vehicle_disattenuated": 0.340674708748097,
+     "rho_hsp90i_disattenuated": 0.5599141693110227,
+     "delta_disattenuated": 0.21923946056292565,
+     "rho_delta_abundance": 0.3919183662094723,
+     "rho_delta_abundance_disattenuated": 0.48179299522155966,
+     "delta_reliability": 0.6617139174348734,
+     "delta_reliability_ok": true,
+     "rho_activity_vehicle": 0.054425624020825306
+    },
+    "thermompnn": {
+     "n": 7284,
+     "rho_vehicle": 0.3278968778307956,
+     "rho_hsp90i": 0.6320418969859213,
+     "delta": 0.3041450191551257,
+     "rho_vehicle_disattenuated": 0.4111893157378988,
+     "rho_hsp90i_disattenuated": 0.6722677196624719,
+     "delta_disattenuated": 0.2610784039245731,
+     "rho_delta_abundance": 0.4881298035030771,
+     "rho_delta_abundance_disattenuated": 0.6000676170428852,
+     "delta_reliability": 0.6617139174348734,
+     "delta_reliability_ok": true,
+     "rho_activity_vehicle": -0.13386972764982316
+    },
+    "mpnn": {
+     "n": 7284,
+     "rho_vehicle": 0.29703062957293697,
+     "rho_hsp90i": 0.6146962924297031,
+     "delta": 0.3176656628567662,
+     "rho_vehicle_disattenuated": 0.3724824162257468,
+     "rho_hsp90i_disattenuated": 0.6538181673831307,
+     "delta_disattenuated": 0.2813357511573839,
+     "rho_delta_abundance": 0.49067909074395605,
+     "rho_delta_abundance_disattenuated": 0.6032015062436957,
+     "delta_reliability": 0.6617139174348734,
+     "delta_reliability_ok": true,
+     "rho_activity_vehicle": -0.08173201710767111
+    }
+   },
+   "MET": {
+    "esm2_650m": {
+     "n": 7530,
+     "rho_vehicle": -0.07765779874562558,
+     "rho_hsp90i": 0.4440177264551726,
+     "delta": 0.5216755252007982,
+     "rho_vehicle_disattenuated": -0.08548906672863102,
+     "rho_hsp90i_disattenuated": 0.5161904573948936,
+     "delta_disattenuated": 0.6016795241235245,
+     "rho_delta_abundance": 0.4306076267791604,
+     "rho_delta_abundance_disattenuated": 1.8090626530056895,
+     "delta_reliability": 0.05665734499658652,
+     "delta_reliability_ok": false,
+     "rho_activity_vehicle": 0.5644707700330128
+    },
+    "thermompnn": {
+     "n": 7530,
+     "rho_vehicle": -0.11539442697379429,
+     "rho_hsp90i": 0.35387280465127174,
+     "delta": 0.469267231625066,
+     "rho_vehicle_disattenuated": -0.1270311807316136,
+     "rho_hsp90i_disattenuated": 0.4113929557517237,
+     "delta_disattenuated": 0.5384241364833373,
+     "rho_delta_abundance": 0.4063779029513395,
+     "rho_delta_abundance_disattenuated": 1.7072690809841866,
+     "delta_reliability": 0.05665734499658652,
+     "delta_reliability_ok": false,
+     "rho_activity_vehicle": 0.4597007123529839
+    },
+    "mpnn": {
+     "n": 7530,
+     "rho_vehicle": -0.10189290232361922,
+     "rho_hsp90i": 0.39835582499110817,
+     "delta": 0.5002487273147274,
+     "rho_vehicle_disattenuated": -0.11216811790468677,
+     "rho_hsp90i_disattenuated": 0.46310645556814306,
+     "delta_disattenuated": 0.5752745734728298,
+     "rho_delta_abundance": 0.41820048866989845,
+     "rho_delta_abundance_disattenuated": 1.7569379603892703,
+     "delta_reliability": 0.05665734499658652,
+     "delta_reliability_ok": false,
+     "rho_activity_vehicle": 0.4448591788826777
+    }
+   },
+   "RAF1": {
+    "esm2_650m": {
+     "n": 11632,
+     "rho_vehicle": 0.5443174436727185,
+     "rho_hsp90i": 0.5462662974187128,
+     "delta": 0.0019488537459942945,
+     "rho_vehicle_disattenuated": 0.5811888351528851,
+     "rho_hsp90i_disattenuated": 0.5730595716012576,
+     "delta_disattenuated": -0.008129263551627464,
+     "rho_delta_abundance": -0.4623683734912774,
+     "rho_delta_abundance_disattenuated": -0.5195758898372699,
+     "delta_reliability": 0.7919144366967876,
+     "delta_reliability_ok": true,
+     "rho_activity_vehicle": 0.2200613992902744
+    },
+    "thermompnn": {
+     "n": 11632,
+     "rho_vehicle": 0.45563803599135005,
+     "rho_hsp90i": 0.4950301320934062,
+     "delta": 0.03939209610205613,
+     "rho_vehicle_disattenuated": 0.48650239390157096,
+     "rho_hsp90i_disattenuated": 0.5193103743863581,
+     "delta_disattenuated": 0.032807980484787114,
+     "rho_delta_abundance": -0.3698835263145389,
+     "rho_delta_abundance_disattenuated": -0.4156481570525267,
+     "delta_reliability": 0.7919144366967876,
+     "delta_reliability_ok": true,
+     "rho_activity_vehicle": 0.16339658442968819
+    },
+    "mpnn": {
+     "n": 11632,
+     "rho_vehicle": 0.5030548151158013,
+     "rho_hsp90i": 0.5341900525289627,
+     "delta": 0.031135237413161376,
+     "rho_vehicle_disattenuated": 0.5371311270909693,
+     "rho_hsp90i_disattenuated": 0.5603910109454506,
+     "delta_disattenuated": 0.0232598838544813,
+     "rho_delta_abundance": -0.4110685543834439,
+     "rho_delta_abundance_disattenuated": -0.4619288908434116,
+     "delta_reliability": 0.7919144366967876,
+     "delta_reliability_ok": true,
+     "rho_activity_vehicle": 0.15717155420676748
+    }
+   },
+   "RET": {
+    "esm2_650m": {
+     "n": 8545,
+     "rho_vehicle": 0.04256316327463105,
+     "rho_hsp90i": 0.45976398606439833,
+     "delta": 0.4172008227897673,
+     "rho_vehicle_disattenuated": 0.05131503032114072,
+     "rho_hsp90i_disattenuated": 0.5042118144529598,
+     "delta_disattenuated": 0.4528967841318191,
+     "rho_delta_abundance": 0.28058493141950597,
+     "rho_delta_abundance_disattenuated": 0.4311711477099672,
+     "delta_reliability": 0.4234764893296589,
+     "delta_reliability_ok": true,
+     "rho_activity_vehicle": 0.2449612977529573
+    },
+    "thermompnn": {
+     "n": 8545,
+     "rho_vehicle": 0.05071386038047413,
+     "rho_hsp90i": 0.42694903369320675,
+     "delta": 0.3762351733127326,
+     "rho_vehicle_disattenuated": 0.0611416793985617,
+     "rho_hsp90i_disattenuated": 0.4682244662095756,
+     "delta_disattenuated": 0.4070827868110139,
+     "rho_delta_abundance": 0.24491226400287952,
+     "rho_delta_abundance_disattenuated": 0.3763534321823061,
+     "delta_reliability": 0.4234764893296589,
+     "delta_reliability_ok": true,
+     "rho_activity_vehicle": 0.16288851425610332
+    },
+    "mpnn": {
+     "n": 8545,
+     "rho_vehicle": 0.059563132862246085,
+     "rho_hsp90i": 0.45998874819269664,
+     "delta": 0.40042561533045057,
+     "rho_vehicle_disattenuated": 0.07181054540347215,
+     "rho_hsp90i_disattenuated": 0.5044583055309142,
+     "delta_disattenuated": 0.43264776012744205,
+     "rho_delta_abundance": 0.26171536701493026,
+     "rho_delta_abundance_disattenuated": 0.4021745380205331,
+     "delta_reliability": 0.4234764893296589,
+     "delta_reliability_ok": true,
+     "rho_activity_vehicle": 0.19134542324125703
+    }
+   },
+   "SOS2": {
+    "esm2_650m": {
+     "n": 7406,
+     "rho_vehicle": 0.2309618481990633,
+     "rho_hsp90i": 0.36673839932990293,
+     "delta": 0.13577655113083964,
+     "rho_vehicle_disattenuated": 0.24764416711807863,
+     "rho_hsp90i_disattenuated": 0.3843596631944958,
+     "delta_disattenuated": 0.1367154960764172,
+     "rho_delta_abundance": 0.4080145768395153,
+     "rho_delta_abundance_disattenuated": 0.4665842898618195,
+     "delta_reliability": 0.764700078230319,
+     "delta_reliability_ok": true,
+     "rho_activity_vehicle": 0.05373415035890621
+    },
+    "thermompnn": {
+     "n": 7406,
+     "rho_vehicle": 0.27653247083013327,
+     "rho_hsp90i": 0.4332470284460503,
+     "delta": 0.15671455761591702,
+     "rho_vehicle_disattenuated": 0.2965063448955829,
+     "rho_hsp90i_disattenuated": 0.45406393832172187,
+     "delta_disattenuated": 0.15755759342613895,
+     "rho_delta_abundance": 0.46572180777590283,
+     "rho_delta_abundance_disattenuated": 0.5325752835535398,
+     "delta_reliability": 0.764700078230319,
+     "delta_reliability_ok": true,
+     "rho_activity_vehicle": -0.055403336183430456
+    },
+    "mpnn": {
+     "n": 7406,
+     "rho_vehicle": 0.24196317636926987,
+     "rho_hsp90i": 0.3851221325533645,
+     "delta": 0.14315895618409466,
+     "rho_vehicle_disattenuated": 0.2594401185842936,
+     "rho_hsp90i_disattenuated": 0.4036267089222897,
+     "delta_disattenuated": 0.14418659033799608,
+     "rho_delta_abundance": 0.4095392428334654,
+     "rho_delta_abundance_disattenuated": 0.4683278187464345,
+     "delta_reliability": 0.764700078230319,
+     "delta_reliability_ok": true,
+     "rho_activity_vehicle": -0.06331767782039559
+    }
+   }
+  },
+  "aggregate": {
+   "esm2_650m": {
+    "n_genes": 10,
+    "mean_rho_vehicle": 0.2149460340298837,
+    "mean_rho_hsp90i": 0.4060909632274903,
+    "mean_delta": 0.19114492919760662,
+    "median_delta": 0.15115579293405307,
+    "n_positive": 10,
+    "n_negative": 0,
+    "wilcoxon_p": 0.001953125,
+    "sign_test_p": 0.001953125,
+    "bootstrap_ci_mean": [
+     0.09452778437235704,
+     0.29819626809322053
+    ],
+    "mean_delta_disattenuated": 0.2020244650663344,
+    "median_delta_disattenuated": 0.15683927027232014,
+    "wilcoxon_p_disattenuated": 0.005859375,
+    "mean_rho_delta_abundance": 0.17754506738984444,
+    "median_rho_delta_abundance": 0.3046779447534676,
+    "n_positive_delta_abundance": 7,
+    "wilcoxon_p_rho_delta_abundance": 0.16015625,
+    "sign_test_p_rho_delta_abundance": 0.34375,
+    "mean_rho_delta_disattenuated": 0.34838966401330845,
+    "wilcoxon_p_rho_delta_disattenuated": 0.130859375,
+    "mean_rho_activity_vehicle": 0.12410627865613888,
+    "baseline_delta_spearman": -0.7454545454545454,
+    "baseline_delta_p": 0.013330146315440054,
+    "robustness": {
+     "excluding_ARAF": {
+      "mean_delta": 0.20745865360860477,
+      "n_positive": 9,
+      "n_genes": 9,
+      "wilcoxon_p": 0.00390625
+     },
+     "excluding_MET_RET": {
+      "mean_delta": 0.12157161799818758,
+      "n_positive": 8,
+      "n_genes": 8,
+      "wilcoxon_p": 0.0078125
+     }
+    },
+    "cluster_equal": {
+     "clusters": [
+      "RAF",
+      "MEK",
+      "KSR",
+      "RTK",
+      "adaptor/GEF"
+     ],
+     "n_clusters": 5,
+     "delta": {
+      "n": 5,
+      "mean": 0.1596908474143962,
+      "median": 0.13577655113083964,
+      "n_positive": 5,
+      "n_negative": 0,
+      "values": [
+       0.09229639334410854,
+       0.20665925297485244,
+       0.0028505320016727342,
+       0.36087150762050774,
+       0.13577655113083964
+      ],
+      "wilcoxon_p": 0.0625,
+      "sign_test_p": 0.0625,
+      "bootstrap_ci_mean": [
+       0.06150144846479584,
+       0.2683441548331146
+      ]
+     },
+     "delta_disattenuated": {
+      "n": 5,
+      "mean": 0.16623743151864437,
+      "median": 0.1367154960764172,
+      "n_positive": 5,
+      "n_negative": 0,
+      "values": [
+       0.09817109891641781,
+       0.19684273301395921,
+       0.001521548474763823,
+       0.39793628111166374,
+       0.1367154960764172
+      ],
+      "wilcoxon_p": 0.0625,
+      "sign_test_p": 0.0625,
+      "bootstrap_ci_mean": [
+       0.05991569547093369,
+       0.2857390876655653
+      ]
+     },
+     "rho_delta_abundance": {
+      "n": 5,
+      "mean": 0.18123694856022768,
+      "median": 0.3260672497798565,
+      "n_positive": 3,
+      "n_negative": 2,
+      "values": [
+       -0.07505516476997391,
+       0.3260672497798565,
+       -0.09949642447695803,
+       0.3466545054286985,
+       0.4080145768395153
+      ],
+      "wilcoxon_p": 0.3125,
+      "sign_test_p": 1.0,
+      "bootstrap_ci_mean": [
+       -0.005377986554429892,
+       0.3670810828632568
+      ]
+     }
+    }
+   },
+   "thermompnn": {
+    "n_genes": 10,
+    "mean_rho_vehicle": 0.21946228079737648,
+    "mean_rho_hsp90i": 0.40026657258581705,
+    "mean_delta": 0.18080429178844057,
+    "median_delta": 0.15778592912162598,
+    "n_positive": 9,
+    "n_negative": 1,
+    "wilcoxon_p": 0.005859375,
+    "sign_test_p": 0.021484375,
+    "bootstrap_ci_mean": [
+     0.08979447876336996,
+     0.2795184555388413
+    ],
+    "mean_delta_disattenuated": 0.18754117872234147,
+    "median_delta_disattenuated": 0.15716122137722663,
+    "wilcoxon_p_disattenuated": 0.005859375,
+    "mean_rho_delta_abundance": 0.1946686088091064,
+    "median_rho_delta_abundance": 0.28154841771516814,
+    "n_positive_delta_abundance": 7,
+    "wilcoxon_p_rho_delta_abundance": 0.083984375,
+    "sign_test_p_rho_delta_abundance": 0.34375,
+    "mean_rho_delta_disattenuated": 0.36050296288387895,
+    "wilcoxon_p_rho_delta_disattenuated": 0.064453125,
+    "mean_rho_activity_vehicle": 0.04654811187427202,
+    "baseline_delta_spearman": -0.41818181818181815,
+    "baseline_delta_p": 0.22911284098281892,
+    "robustness": {
+     "excluding_ARAF": {
+      "mean_delta": 0.2032070040377461,
+      "n_positive": 9,
+      "n_genes": 9,
+      "wilcoxon_p": 0.00390625
+     },
+     "excluding_MET_RET": {
+      "mean_delta": 0.12031756411832588,
+      "n_positive": 7,
+      "n_genes": 8,
+      "wilcoxon_p": 0.0234375
+     }
+    },
+    "cluster_equal": {
+     "clusters": [
+      "RAF",
+      "MEK",
+      "KSR",
+      "RTK",
+      "adaptor/GEF"
+     ],
+     "n_clusters": 5,
+     "delta": {
+      "n": 5,
+      "mean": 0.15724823993649498,
+      "median": 0.15671455761591702,
+      "n_positive": 5,
+      "n_negative": 0,
+      "values": [
+       0.06364212713831184,
+       0.22494432688188465,
+       0.006153619524650211,
+       0.3347865685217112,
+       0.15671455761591702
+      ],
+      "wilcoxon_p": 0.0625,
+      "sign_test_p": 0.0625,
+      "bootstrap_ci_mean": [
+       0.05926121018836823,
+       0.258589231917066
+      ]
+     },
+     "delta_disattenuated": {
+      "n": 5,
+      "mean": 0.1606707428076401,
+      "median": 0.15755759342613895,
+      "n_positive": 5,
+      "n_negative": 0,
+      "values": [
+       0.06612206982822061,
+       0.2089216266264437,
+       0.005306270706232519,
+       0.3654461534511647,
+       0.15755759342613895
+      ],
+      "wilcoxon_p": 0.0625,
+      "sign_test_p": 0.0625,
+      "bootstrap_ci_mean": [
+       0.05819250171467237,
+       0.2715314373563321
+      ]
+     },
+     "rho_delta_abundance": {
+      "n": 5,
+      "mean": 0.20388825801696864,
+      "median": 0.33623017632855723,
+      "n_positive": 3,
+      "n_negative": 2,
+      "values": [
+       -0.058480521334757285,
+       0.37174548801862106,
+       -0.09577566070348069,
+       0.33623017632855723,
+       0.46572180777590283
+      ],
+      "wilcoxon_p": 0.3125,
+      "sign_test_p": 1.0,
+      "bootstrap_ci_mean": [
+       0.005187596914684345,
+       0.402232953583521
+      ]
+     }
+    }
+   },
+   "mpnn": {
+    "n_genes": 10,
+    "mean_rho_vehicle": 0.2381023503801005,
+    "mean_rho_hsp90i": 0.42276792977880717,
+    "mean_delta": 0.18466557939870668,
+    "median_delta": 0.16082392421014585,
+    "n_positive": 8,
+    "n_negative": 2,
+    "wilcoxon_p": 0.009765625,
+    "sign_test_p": 0.109375,
+    "bootstrap_ci_mean": [
+     0.08533542429294926,
+     0.29260662844033386
+    ],
+    "mean_delta_disattenuated": 0.1925724300868749,
+    "median_delta_disattenuated": 0.16556052122612402,
+    "wilcoxon_p_disattenuated": 0.013671875,
+    "mean_rho_delta_abundance": 0.1720428114082363,
+    "median_rho_delta_abundance": 0.28177111946494204,
+    "n_positive_delta_abundance": 7,
+    "wilcoxon_p_rho_delta_abundance": 0.10546875,
+    "sign_test_p_rho_delta_abundance": 0.34375,
+    "mean_rho_delta_disattenuated": 0.33469878293297345,
+    "wilcoxon_p_rho_delta_disattenuated": 0.083984375,
+    "mean_rho_activity_vehicle": 0.05273850858156203,
+    "baseline_delta_spearman": -0.6,
+    "baseline_delta_p": 0.06668799999999998,
+    "robustness": {
+     "excluding_ARAF": {
+      "mean_delta": 0.20826298624773817,
+      "n_positive": 8,
+      "n_genes": 9,
+      "wilcoxon_p": 0.0078125
+     },
+     "excluding_MET_RET": {
+      "mean_delta": 0.1182476814177361,
+      "n_positive": 6,
+      "n_genes": 8,
+      "wilcoxon_p": 0.0390625
+     }
+    },
+    "cluster_equal": {
+     "clusters": [
+      "RAF",
+      "MEK",
+      "KSR",
+      "RTK",
+      "adaptor/GEF"
+     ],
+     "n_clusters": 5,
+     "delta": {
+      "n": 5,
+      "mean": 0.15701680736932935,
+      "median": 0.14315895618409466,
+      "n_positive": 4,
+      "n_negative": 1,
+      "values": [
+       0.05731074424833577,
+       0.23912490191322647,
+       -0.008423248864271038,
+       0.35391268336526094,
+       0.14315895618409466
+      ],
+      "wilcoxon_p": 0.125,
+      "sign_test_p": 0.375,
+      "bootstrap_ci_mean": [
+       0.04818678939044482,
+       0.27163473925146897
+      ]
+     },
+     "delta_disattenuated": {
+      "n": 5,
+      "mean": 0.1614008877537399,
+      "median": 0.14418659033799608,
+      "n_positive": 4,
+      "n_negative": 1,
+      "values": [
+       0.05752882075552146,
+       0.22977159265278707,
+       -0.011427878945715009,
+       0.3869453139681099,
+       0.14418659033799608
+      ],
+      "wilcoxon_p": 0.125,
+      "sign_test_p": 0.375,
+      "bootstrap_ci_mean": [
+       0.047277694791521795,
+       0.2896272710625276
+      ]
+     },
+     "rho_delta_abundance": {
+      "n": 5,
+      "mean": 0.17830700628110854,
+      "median": 0.33965492524855373,
+      "n_positive": 3,
+      "n_negative": 2,
+      "values": [
+       -0.11063956522871592,
+       0.37086236263714434,
+       -0.1178819340849048,
+       0.33965492524855373,
+       0.4095392428334654
+      ],
+      "wilcoxon_p": 0.3125,
+      "sign_test_p": 1.0,
+      "bootstrap_ci_mean": [
+       -0.02347761467573754,
+       0.38009162723795464
+      ]
+     }
+    }
+   }
+  }
+ },
+ "condition_coupling": {
+  "ARAF": {
+   "n": 4966,
+   "rho_HSP90i_abundance_vs_vehicle_activity": -0.3523797907413792,
+   "rho_HSP90i_abundance_vs_vehicle_abundance": 0.43067740649946984
+  },
+  "BRAF": {
+   "n": 12867,
+   "rho_HSP90i_abundance_vs_vehicle_activity": -0.21375745575483,
+   "rho_HSP90i_abundance_vs_vehicle_abundance": 0.4441754267989849
+  },
+  "EGFR": {
+   "n": 8447,
+   "rho_HSP90i_abundance_vs_vehicle_activity": 0.19644201665531266,
+   "rho_HSP90i_abundance_vs_vehicle_abundance": 0.7151816141298982
+  },
+  "KSR2": {
+   "n": 8633,
+   "rho_HSP90i_abundance_vs_vehicle_activity": -0.4670634933545079,
+   "rho_HSP90i_abundance_vs_vehicle_abundance": 0.6296016317373708
+  },
+  "MAP2K1": {
+   "n": 6879,
+   "rho_HSP90i_abundance_vs_vehicle_activity": -0.1079882598797404,
+   "rho_HSP90i_abundance_vs_vehicle_abundance": 0.45693979806699303
+  },
+  "MAP2K2": {
+   "n": 7284,
+   "rho_HSP90i_abundance_vs_vehicle_activity": -0.1749970721864813,
+   "rho_HSP90i_abundance_vs_vehicle_abundance": 0.4565419029070875
+  },
+  "MET": {
+   "n": 7530,
+   "rho_HSP90i_abundance_vs_vehicle_activity": 0.16850987607348206,
+   "rho_HSP90i_abundance_vs_vehicle_abundance": 0.39535259335727024
+  },
+  "RAF1": {
+   "n": 11632,
+   "rho_HSP90i_abundance_vs_vehicle_activity": -0.06355812246947803,
+   "rho_HSP90i_abundance_vs_vehicle_abundance": 0.6872782283569335
+  },
+  "RET": {
+   "n": 8545,
+   "rho_HSP90i_abundance_vs_vehicle_activity": -0.15710794845366563,
+   "rho_HSP90i_abundance_vs_vehicle_abundance": 0.5076191129876867
+  },
+  "SOS2": {
+   "n": 7406,
+   "rho_HSP90i_abundance_vs_vehicle_activity": -0.3493452550443026,
+   "rho_HSP90i_abundance_vs_vehicle_abundance": 0.758835536614161
+  }
+ },
+ "budget24": {
+  "B": 24,
+  "main_full_14cluster_DMSO": {
+   "S_act": {
+    "dp_p": 0.13169642857142858,
+    "zhr": 0.3392857142857143,
+    "ef": 2.6247591837121353
+   },
+   "S_stb": {
+    "dp_p": 0.07341269841269842,
+    "zhr": 0.23809523809523808,
+    "ef": 1.445899545890813
+   },
+   "C2": {
+    "dp_p": 0.11681547619047619,
+    "zhr": 0.39880952380952384,
+    "ef": 2.1809558269392735
+   },
+   "C4": {
+    "dp_p": 0.14831349206349206,
+    "zhr": 0.2857142857142857,
+    "ef": 2.8504725043390997
+   }
+  },
+  "subset_vehicle_5cluster": {
+   "clusters": {
+    "RAF": [
+     "ARAF",
+     "BRAF",
+     "RAF1"
+    ],
+    "MEK": [
+     "MAP2K1",
+     "MAP2K2"
+    ],
+    "KSR": [
+     "KSR2"
+    ],
+    "RTK": [
+     "EGFR",
+     "MET",
+     "RET"
+    ],
+    "adaptor/GEF": [
+     "SOS2"
+    ]
+   },
+   "strategies": {
+    "S_act": {
+     "dp_p": {
+      "gene_mean": 0.041666666666666664,
+      "cluster_mean": 0.030555555555555555,
+      "cluster_units": [
+       0.08333333333333333,
+       0.041666666666666664,
+       0.0,
+       0.027777777777777776,
+       0.0
+      ]
+     },
+     "zhr": {
+      "gene_mean": 0.4,
+      "cluster_mean": 0.5666666666666667,
+      "cluster_units": [
+       0.0,
+       0.5,
+       1.0,
+       0.3333333333333333,
+       1.0
+      ]
+     },
+     "base_dual": {
+      "gene_mean": 0.02209343761293427,
+      "cluster_mean": 0.019476836667158402,
+      "cluster_units": [
+       0.021602768851538195,
+       0.03668456669037111,
+       0.005668016194331984,
+       0.021830044200051586,
+       0.011598787399499143
+      ]
+     }
+    },
+    "S_stb": {
+     "dp_p": {
+      "gene_mean": 0.020833333333333332,
+      "cluster_mean": 0.015277777777777777,
+      "cluster_units": [
+       0.027777777777777776,
+       0.020833333333333332,
+       0.0,
+       0.027777777777777776,
+       0.0
+      ]
+     },
+     "zhr": {
+      "gene_mean": 0.5,
+      "cluster_mean": 0.6333333333333333,
+      "cluster_units": [
+       0.3333333333333333,
+       0.5,
+       1.0,
+       0.3333333333333333,
+       1.0
+      ]
+     },
+     "base_dual": {
+      "gene_mean": 0.02209343761293427,
+      "cluster_mean": 0.019476836667158402,
+      "cluster_units": [
+       0.021602768851538195,
+       0.03668456669037111,
+       0.005668016194331984,
+       0.021830044200051586,
+       0.011598787399499143
+      ]
+     }
+    },
+    "C2": {
+     "dp_p": {
+      "gene_mean": 0.024999999999999998,
+      "cluster_mean": 0.020833333333333332,
+      "cluster_units": [
+       0.041666666666666664,
+       0.0625,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "zhr": {
+      "gene_mean": 0.7,
+      "cluster_mean": 0.7666666666666666,
+      "cluster_units": [
+       0.3333333333333333,
+       0.5,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "base_dual": {
+      "gene_mean": 0.02209343761293427,
+      "cluster_mean": 0.019476836667158402,
+      "cluster_units": [
+       0.021602768851538195,
+       0.03668456669037111,
+       0.005668016194331984,
+       0.021830044200051586,
+       0.011598787399499143
+      ]
+     }
+    },
+    "C4": {
+     "dp_p": {
+      "gene_mean": 0.0375,
+      "cluster_mean": 0.029166666666666667,
+      "cluster_units": [
+       0.05555555555555555,
+       0.0625,
+       0.0,
+       0.027777777777777776,
+       0.0
+      ]
+     },
+     "zhr": {
+      "gene_mean": 0.4,
+      "cluster_mean": 0.5666666666666667,
+      "cluster_units": [
+       0.0,
+       0.5,
+       1.0,
+       0.3333333333333333,
+       1.0
+      ]
+     },
+     "base_dual": {
+      "gene_mean": 0.02209343761293427,
+      "cluster_mean": 0.019476836667158402,
+      "cluster_units": [
+       0.021602768851538195,
+       0.03668456669037111,
+       0.005668016194331984,
+       0.021830044200051586,
+       0.011598787399499143
+      ]
+     }
+    }
+   },
+   "contrasts": {
+    "C2_minus_S_act": {
+     "dp_p": {
+      "gene_mean": -0.016666666666666666,
+      "cluster_mean": -0.00972222222222222,
+      "cluster_units": [
+       -0.041666666666666664,
+       0.020833333333333336,
+       0.0,
+       -0.027777777777777776,
+       0.0
+      ]
+     },
+     "zhr": {
+      "gene_mean": 0.3,
+      "cluster_mean": 0.19999999999999998,
+      "cluster_units": [
+       0.3333333333333333,
+       0.0,
+       0.0,
+       0.6666666666666666,
+       0.0
+      ]
+     }
+    },
+    "C4_minus_S_act": {
+     "dp_p": {
+      "gene_mean": -0.0041666666666666675,
+      "cluster_mean": -0.0013888888888888887,
+      "cluster_units": [
+       -0.02777777777777778,
+       0.020833333333333336,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "zhr": {
+      "gene_mean": 0.0,
+      "cluster_mean": 0.0,
+      "cluster_units": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "S_stb_minus_S_act": {
+     "dp_p": {
+      "gene_mean": -0.020833333333333332,
+      "cluster_mean": -0.015277777777777779,
+      "cluster_units": [
+       -0.05555555555555556,
+       -0.020833333333333332,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "zhr": {
+      "gene_mean": 0.1,
+      "cluster_mean": 0.06666666666666667,
+      "cluster_units": [
+       0.3333333333333333,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "note": "Same 10 genes / 5 available clusters under vehicle; equal-cluster weighting. This subset does NOT reproduce the full 14-cluster main contrast even under DMSO."
+  },
+  "hsp90i": {
+   "dp_p": null,
+   "zhr": null,
+   "not_computable_reason": "No HSP90i activity score set exists (0/17 Tier-2 genes), so the double-positive endpoint cannot be evaluated under HSP90i.",
+   "abundance_only_analogue": {
+    "definition": "Mean within-gene percentile of HSP90i abundance for the same top-24 variants; P80 precision with 20% base rate. This is NOT DP-P and must not be compared numerically with the 4% double-positive endpoint.",
+    "strategies": {
+     "S_act": {
+      "hsp90i_mean_percentile": {
+       "gene_mean": 0.62569584842305,
+       "cluster_mean": 0.6149094158751359,
+       "cluster_units": [
+        0.6078148307168276,
+        0.6119951711151872,
+        0.5298901501988494,
+        0.6773932861529889,
+        0.6474536411918265
+       ]
+      },
+      "veh_mean_percentile": {
+       "gene_mean": 0.5593576636819374,
+       "cluster_mean": 0.55155162535225,
+       "cluster_units": [
+        0.578787522536877,
+        0.5927102024237239,
+        0.5173269238194524,
+        0.5427666312803232,
+        0.5261668467008732
+       ]
+      },
+      "percentile_delta": {
+       "gene_mean": 0.06633818474111255,
+       "cluster_mean": 0.06335779052288595,
+       "cluster_units": [
+        0.029027308179950518,
+        0.019284968691463487,
+        0.0125632263793969,
+        0.13462665487266562,
+        0.12128679449095328
+       ]
+      },
+      "hsp90i_p80_precision": {
+       "gene_mean": 0.3002329192546584,
+       "cluster_mean": 0.2856625258799172,
+       "cluster_units": [
+        0.28459282263630087,
+        0.2826086956521739,
+        0.25,
+        0.36111111111111116,
+        0.25
+       ]
+      },
+      "veh_p80_precision": {
+       "gene_mean": 0.21063664596273293,
+       "cluster_mean": 0.19815389924085577,
+       "cluster_units": [
+        0.2359385783298827,
+        0.28260869565217395,
+        0.20833333333333334,
+        0.18055555555555555,
+        0.08333333333333333
+       ]
+      },
+      "hsp90i_p80_zero_hit": {
+       "gene_mean": 0.0,
+       "cluster_mean": 0.0,
+       "cluster_units": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "coverage": {
+       "gene_mean": 0.975,
+       "cluster_mean": 0.9805555555555555,
+       "cluster_units": [
+        0.9444444444444444,
+        0.9583333333333334,
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     },
+     "S_stb": {
+      "hsp90i_mean_percentile": {
+       "gene_mean": 0.5460283721381765,
+       "cluster_mean": 0.5659910662207288,
+       "cluster_units": [
+        0.44370454962107514,
+        0.6592482937920425,
+        0.5756641183057261,
+        0.5418354986219639,
+        0.6095028707628363
+       ]
+      },
+      "veh_mean_percentile": {
+       "gene_mean": 0.49526919333702846,
+       "cluster_mean": 0.5059615758900871,
+       "cluster_units": [
+        0.46435229893694935,
+        0.5052994675720426,
+        0.4895411019730492,
+        0.4944399942369542,
+        0.5761750167314399
+       ]
+      },
+      "percentile_delta": {
+       "gene_mean": 0.05075917880114799,
+       "cluster_mean": 0.060029490330641776,
+       "cluster_units": [
+        -0.020647749315874195,
+        0.15394882622,
+        0.08612301633267694,
+        0.04739550438500973,
+        0.033327854031396396
+       ]
+      },
+      "hsp90i_p80_precision": {
+       "gene_mean": 0.2590909090909091,
+       "cluster_mean": 0.2875219587176109,
+       "cluster_units": [
+        0.1728151075977163,
+        0.3632246376811594,
+        0.375,
+        0.2222222222222222,
+        0.30434782608695654
+       ]
+      },
+      "veh_p80_precision": {
+       "gene_mean": 0.21274703557312252,
+       "cluster_mean": 0.19026130873956962,
+       "cluster_units": [
+        0.2737703118137901,
+        0.1286231884057971,
+        0.125,
+        0.25,
+        0.17391304347826086
+       ]
+      },
+      "hsp90i_p80_zero_hit": {
+       "gene_mean": 0.0,
+       "cluster_mean": 0.0,
+       "cluster_units": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "coverage": {
+       "gene_mean": 0.9791666666666666,
+       "cluster_mean": 0.9791666666666667,
+       "cluster_units": [
+        0.9583333333333334,
+        0.9791666666666667,
+        1.0,
+        1.0,
+        0.9583333333333334
+       ]
+      }
+     },
+     "C2": {
+      "hsp90i_mean_percentile": {
+       "gene_mean": 0.6002221348684329,
+       "cluster_mean": 0.6157674202968856,
+       "cluster_units": [
+        0.5050814065870274,
+        0.655151706917504,
+        0.697261477277115,
+        0.6290348635541709,
+        0.5923076471486104
+       ]
+      },
+      "veh_mean_percentile": {
+       "gene_mean": 0.5202285090836337,
+       "cluster_mean": 0.5201506026495872,
+       "cluster_units": [
+        0.4807643079238759,
+        0.5364934187259505,
+        0.5555957758986834,
+        0.5517550215073495,
+        0.47614448919207697
+       ]
+      },
+      "percentile_delta": {
+       "gene_mean": 0.0799936257847991,
+       "cluster_mean": 0.09561681764729832,
+       "cluster_units": [
+        0.024317098663151477,
+        0.11865828819155361,
+        0.1416657013784316,
+        0.07727984204682144,
+        0.11616315795653347
+       ]
+      },
+      "hsp90i_p80_precision": {
+       "gene_mean": 0.2899327122153209,
+       "cluster_mean": 0.3118271221532091,
+       "cluster_units": [
+        0.19289164941338854,
+        0.3432971014492754,
+        0.5,
+        0.3055555555555555,
+        0.21739130434782608
+       ]
+      },
+      "veh_p80_precision": {
+       "gene_mean": 0.21384575569358177,
+       "cluster_mean": 0.1987232574189096,
+       "cluster_units": [
+        0.22248102139406487,
+        0.2554347826086957,
+        0.25,
+        0.22222222222222224,
+        0.043478260869565216
+       ]
+      },
+      "hsp90i_p80_zero_hit": {
+       "gene_mean": 0.0,
+       "cluster_mean": 0.0,
+       "cluster_units": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "coverage": {
+       "gene_mean": 0.975,
+       "cluster_mean": 0.9763888888888889,
+       "cluster_units": [
+        0.9444444444444444,
+        0.9791666666666667,
+        1.0,
+        1.0,
+        0.9583333333333334
+       ]
+      }
+     },
+     "C4": {
+      "hsp90i_mean_percentile": {
+       "gene_mean": 0.6426884174221545,
+       "cluster_mean": 0.640636785213918,
+       "cluster_units": [
+        0.6530347742312952,
+        0.6342607099033415,
+        0.6203810957952045,
+        0.6416849948930119,
+        0.6538223512467369
+       ]
+      },
+      "veh_mean_percentile": {
+       "gene_mean": 0.5699311573935102,
+       "cluster_mean": 0.5680065686793652,
+       "cluster_units": [
+        0.6012093564878579,
+        0.5844125770936813,
+        0.61311247538515,
+        0.5362237202344395,
+        0.5050747141956972
+       ]
+      },
+      "percentile_delta": {
+       "gene_mean": 0.07275726002864435,
+       "cluster_mean": 0.0726302165345528,
+       "cluster_units": [
+        0.05182541774343729,
+        0.04984813280966016,
+        0.007268620410054441,
+        0.10546127465857243,
+        0.1487476370510397
+       ]
+      },
+      "hsp90i_p80_precision": {
+       "gene_mean": 0.3076086956521739,
+       "cluster_mean": 0.2847826086956522,
+       "cluster_units": [
+        0.3810386473429952,
+        0.27898550724637683,
+        0.25,
+        0.3055555555555556,
+        0.20833333333333334
+       ]
+      },
+      "veh_p80_precision": {
+       "gene_mean": 0.2260540184453228,
+       "cluster_mean": 0.2302316644707949,
+       "cluster_units": [
+        0.26377909530083443,
+        0.276268115942029,
+        0.3333333333333333,
+        0.1527777777777778,
+        0.125
+       ]
+      },
+      "hsp90i_p80_zero_hit": {
+       "gene_mean": 0.0,
+       "cluster_mean": 0.0,
+       "cluster_units": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "coverage": {
+       "gene_mean": 0.9833333333333334,
+       "cluster_mean": 0.9875,
+       "cluster_units": [
+        0.9583333333333334,
+        0.9791666666666667,
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    "paired_condition_test_percentile_delta": {
+     "S_act": {
+      "n": 10,
+      "mean": 0.06633818474111255,
+      "median": 0.0635780127600465,
+      "n_positive": 8,
+      "n_negative": 2,
+      "values": [
+       -0.1463954893274265,
+       0.17977907758641082,
+       0.07206207331991633,
+       0.0125632263793969,
+       -0.016524014817249702,
+       0.055093952200176675,
+       0.19171646746347942,
+       0.053698336280867225,
+       0.14010142383460114,
+       0.12128679449095328
+      ],
+      "wilcoxon_p": 0.083984375,
+      "sign_test_p": 0.109375,
+      "bootstrap_ci_mean": [
+       0.003082988574837734,
+       0.12310613531018798
+      ]
+     },
+     "S_stb": {
+      "n": 10,
+      "mean": 0.05075917880114799,
+      "median": 0.03808483592929289,
+      "n_positive": 8,
+      "n_negative": 2,
+      "values": [
+       -0.06412299287327743,
+       -0.007292557187637637,
+       0.026237125606724285,
+       0.08612301633267694,
+       0.1486624018610061,
+       0.15923525057899388,
+       0.07310756972111551,
+       0.00947230211329248,
+       0.04284181782718939,
+       0.033327854031396396
+      ],
+      "wilcoxon_p": 0.037109375,
+      "sign_test_p": 0.109375,
+      "bootstrap_ci_mean": [
+       0.010936851873919061,
+       0.09165305840792434
+      ]
+     },
+     "C2": {
+      "n": 10,
+      "mean": 0.0799936257847991,
+      "median": 0.08455913746223671,
+      "n_positive": 9,
+      "n_negative": 1,
+      "values": [
+       -0.09616697893501899,
+       0.08071682080775108,
+       0.07943648632650645,
+       0.1416657013784316,
+       0.0671222254531356,
+       0.1701943509299716,
+       0.057381584772023014,
+       0.08840145411672234,
+       0.09502145504193485,
+       0.11616315795653347
+      ],
+      "wilcoxon_p": 0.037109375,
+      "sign_test_p": 0.021484375,
+      "bootstrap_ci_mean": [
+       0.03323385689293123,
+       0.11624529662624276
+      ]
+     },
+     "C4": {
+      "n": 10,
+      "mean": 0.07275726002864435,
+      "median": 0.09614392412844357,
+      "n_positive": 8,
+      "n_negative": 2,
+      "values": [
+       -0.10467848033293059,
+       0.18776039818747656,
+       0.06140740302276941,
+       0.007268620410054441,
+       -0.020197247261800905,
+       0.11989351288112123,
+       0.12461266046923418,
+       0.07239433537576591,
+       0.13036376048371368,
+       0.1487476370510397
+      ],
+      "wilcoxon_p": 0.037109375,
+      "sign_test_p": 0.109375,
+      "bootstrap_ci_mean": [
+       0.017934263665130578,
+       0.12270052637448975
+      ]
+     }
+    }
+   }
+  }
+ },
+ "sanity_checks": {
+  "wt_mismatch_total": 0,
+  "bad_position_total": 0,
+  "other_gene_dropped": 0,
+  "canonical_C2_contrast": -0.014880952380952375,
+  "canonical_C4_contrast": 0.016617063492063502
+ },
+ "limitations": [
+  "HSP90i arms are abundance-only; DP-P and ZHR are undefined under HSP90i.",
+  "Only 10 of 17 Tier-2 genes have HSP90i arms; ERBB2, GRB2, KRAS, KSR1, MRAS, PTPN11 and SOS1 are absent.",
+  "The 10-gene subset covers 5 of 14 clusters and does not reproduce the full DMSO main contrast (subset C2-S_act DP-P -0.010, C4-S_act +0.001).",
+  "Model scores cover only modelled/structured regions: 31-49% of residues for ARAF, EGFR, KSR2, MET, RET and SOS2.",
+  "ARAF vehicle is the N-terminal construct only while HSP90i combines N- and C-terminal constructs; model scores only cover residues 2-296, so the paired ARAF analysis is N-terminal.",
+  "Single drug concentration/timepoint; no dose-response or time-course.",
+  "The correlation increase is similar for all three models, so it is not specific to ThermoMPNN/stability.",
+  "Replicate-reliability correction preserves the increase, but the direct H-V abundance-change correlation is only 7/10 positive (ThermoMPNN Wilcoxon p=0.08) and is inconclusive.",
+  "The increase is heterogeneous and inversely related to the vehicle baseline correlation, especially for ESM-2 (Spearman rho=-0.75 across genes), so part of it is consistent with regression to the mean or with removal of a confounder that mattered most where baseline prediction was poor.",
+  "Post hoc, exploratory, not preregistered; no multiplicity correction across models/endpoints."
+ ]
+}

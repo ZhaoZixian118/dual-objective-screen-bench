@@ -1,0 +1,182 @@
+# Dual-Objective Screen Bench
+
+**Practical Limits of Training-Free Model Combination for Small-Budget Dual-Objective Protein Screening**
+
+[License: MIT (Code)](LICENSE)
+[License: CC BY 4.0 (Data)](DATA_LICENSE)
+
+First-round protein engineering campaigns rarely screen thousands of variants. In practice, a wet lab assays **12–96 single substitutions**—a single 96-well plate or a focused panel of 12–48 designs—and needs label-free rankers that recover mutations preserving **both cellular abundance and functional activity** without returning an empty plate. Combining an evolutionary sequence language model with a structure-conditioned or thermodynamic stability ($\Delta\Delta G$) predictor is widely assumed to improve multi-objective yield, yet this assumption had not been tested systematically in the low-$N$ screening regime with cluster-aware statistical inference.
+
+This repository contains the analysis pipeline, preregistered protocols, processed benchmark tables, and methodological documentation accompanying our evaluation of **five off-the-shelf predictors across four modeling paradigms** on **24 human proteins** (**173,005 paired single substitutions**; **865,025 variant scores**).
+
+## Methodological Overview & Core Findings
+
+### 1. Small-Budget Dual-Objective Framing (`DP-P@B` and `ZHR@B`)
+
+At screening budgets of $B \in \{12, 24, 48, 96\}$ (primary budget $B = 24$), genome-wide rank correlation is a poor proxy for plate-level yield. Because deep mutational scanning (DMS) assays vary in dynamic range across proteins, a substitution is defined as **dual-positive** when both its intracellular abundance and its functional activity lie at or above the within-protein **80th percentile** ($\text{P80} \times \text{P80}$):
+
+- **Dual-positive precision (`DP-P@B`, primary endpoint):** fraction of the top-$B$ selected variants that are dual-positive.
+- **Zero-hit risk (`ZHR@B`, secondary endpoint):** empirical probability that a plate of $B$ selections contains zero dual-positive hits. Under our preregistered gatekeeping hierarchy, `ZHR@24` is tested formally only if the primary `DP-P@24` contrast reaches two-sided $\alpha = 0.05$.
+- **Enrichment factor (`EF`):** $\text{DP-P@}B$ divided by the protein's unweighted base dual-positive rate.
+
+Sensitivity checks verify stability across $\text{P70}/\text{P80}/\text{P90}$ cutoffs and two **wild-type-anchored** definitions (requiring both readouts to exceed the within-protein synonymous median, either alone or jointly with $\text{P80}$).
+
+### 2. Family-Level 14-Cluster Inference & Non-Superiority Testing
+
+The 24-protein panel combines **7 Tier 1 metabolic and disease-associated enzymes** (`CYP2C9`, `VKORC1`, `NUDT15`, `PTEN`, `GCK`, `G6PD`, `PRKN`, where abundance and activity are positively coupled) with **17 Tier 2 MAPK-pathway proteins** from a single LABEL-seq atlas (predominantly negatively coupled, including 5 non-catalytic scaffolds, adaptors, or GEFs: `GRB2`, `KSR1`, `KSR2`, `SOS1`, `SOS2`). Treating 17 co-assayed proteins from one signaling pathway as independent inflates effective sample size.
+
+- **Primary inferential unit (14 clusters):** the 7 Tier 1 proteins plus 7 MAPK homology/functional-module clusters (`RAS`, `RAF`, `MEK`, `KSR`, `RTK`, `adaptor/GEF`, `PTPN11`). Both the conservative **8-cluster** platform grouping (collapsing all 17 MAPK genes into one cluster) and unweighted **24-protein** averages are reported alongside it.
+- **Wild cluster bootstrap-$t$:** cluster means are computed first ($\text{df} = G - 1$), and paired contrasts are evaluated via an unrestricted wild cluster bootstrap-$t$ with Rademacher weights ($\pm 1$; Webb six-point weights are included as a check for $G = 8$).
+- **Preregistered non-superiority test:** before any combination rule was scored, we locked a practical gain threshold of **$\Delta\text{DP-P@24} \ge +0.05$** ($+5$ percentage points, or $\approx 1.2$ extra hits per 24-variant plate) in our `2026-11-25` protocol. We test $H_0: \Delta \ge +0.05$ directly using a one-sided cluster-level $t$-test (plus exact sign-flip test), with Holm adjustment across the six locked four-paradigm fusion rules (`E1`–`E6`).
+
+### 3. Five Predictors Spanning Four Modeling Paradigms
+
+All five models were scored on the identical frozen set of **173,005 single substitutions** using single-chain AlphaFold Protein Structure Database v6 structures (selecting the isoform with maximum wild-type sequence agreement):
+
+| Paradigm | Model | Scoring Protocol |
+|---|---|---|
+| **Sequence language model** | `ESM-2 650M` | Masked marginal likelihood (whole-chain rotary embeddings, max length 1,600 aa) |
+| **Structure-conditioned inverse folding** | `ProteinMPNN` (`v_48_020`) | Per-position conditional log-likelihood ratio on fixed WT backbone (mean of 10 stochastic decodings) |
+| **Geometric inverse folding** | `ESM-IF1` (GVP-Transformer) | Backbone N, C$\alpha$, C coordinates; cached encoder, summed decoder $\log P(\text{mut}) - \log P(\text{wt})$ |
+| **Joint sequence–3Di language model** | `SaProt-650M-AF2` | Joint AA $\times$ Foldseek 3Di vocabulary (`pLDDT < 70` masked to `#`); amino-acid masked marginal summed over 20 3Di states |
+| **Supervised $\Delta\Delta G$ regression** | `ThermoMPNN` | Supervised stability predictor trained on external data including MegaScale; negated so higher = more stable |
+
+Here, *training-free* means zero labels from the 24-protein benchmark were used to fit, tune, or weight any predictor or fusion rule. For `SaProt-650M-AF2` and `ESM-IF1`, the 6 chains exceeding 1,022 residues (`EGFR`, `ERBB2`, `MET`, `RET`, `SOS1`, `SOS2`) were scored with two overlapping 1,022-aa windows, assigning each mutation to the window where it sits closest to the center (validated on `KRAS` at $\rho = 0.970$). An MMseqs2 homology audit ($24 \times 298$ MegaScale domains, $E \le 10^{-3}$) flagged only `GRB2` (SH3 domains); removing `GRB2` leaves the primary contrast unchanged ($\Delta = -0.0149$).
+
+### 4. Why Training-Free Fusion Plateaus: Three Empirical Mechanisms
+
+Rank fusion fails to beat the best single model **not** because the predictors are redundant, but because of three measurable structural and statistical bottlenecks:
+
+1. **Nearly disjoint top-ranked sets:** `ESM-2` and `ThermoMPNN` share **zero top-12 variants in 21 of 24 proteins** (Gaussian-copula null expectation: $9.1/24$, Poisson-binomial $p = 1.6 \times 10^{-7}$; at $B = 24$: $15/24$ vs. $2.5/24$, $p = 1.7 \times 10^{-11}$).
+2. **A ~2$\times$ per-model enrichment ceiling:** even though the two models nominate disjoint candidates, each model's non-overlapping top-12 set achieves only ~2-fold enrichment over the 0.034 unweighted base dual-positive rate (`ESM-2`: 0.084 [~2.5$\times$]; `ThermoMPNN`: 0.066 [~1.9$\times$]). Mixing in individually weaker, partially collinear models (`SaProt-650M-AF2`, `ESM-IF1`) dilutes top-$B$ precision rather than sharpening it.
+3. **Displacement into buried core sites:** reciprocal-rank fusion (`C2 RRF`) replaces **52%** of `ESM-2`'s top-24 picks with substitutions at significantly more buried positions (**$+4.5$ C$\alpha$ neighbors within 10 Å**, 95% CI $[+2.6, +6.4]$, wild-bootstrap $p = 4.5 \times 10^{-4}$; 12/14 clusters positive; across-protein medians $12.5 \to 18.0$). Shifting selections deeper into the hydrophobic core without an explicit activity signal fails to raise joint abundance–activity yield ($\Delta\text{DP-P} = -2.8$ pp, $p = 0.12$).
+
+**Out-of-sample weight tuning (50/50 cross-fitting & LOCO):** sweeping all linear rank mixtures $S_\alpha = (1-\alpha)u + \alpha v$ ($\alpha \in [0, 1]$, step 0.05) produces an apparent in-sample per-protein ceiling of **$+5.8$ pp** (`DP-P@24 = 0.1892` vs. `0.1317`). Under **200-split 50/50 cross-fitting**, however, the out-of-sample gain collapses to **$+0.32$ pp** (`0.1208` vs. `0.1176` for fixed $\alpha = 0$), and **leave-one-cluster-out (LOCO)** transfer retains only **$+1.24$ pp** (`0.1441`). Across the full four-paradigm simplex, LOCO drops below `ESM-2` (`0.119`), and 50/50 cross-fitting adds only $+1.02$ pp.
+
+### 5. Headline Benchmark Results ($B = 24$, Primary 14-Cluster Weighting)
+
+| Strategy / Model | DP-P@24 | ZHR@24 | $\Delta$ vs. ESM-2 (pp) | 95% CI (pp) | Non-superiority $p$ ($H_0: \Delta \ge +5$ pp) |
+|---|---:|---:|---:|---:|---:|
+| **ESM-2 650M** *(baseline)* | **0.132** | 0.339 | — | — | — |
+| ProteinMPNN (`v_48_020`) | 0.107 | 0.393 | $-2.5$ | — | — |
+| ESM-IF1 | 0.095 | — | $-3.7$ | — | — |
+| SaProt-650M-AF2 | 0.077 | — | $-5.5$ | — | — |
+| ThermoMPNN | 0.073 | **0.238** | $-5.8$ | — | — |
+| **C2 RRF** *(preregistered primary)* | 0.117 | 0.399 | **$-1.49$** | $[-3.3, +0.3]$ | **$2.1 \times 10^{-6}$** |
+| C4 stability-first *(exploratory)* | 0.148 | 0.286 | $+1.66$ | $[+0.2, +3.1]$ | *(fails P90, 24p, WT-anchor)* |
+| **E2** *(RRF: ESM-2 + ESM-IF1)* | 0.145 | — | $+1.31$ | $[-2.17, +4.80]$ | **0.023** *(Holm)* |
+| **E5** *(4-paradigm RRF)* | 0.130 | — | $-0.15$ | $[-3.11, +2.82]$ | **0.005** *(Holm)* |
+| **E6** *(all 5 models RRF)* | 0.140 | — | $+0.79$ | $[-2.74, +4.33]$ | **0.023** *(Holm)* |
+| Linear $\alpha$ (50/50 cross-fit) | 0.121 | — | **$+0.32$** | — | *(out-of-sample)* |
+| Linear $\alpha$ (LOCO) | 0.144 | — | $+1.24$ | — | *(transferable)* |
+
+**Practical guidance:** For a first-round library of $B = 12\text{--}96$ variants, default to a **goal-matched single predictor**—`ESM-2` when maximizing expected dual-positive yield (`DP-P@24 = 0.132`, $2.6\times$ over random), or `ThermoMPNN` (`ZHR@24 = 0.238`) / one-variant-per-site `ESM-2` (`ZHR@24 = 0.280`) as exploratory options when avoiding an empty plate is the top priority.
+
+## Repository Structure
+
+```text
+.
+├── LICENSE                             # MIT License (code)
+├── DATA_LICENSE                        # CC BY 4.0 License (derived benchmark & summaries)
+├── THIRD_PARTY_NOTICES.md              # Upstream attributions & SHP2 non-redistribution notice
+├── CITATION.cff                        # Citation metadata
+├── README.md
+├── environment.yml / requirements.txt  # Locked Python & external CLI versions
+├── mavedb_license_manifest.csv         # Per-URN license verification across all 58 MaveDB sets
+├── code/                               # Numbered scoring, statistical, and plotting scripts (62 files)
+│   ├── 15_prepare_tier3.py             # Tier 3 in vitro preparation (requires manual SHP2 download)
+│   ├── 63_build_benchmark_package.py   # Assembles the 5-model 865,025-score benchmark CSVs
+│   ├── 64_build_source_data.py         # Builds per-figure Source Data workbook (19 sheets)
+│   └── ...
+├── data/
+│   └── processed/
+│       └── paired/                     # Curated 24-protein paired abundance–activity tables (SHP2 excluded)
+├── preregistration/                    # Locked four-paradigm protocol amendment (2026-12-03)
+├── release/
+│   ├── screenbench.py                    # Standalone utility for benchmark loading & evaluation
+│   ├── BENCHMARK_SHA256SUMS.txt
+│   └── benchmark/
+│       └── SHA256SUMS.txt              # Checksums for Zenodo / Release-hosted 5-model score matrices
+└── results/
+    ├── sensitivity/                    # Cutoff, clustering, and hyperparameter sensitivity outputs
+    └── *.json, *.csv                   # Processed summary statistics for main & supplementary tables
+```
+
+Raw AlphaFold2 structures (`data/raw/`), pretrained model weights (`data/models/`, ~6.5 GB), and the merged 53 MB five-model score matrix (`release/benchmark/*.csv`, 865,025 rows) are excluded from Git tracking and hosted as a compressed archive (`dual-objective-benchmark-v1.0.tar.gz`, ~13 MB) in both GitHub Releases and Zenodo.
+
+## Environment & Software Versions
+
+All computations were verified with the following software stack:
+
+| Component | Version |
+|---|---|
+| Python / PyTorch | `3.10.20` / `2.12.0+cu130` |
+| fair-esm | `2.0.0` |
+| NumPy / SciPy / pandas | `1.26.3` / `1.15.3` / `2.3.3` |
+| scikit-learn / matplotlib / openpyxl | `1.7.2` / `3.9.2` / `3.1.5` |
+| Foldseek / MMseqs2 / ProteinMPNN | `8dc75c74` / `20.ae60e` / `v_48_020` |
+
+## Quick Reproduction Guide
+
+### 1. Clone and set up the environment
+
+```bash
+git clone https://github.com/ZhaoZixian118/dual-objective-screen-bench.git
+cd dual-objective-screen-bench
+
+conda env create -f environment.yml
+conda activate screen-bench
+```
+
+*(Alternatively, install Python packages into an existing Python 3.10 environment with `pip install -r requirements.txt`. External CLI tools `Foldseek` commit `8dc75c74` and `MMseqs2` `20.ae60e`, plus model weights, are needed only if re-running raw model inference from scratch.)*
+
+### 2. Download and verify the 5-model score matrix
+
+Download `dual-objective-benchmark-v1.0.tar.gz` from the [GitHub v1.0.0 Release Assets](https://github.com/ZhaoZixian118/dual-objective-screen-bench/releases) or from Zenodo (`[Zenodo DOI]`), extract it into `release/benchmark/`, and verify checksums:
+
+```bash
+tar -xzf dual-objective-benchmark-v1.0.tar.gz -C release/benchmark/
+(cd release/benchmark && sha256sum -c SHA256SUMS.txt)
+```
+
+### 3. Run downstream analyses and figure generation
+
+All paths resolve relative to the repository root (or `$SCREEN_BENCH_ROOT` if overridden). Run the numbered scripts in `code/` to reproduce cluster-level inference, four-paradigm RRF (`E1`–`E6`), 50/50 cross-fitting, LOCO simplex transfer, structural burial diagnostics, and publication figures:
+
+```bash
+# Optional: rebuild merged benchmark tables or per-figure Source Data workbook
+python code/63_build_benchmark_package.py
+python code/64_build_source_data.py
+```
+
+### 4. Optional: Manual SHP2 download for the Tier 3 *in vitro* check
+
+Experimental measurements for the purified *in vitro* SHP2 catalytic-domain dataset ($n = 87$ single substitutions; Lee et al., 2026) are licensed under **CC-BY-NC-ND 4.0** and are **not redistributed** in this repository or its Zenodo archive. To reproduce the Tier 3 *in vitro* rank-correlation check locally:
+
+1. Download the SHP2 dataset directly from the original OSF deposit: `https://doi.org/10.17605/OSF.IO/YGHQV`.
+2. Place the downloaded file in the input location expected by `code/15_prepare_tier3.py` (or pass the path via CLI/environment variable).
+3. Run:
+   ```bash
+   python code/15_prepare_tier3.py
+   ```
+
+All primary 24-protein benchmark analyses and figures run completely without SHP2.
+
+## Licensing & Citation
+
+This repository uses a dual-license model (see `THIRD_PARTY_NOTICES.md` for full upstream attributions):
+
+- **Code (`LICENSE`, MIT License):** all scripts in `code/` and `release/screenbench.py`.
+- **Curated Data, Scores & Protocols (`DATA_LICENSE`, CC BY 4.0):** the 24-protein paired benchmark, the 865,025-row five-model score matrix, processed summary tables, and the preregistration documents.
+- **Third-Party Data:** all 58 MaveDB score sets were verified as `CC0` (`mavedb_license_manifest.csv`); AlphaFold DB v6 and BglB (Carlin et al., 2017) are used under CC BY 4.0; SHP2 (Lee et al., 2026, CC-BY-NC-ND 4.0) is strictly excluded from redistribution.
+
+If you use this benchmark, score matrix, or evaluation pipeline, please cite:
+
+```bibtex
+@article{zhao2026practical,
+  title   = {Practical Limits of Training-Free Model Combination for Small-Budget Dual-Objective Protein Screening},
+  author  = {Zhao, Zixian},
+  year    = {2026},
+  note    = {Code and benchmark archived at https://github.com/ZhaoZixian118/dual-objective-screen-bench and Zenodo DOI: [Zenodo DOI]}
+}
+```

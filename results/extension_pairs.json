@@ -1,0 +1,1571 @@
+{
+ "generated_by": "code/52_extension_stats.py",
+ "seed": 20261126,
+ "B": 24,
+ "n_genes": 24,
+ "n_clusters": 14,
+ "methods": {
+  "data": "paired readouts data/processed/paired/{T1_,T2_}<GENE>.csv; model scores results/scores/{esm2_650m,mpnn,thermompnn}_<GENE>.csv; keys = variants present in paired data and all three score files",
+  "dual_positive": "both readouts >= within-protein P80 (numpy linear quantile, method='linear' default, exactly as code/31)",
+  "dp_p": "dual-positive hits among the top 24 selected variants, divided by 24",
+  "cluster_weighting": "14 clusters = 7 MAPK families (RAS, RAF, MEK, KSR, RTK, adaptor/GEF, PTPN11) + 7 Tier-1 singletons; mean of cluster means",
+  "rrf": "fused = sum_r 1/(60 + rank_r), rank 0 = best, ties broken by variant order; top 24",
+  "linear": "within-protein percentile rank/(n-1); S = w_esm2*u + w_mpnn*w + w_thermo*v; top B; LOCO chooses weights on the other 13 clusters",
+  "contrast": "paired per-protein delta vs ESM-2 top-24; cluster means; t CI df=13; wild bootstrap p (10000); exact sign-flip p (2^14); percentile cluster bootstrap (20000)"
+ },
+ "validation_against_canonical": {
+  "linear_thermo_cluster14_alpha0": {
+   "ours": 0.13169642857142858,
+   "canonical": 0.13169642857142858,
+   "abs_diff": 0.0
+  },
+  "linear_thermo_cluster14_best_global_alpha_value": {
+   "ours": 0.15302579365079366,
+   "canonical": 0.15302579365079366,
+   "abs_diff": 0.0
+  },
+  "linear_thermo_cluster14_oracle": {
+   "ours": 0.1892361111111111,
+   "canonical": 0.1892361111111111,
+   "abs_diff": 0.0
+  },
+  "linear_thermo_cluster14_loco": {
+   "ours": 0.14409722222222224,
+   "canonical": 0.14409722222222224,
+   "abs_diff": 0.0
+  },
+  "models_mpnn_alone_unweighted": {
+   "ours": 0.08159722222222222,
+   "canonical": 0.08159722222222222,
+   "abs_diff": 0.0
+  },
+  "strategy14_S_act_dp_p": {
+   "ours": 0.13169642857142858,
+   "canonical": 0.13169642857142858,
+   "abs_diff": 0.0
+  },
+  "primary_cluster14_estimate_C2_minus_S_act": {
+   "ours": -0.014880952380952375,
+   "canonical": -0.014880952380952375,
+   "abs_diff": 0.0
+  },
+  "max_abs_diff": 0.0
+ },
+ "validation_note": "the validation checks use the ESM-2 + ThermoMPNN alpha family (S_alpha with v = ThermoMPNN percentile), which is the family stored in canonical_results.json; the task-1c ESM-2 + ProteinMPNN LOCO family is reported separately under fusions.loco2_esm2_mpnn",
+ "esm2_baseline": {
+  "dp_p_14": 0.13169642857142858,
+  "per_cluster": {
+   "RAS": {
+    "members": [
+     "KRAS",
+     "MRAS"
+    ],
+    "dp_p": 0.22916666666666666
+   },
+   "RAF": {
+    "members": [
+     "ARAF",
+     "BRAF",
+     "RAF1"
+    ],
+    "dp_p": 0.08333333333333333
+   },
+   "MEK": {
+    "members": [
+     "MAP2K1",
+     "MAP2K2"
+    ],
+    "dp_p": 0.041666666666666664
+   },
+   "KSR": {
+    "members": [
+     "KSR1",
+     "KSR2"
+    ],
+    "dp_p": 0.0
+   },
+   "RTK": {
+    "members": [
+     "EGFR",
+     "ERBB2",
+     "MET",
+     "RET"
+    ],
+    "dp_p": 0.03125
+   },
+   "adaptor/GEF": {
+    "members": [
+     "GRB2",
+     "SOS1",
+     "SOS2"
+    ],
+    "dp_p": 0.0
+   },
+   "PTPN11": {
+    "members": [
+     "PTPN11"
+    ],
+    "dp_p": 0.0
+   },
+   "CYP2C9": {
+    "members": [
+     "CYP2C9"
+    ],
+    "dp_p": 0.5416666666666666
+   },
+   "G6PD": {
+    "members": [
+     "G6PD"
+    ],
+    "dp_p": 0.16666666666666666
+   },
+   "GCK": {
+    "members": [
+     "GCK"
+    ],
+    "dp_p": 0.25
+   },
+   "NUDT15": {
+    "members": [
+     "NUDT15"
+    ],
+    "dp_p": 0.08333333333333333
+   },
+   "PRKN": {
+    "members": [
+     "PRKN"
+    ],
+    "dp_p": 0.0
+   },
+   "PTEN": {
+    "members": [
+     "PTEN"
+    ],
+    "dp_p": 0.25
+   },
+   "VKORC1": {
+    "members": [
+     "VKORC1"
+    ],
+    "dp_p": 0.16666666666666666
+   }
+  },
+  "per_gene": {
+   "ARAF": 0.08333333333333333,
+   "BRAF": 0.041666666666666664,
+   "CYP2C9": 0.5416666666666666,
+   "EGFR": 0.041666666666666664,
+   "ERBB2": 0.041666666666666664,
+   "G6PD": 0.16666666666666666,
+   "GCK": 0.25,
+   "GRB2": 0.0,
+   "KRAS": 0.08333333333333333,
+   "KSR1": 0.0,
+   "KSR2": 0.0,
+   "MAP2K1": 0.08333333333333333,
+   "MAP2K2": 0.0,
+   "MET": 0.041666666666666664,
+   "MRAS": 0.375,
+   "NUDT15": 0.08333333333333333,
+   "PRKN": 0.0,
+   "PTEN": 0.25,
+   "PTPN11": 0.0,
+   "RAF1": 0.125,
+   "RET": 0.0,
+   "SOS1": 0.0,
+   "SOS2": 0.0,
+   "VKORC1": 0.16666666666666666
+  }
+ },
+ "fusions": {
+  "rrf2_esm2_mpnn": {
+   "definition": "RRF k=60, two ranks (ESM-2, ProteinMPNN), top 24",
+   "dp_p_14": 0.14037698412698413,
+   "delta_vs_esm2": {
+    "n_units": 14,
+    "estimate": 0.00868055555555556,
+    "se": 0.015282069757323376,
+    "t": 0.5680222439369326,
+    "ci_t": [
+     -0.0243343489540438,
+     0.04169546006515492
+    ],
+    "ci_boot_t": [
+     -0.023870341544172627,
+     0.04201595730394504
+    ],
+    "ci_boot_t_webb": [
+     -0.024046652781750437,
+     0.04081806983498707
+    ],
+    "p_two_sided_t": 0.5796989838237815,
+    "p_wild": 0.5877,
+    "p_H0_ge_005": 0.009031545010510728,
+    "signflip_p_two": 0.609375,
+    "signflip_p_H0_ge_005": null,
+    "unit_means": [
+     0.062499999999999986,
+     -0.05555555555555555,
+     0.0,
+     0.0,
+     -0.010416666666666666,
+     0.0,
+     0.08333333333333333,
+     0.08333333333333337,
+     -0.04166666666666666,
+     0.041666666666666685,
+     0.04166666666666667,
+     0.041666666666666664,
+     0.0,
+     -0.125
+    ],
+    "estimate_pp": 0.8680555555555559,
+    "ci_t_pp": [
+     -2.43343489540438,
+     4.169546006515492
+    ],
+    "cluster_bootstrap": {
+     "ci_percentile": [
+      -0.021577380952380952,
+      0.036458333333333336
+     ],
+     "p_two_sided": 0.5343,
+     "n_boot": 20000,
+     "note": "percentile cluster bootstrap; p floor 1/n_boot"
+    }
+   },
+   "per_cluster": {
+    "RAS": {
+     "members": [
+      "KRAS",
+      "MRAS"
+     ],
+     "dp_p": 0.29166666666666663,
+     "delta_vs_esm2": 0.062499999999999986
+    },
+    "RAF": {
+     "members": [
+      "ARAF",
+      "BRAF",
+      "RAF1"
+     ],
+     "dp_p": 0.027777777777777776,
+     "delta_vs_esm2": -0.05555555555555555
+    },
+    "MEK": {
+     "members": [
+      "MAP2K1",
+      "MAP2K2"
+     ],
+     "dp_p": 0.041666666666666664,
+     "delta_vs_esm2": 0.0
+    },
+    "KSR": {
+     "members": [
+      "KSR1",
+      "KSR2"
+     ],
+     "dp_p": 0.0,
+     "delta_vs_esm2": 0.0
+    },
+    "RTK": {
+     "members": [
+      "EGFR",
+      "ERBB2",
+      "MET",
+      "RET"
+     ],
+     "dp_p": 0.020833333333333332,
+     "delta_vs_esm2": -0.010416666666666666
+    },
+    "adaptor/GEF": {
+     "members": [
+      "GRB2",
+      "SOS1",
+      "SOS2"
+     ],
+     "dp_p": 0.0,
+     "delta_vs_esm2": 0.0
+    },
+    "PTPN11": {
+     "members": [
+      "PTPN11"
+     ],
+     "dp_p": 0.08333333333333333,
+     "delta_vs_esm2": 0.08333333333333333
+    },
+    "CYP2C9": {
+     "members": [
+      "CYP2C9"
+     ],
+     "dp_p": 0.625,
+     "delta_vs_esm2": 0.08333333333333337
+    },
+    "G6PD": {
+     "members": [
+      "G6PD"
+     ],
+     "dp_p": 0.125,
+     "delta_vs_esm2": -0.04166666666666666
+    },
+    "GCK": {
+     "members": [
+      "GCK"
+     ],
+     "dp_p": 0.2916666666666667,
+     "delta_vs_esm2": 0.041666666666666685
+    },
+    "NUDT15": {
+     "members": [
+      "NUDT15"
+     ],
+     "dp_p": 0.125,
+     "delta_vs_esm2": 0.04166666666666667
+    },
+    "PRKN": {
+     "members": [
+      "PRKN"
+     ],
+     "dp_p": 0.041666666666666664,
+     "delta_vs_esm2": 0.041666666666666664
+    },
+    "PTEN": {
+     "members": [
+      "PTEN"
+     ],
+     "dp_p": 0.25,
+     "delta_vs_esm2": 0.0
+    },
+    "VKORC1": {
+     "members": [
+      "VKORC1"
+     ],
+     "dp_p": 0.041666666666666664,
+     "delta_vs_esm2": -0.125
+    }
+   },
+   "per_gene": {
+    "ARAF": 0.0,
+    "BRAF": 0.0,
+    "CYP2C9": 0.625,
+    "EGFR": 0.0,
+    "ERBB2": 0.08333333333333333,
+    "G6PD": 0.125,
+    "GCK": 0.2916666666666667,
+    "GRB2": 0.0,
+    "KRAS": 0.041666666666666664,
+    "KSR1": 0.0,
+    "KSR2": 0.0,
+    "MAP2K1": 0.041666666666666664,
+    "MAP2K2": 0.041666666666666664,
+    "MET": 0.0,
+    "MRAS": 0.5416666666666666,
+    "NUDT15": 0.125,
+    "PRKN": 0.041666666666666664,
+    "PTEN": 0.25,
+    "PTPN11": 0.08333333333333333,
+    "RAF1": 0.08333333333333333,
+    "RET": 0.0,
+    "SOS1": 0.0,
+    "SOS2": 0.0,
+    "VKORC1": 0.041666666666666664
+   }
+  },
+  "rrf3_esm2_mpnn_thermompnn": {
+   "definition": "RRF k=60, three ranks (ESM-2, ProteinMPNN, ThermoMPNN), top 24",
+   "dp_p_14": 0.12946428571428573,
+   "delta_vs_esm2": {
+    "n_units": 14,
+    "estimate": -0.002232142857142854,
+    "se": 0.015526573823665247,
+    "t": -0.1437627439571165,
+    "ci_t": [
+     -0.035775266288044894,
+     0.03131098057375918
+    ],
+    "ci_boot_t": [
+     -0.03565750315665674,
+     0.031700035818783424
+    ],
+    "ci_boot_t_webb": [
+     -0.035863972517001234,
+     0.03126737069422391
+    ],
+    "p_two_sided_t": 0.8878924465154042,
+    "p_wild": 0.8777,
+    "p_H0_ge_005": 0.002540792864928287,
+    "signflip_p_two": 0.92578125,
+    "signflip_p_H0_ge_005": null,
+    "unit_means": [
+     0.020833333333333343,
+     -0.041666666666666664,
+     0.0,
+     0.0,
+     -0.010416666666666666,
+     0.0,
+     0.0,
+     0.08333333333333337,
+     -0.125,
+     0.08333333333333331,
+     0.04166666666666667,
+     0.041666666666666664,
+     -0.04166666666666666,
+     -0.08333333333333333
+    ],
+    "estimate_pp": -0.2232142857142854,
+    "ci_t_pp": [
+     -3.577526628804489,
+     3.131098057375918
+    ],
+    "cluster_bootstrap": {
+     "ci_percentile": [
+      -0.031994047619047616,
+      0.026041666666666675
+     ],
+     "p_two_sided": 0.9055,
+     "n_boot": 20000,
+     "note": "percentile cluster bootstrap; p floor 1/n_boot"
+    }
+   },
+   "per_cluster": {
+    "RAS": {
+     "members": [
+      "KRAS",
+      "MRAS"
+     ],
+     "dp_p": 0.25,
+     "delta_vs_esm2": 0.020833333333333343
+    },
+    "RAF": {
+     "members": [
+      "ARAF",
+      "BRAF",
+      "RAF1"
+     ],
+     "dp_p": 0.041666666666666664,
+     "delta_vs_esm2": -0.041666666666666664
+    },
+    "MEK": {
+     "members": [
+      "MAP2K1",
+      "MAP2K2"
+     ],
+     "dp_p": 0.041666666666666664,
+     "delta_vs_esm2": 0.0
+    },
+    "KSR": {
+     "members": [
+      "KSR1",
+      "KSR2"
+     ],
+     "dp_p": 0.0,
+     "delta_vs_esm2": 0.0
+    },
+    "RTK": {
+     "members": [
+      "EGFR",
+      "ERBB2",
+      "MET",
+      "RET"
+     ],
+     "dp_p": 0.020833333333333332,
+     "delta_vs_esm2": -0.010416666666666666
+    },
+    "adaptor/GEF": {
+     "members": [
+      "GRB2",
+      "SOS1",
+      "SOS2"
+     ],
+     "dp_p": 0.0,
+     "delta_vs_esm2": 0.0
+    },
+    "PTPN11": {
+     "members": [
+      "PTPN11"
+     ],
+     "dp_p": 0.0,
+     "delta_vs_esm2": 0.0
+    },
+    "CYP2C9": {
+     "members": [
+      "CYP2C9"
+     ],
+     "dp_p": 0.625,
+     "delta_vs_esm2": 0.08333333333333337
+    },
+    "G6PD": {
+     "members": [
+      "G6PD"
+     ],
+     "dp_p": 0.041666666666666664,
+     "delta_vs_esm2": -0.125
+    },
+    "GCK": {
+     "members": [
+      "GCK"
+     ],
+     "dp_p": 0.3333333333333333,
+     "delta_vs_esm2": 0.08333333333333331
+    },
+    "NUDT15": {
+     "members": [
+      "NUDT15"
+     ],
+     "dp_p": 0.125,
+     "delta_vs_esm2": 0.04166666666666667
+    },
+    "PRKN": {
+     "members": [
+      "PRKN"
+     ],
+     "dp_p": 0.041666666666666664,
+     "delta_vs_esm2": 0.041666666666666664
+    },
+    "PTEN": {
+     "members": [
+      "PTEN"
+     ],
+     "dp_p": 0.20833333333333334,
+     "delta_vs_esm2": -0.04166666666666666
+    },
+    "VKORC1": {
+     "members": [
+      "VKORC1"
+     ],
+     "dp_p": 0.08333333333333333,
+     "delta_vs_esm2": -0.08333333333333333
+    }
+   },
+   "per_gene": {
+    "ARAF": 0.041666666666666664,
+    "BRAF": 0.0,
+    "CYP2C9": 0.625,
+    "EGFR": 0.041666666666666664,
+    "ERBB2": 0.041666666666666664,
+    "G6PD": 0.041666666666666664,
+    "GCK": 0.3333333333333333,
+    "GRB2": 0.0,
+    "KRAS": 0.08333333333333333,
+    "KSR1": 0.0,
+    "KSR2": 0.0,
+    "MAP2K1": 0.041666666666666664,
+    "MAP2K2": 0.041666666666666664,
+    "MET": 0.0,
+    "MRAS": 0.4166666666666667,
+    "NUDT15": 0.125,
+    "PRKN": 0.041666666666666664,
+    "PTEN": 0.20833333333333334,
+    "PTPN11": 0.0,
+    "RAF1": 0.08333333333333333,
+    "RET": 0.0,
+    "SOS1": 0.0,
+    "SOS2": 0.0,
+    "VKORC1": 0.08333333333333333
+   }
+  },
+  "loco2_esm2_mpnn": {
+   "definition": "LOCO linear weights, alpha grid 0.00:0.05:1.00 on within-protein percentiles, alpha = weight on ProteinMPNN (0 = ESM-2 only), top 24; alpha chosen on the other clusters",
+   "dp_p_14": 0.14484126984126985,
+   "delta_vs_esm2": {
+    "n_units": 14,
+    "estimate": 0.013144841269841275,
+    "se": 0.020416368719132744,
+    "t": 0.6438383559130612,
+    "ci_t": [
+     -0.030962041789760492,
+     0.057251724329443046
+    ],
+    "ci_boot_t": [
+     -0.02898460886908533,
+     0.05664563065478799
+    ],
+    "ci_boot_t_webb": [
+     -0.0292603511532722,
+     0.05517085487106527
+    ],
+    "p_two_sided_t": 0.5308755596524208,
+    "p_wild": 0.5375,
+    "p_H0_ge_005": 0.047124455965821474,
+    "signflip_p_two": 0.548828125,
+    "signflip_p_H0_ge_005": null,
+    "unit_means": [
+     0.04166666666666665,
+     -0.05555555555555556,
+     0.020833333333333332,
+     0.0,
+     0.010416666666666666,
+     0.0,
+     0.08333333333333333,
+     0.16666666666666674,
+     0.0,
+     0.041666666666666685,
+     0.0,
+     0.08333333333333333,
+     -0.04166666666666666,
+     -0.16666666666666666
+    ],
+    "estimate_pp": 1.3144841269841274,
+    "ci_t_pp": [
+     -3.0962041789760493,
+     5.725172432944305
+    ],
+    "cluster_bootstrap": {
+     "ci_percentile": [
+      -0.026041666666666654,
+      0.05059523809523811
+     ],
+     "p_two_sided": 0.5002,
+     "n_boot": 20000,
+     "note": "percentile cluster bootstrap; p floor 1/n_boot"
+    }
+   },
+   "loco_by_cluster": {
+    "RAS": {
+     "candidate_alpha": 0.1,
+     "heldout_dp_p": 0.2708333333333333,
+     "train_score": 0.14476495726495728,
+     "members": [
+      "KRAS",
+      "MRAS"
+     ]
+    },
+    "RAF": {
+     "candidate_alpha": 0.1,
+     "heldout_dp_p": 0.027777777777777776,
+     "train_score": 0.16346153846153846,
+     "members": [
+      "ARAF",
+      "BRAF",
+      "RAF1"
+     ]
+    },
+    "MEK": {
+     "candidate_alpha": 0.1,
+     "heldout_dp_p": 0.0625,
+     "train_score": 0.1607905982905983,
+     "members": [
+      "MAP2K1",
+      "MAP2K2"
+     ]
+    },
+    "KSR": {
+     "candidate_alpha": 0.1,
+     "heldout_dp_p": 0.0,
+     "train_score": 0.1655982905982906,
+     "members": [
+      "KSR1",
+      "KSR2"
+     ]
+    },
+    "RTK": {
+     "candidate_alpha": 0.1,
+     "heldout_dp_p": 0.041666666666666664,
+     "train_score": 0.1623931623931624,
+     "members": [
+      "EGFR",
+      "ERBB2",
+      "MET",
+      "RET"
+     ]
+    },
+    "adaptor/GEF": {
+     "candidate_alpha": 0.1,
+     "heldout_dp_p": 0.0,
+     "train_score": 0.1655982905982906,
+     "members": [
+      "GRB2",
+      "SOS1",
+      "SOS2"
+     ]
+    },
+    "PTPN11": {
+     "candidate_alpha": 0.1,
+     "heldout_dp_p": 0.08333333333333333,
+     "train_score": 0.15918803418803418,
+     "members": [
+      "PTPN11"
+     ]
+    },
+    "CYP2C9": {
+     "candidate_alpha": 0.1,
+     "heldout_dp_p": 0.7083333333333334,
+     "train_score": 0.1111111111111111,
+     "members": [
+      "CYP2C9"
+     ]
+    },
+    "G6PD": {
+     "candidate_alpha": 0.1,
+     "heldout_dp_p": 0.16666666666666666,
+     "train_score": 0.1527777777777778,
+     "members": [
+      "G6PD"
+     ]
+    },
+    "GCK": {
+     "candidate_alpha": 0.1,
+     "heldout_dp_p": 0.2916666666666667,
+     "train_score": 0.14316239316239315,
+     "members": [
+      "GCK"
+     ]
+    },
+    "NUDT15": {
+     "candidate_alpha": 0.1,
+     "heldout_dp_p": 0.08333333333333333,
+     "train_score": 0.15918803418803418,
+     "members": [
+      "NUDT15"
+     ]
+    },
+    "PRKN": {
+     "candidate_alpha": 0.1,
+     "heldout_dp_p": 0.08333333333333333,
+     "train_score": 0.15918803418803418,
+     "members": [
+      "PRKN"
+     ]
+    },
+    "PTEN": {
+     "candidate_alpha": 0.1,
+     "heldout_dp_p": 0.20833333333333334,
+     "train_score": 0.14957264957264957,
+     "members": [
+      "PTEN"
+     ]
+    },
+    "VKORC1": {
+     "candidate_alpha": 0.8,
+     "heldout_dp_p": 0.0,
+     "train_score": 0.1594551282051282,
+     "members": [
+      "VKORC1"
+     ]
+    }
+   },
+   "best_global": {
+    "alpha": 0.1,
+    "dp_p_14": 0.15376984126984128
+   },
+   "in_sample_oracle_dp_p_14": 0.19866071428571427,
+   "per_cluster": {
+    "RAS": {
+     "members": [
+      "KRAS",
+      "MRAS"
+     ],
+     "dp_p": 0.2708333333333333,
+     "delta_vs_esm2": 0.04166666666666665
+    },
+    "RAF": {
+     "members": [
+      "ARAF",
+      "BRAF",
+      "RAF1"
+     ],
+     "dp_p": 0.027777777777777776,
+     "delta_vs_esm2": -0.05555555555555556
+    },
+    "MEK": {
+     "members": [
+      "MAP2K1",
+      "MAP2K2"
+     ],
+     "dp_p": 0.0625,
+     "delta_vs_esm2": 0.020833333333333332
+    },
+    "KSR": {
+     "members": [
+      "KSR1",
+      "KSR2"
+     ],
+     "dp_p": 0.0,
+     "delta_vs_esm2": 0.0
+    },
+    "RTK": {
+     "members": [
+      "EGFR",
+      "ERBB2",
+      "MET",
+      "RET"
+     ],
+     "dp_p": 0.041666666666666664,
+     "delta_vs_esm2": 0.010416666666666666
+    },
+    "adaptor/GEF": {
+     "members": [
+      "GRB2",
+      "SOS1",
+      "SOS2"
+     ],
+     "dp_p": 0.0,
+     "delta_vs_esm2": 0.0
+    },
+    "PTPN11": {
+     "members": [
+      "PTPN11"
+     ],
+     "dp_p": 0.08333333333333333,
+     "delta_vs_esm2": 0.08333333333333333
+    },
+    "CYP2C9": {
+     "members": [
+      "CYP2C9"
+     ],
+     "dp_p": 0.7083333333333334,
+     "delta_vs_esm2": 0.16666666666666674
+    },
+    "G6PD": {
+     "members": [
+      "G6PD"
+     ],
+     "dp_p": 0.16666666666666666,
+     "delta_vs_esm2": 0.0
+    },
+    "GCK": {
+     "members": [
+      "GCK"
+     ],
+     "dp_p": 0.2916666666666667,
+     "delta_vs_esm2": 0.041666666666666685
+    },
+    "NUDT15": {
+     "members": [
+      "NUDT15"
+     ],
+     "dp_p": 0.08333333333333333,
+     "delta_vs_esm2": 0.0
+    },
+    "PRKN": {
+     "members": [
+      "PRKN"
+     ],
+     "dp_p": 0.08333333333333333,
+     "delta_vs_esm2": 0.08333333333333333
+    },
+    "PTEN": {
+     "members": [
+      "PTEN"
+     ],
+     "dp_p": 0.20833333333333334,
+     "delta_vs_esm2": -0.04166666666666666
+    },
+    "VKORC1": {
+     "members": [
+      "VKORC1"
+     ],
+     "dp_p": 0.0,
+     "delta_vs_esm2": -0.16666666666666666
+    }
+   },
+   "per_gene": {
+    "ARAF": 0.041666666666666664,
+    "BRAF": 0.0,
+    "CYP2C9": 0.7083333333333334,
+    "EGFR": 0.08333333333333333,
+    "ERBB2": 0.041666666666666664,
+    "G6PD": 0.16666666666666666,
+    "GCK": 0.2916666666666667,
+    "GRB2": 0.0,
+    "KRAS": 0.0,
+    "KSR1": 0.0,
+    "KSR2": 0.0,
+    "MAP2K1": 0.041666666666666664,
+    "MAP2K2": 0.08333333333333333,
+    "MET": 0.0,
+    "MRAS": 0.5416666666666666,
+    "NUDT15": 0.08333333333333333,
+    "PRKN": 0.08333333333333333,
+    "PTEN": 0.20833333333333334,
+    "PTPN11": 0.08333333333333333,
+    "RAF1": 0.041666666666666664,
+    "RET": 0.041666666666666664,
+    "SOS1": 0.0,
+    "SOS2": 0.0,
+    "VKORC1": 0.0
+   }
+  },
+  "loco3_esm2_mpnn_thermompnn": {
+   "definition": "LOCO linear weights, simplex grid step 0.05 (231 weight vectors, order ESM-2 / ProteinMPNN / ThermoMPNN) on within-protein percentiles, top 24; weights chosen on the other clusters",
+   "dp_p_14": 0.1378968253968254,
+   "delta_vs_esm2": {
+    "n_units": 14,
+    "estimate": 0.006200396825396832,
+    "se": 0.019336553144233277,
+    "t": 0.3206567778211274,
+    "ci_t": [
+     -0.03557368651143178,
+     0.04797448016222544
+    ],
+    "ci_boot_t": [
+     -0.032552370216258494,
+     0.04543280892254913
+    ],
+    "ci_boot_t_webb": [
+     -0.03254933622930093,
+     0.04477528215128917
+    ],
+    "p_two_sided_t": 0.7535666695182796,
+    "p_wild": 0.7313,
+    "p_H0_ge_005": 0.020619540169667248,
+    "signflip_p_two": 0.740234375,
+    "signflip_p_H0_ge_005": null,
+    "unit_means": [
+     0.020833333333333336,
+     -0.02777777777777778,
+     0.0625,
+     0.0,
+     0.03125,
+     0.0,
+     0.041666666666666664,
+     0.16666666666666674,
+     -0.04166666666666666,
+     0.0,
+     0.0,
+     0.041666666666666664,
+     -0.04166666666666666,
+     -0.16666666666666666
+    ],
+    "estimate_pp": 0.6200396825396832,
+    "ci_t_pp": [
+     -3.557368651143178,
+     4.797448016222544
+    ],
+    "cluster_bootstrap": {
+     "ci_percentile": [
+      -0.03149801587301587,
+      0.04265873015873018
+     ],
+     "p_two_sided": 0.721,
+     "n_boot": 20000,
+     "note": "percentile cluster bootstrap; p floor 1/n_boot"
+    }
+   },
+   "loco_by_cluster": {
+    "RAS": {
+     "candidate_weights": [
+      0.9,
+      0.05,
+      0.05
+     ],
+     "heldout_dp_p": 0.25,
+     "train_score": 0.1517094017094017,
+     "members": [
+      "KRAS",
+      "MRAS"
+     ]
+    },
+    "RAF": {
+     "candidate_weights": [
+      0.9,
+      0.05,
+      0.05
+     ],
+     "heldout_dp_p": 0.05555555555555555,
+     "train_score": 0.16666666666666666,
+     "members": [
+      "ARAF",
+      "BRAF",
+      "RAF1"
+     ]
+    },
+    "MEK": {
+     "candidate_weights": [
+      0.9,
+      0.05,
+      0.05
+     ],
+     "heldout_dp_p": 0.10416666666666666,
+     "train_score": 0.16292735042735043,
+     "members": [
+      "MAP2K1",
+      "MAP2K2"
+     ]
+    },
+    "KSR": {
+     "candidate_weights": [
+      0.9,
+      0.05,
+      0.05
+     ],
+     "heldout_dp_p": 0.0,
+     "train_score": 0.17094017094017094,
+     "members": [
+      "KSR1",
+      "KSR2"
+     ]
+    },
+    "RTK": {
+     "candidate_weights": [
+      0.9,
+      0.05,
+      0.05
+     ],
+     "heldout_dp_p": 0.0625,
+     "train_score": 0.16613247863247863,
+     "members": [
+      "EGFR",
+      "ERBB2",
+      "MET",
+      "RET"
+     ]
+    },
+    "adaptor/GEF": {
+     "candidate_weights": [
+      0.9,
+      0.05,
+      0.05
+     ],
+     "heldout_dp_p": 0.0,
+     "train_score": 0.17094017094017094,
+     "members": [
+      "GRB2",
+      "SOS1",
+      "SOS2"
+     ]
+    },
+    "PTPN11": {
+     "candidate_weights": [
+      0.9,
+      0.05,
+      0.05
+     ],
+     "heldout_dp_p": 0.041666666666666664,
+     "train_score": 0.16773504273504275,
+     "members": [
+      "PTPN11"
+     ]
+    },
+    "CYP2C9": {
+     "candidate_weights": [
+      0.9,
+      0.05,
+      0.05
+     ],
+     "heldout_dp_p": 0.7083333333333334,
+     "train_score": 0.11645299145299146,
+     "members": [
+      "CYP2C9"
+     ]
+    },
+    "G6PD": {
+     "candidate_weights": [
+      0.9,
+      0.05,
+      0.05
+     ],
+     "heldout_dp_p": 0.125,
+     "train_score": 0.16132478632478633,
+     "members": [
+      "G6PD"
+     ]
+    },
+    "GCK": {
+     "candidate_weights": [
+      0.95,
+      0.0,
+      0.05
+     ],
+     "heldout_dp_p": 0.25,
+     "train_score": 0.14556623931623933,
+     "members": [
+      "GCK"
+     ]
+    },
+    "NUDT15": {
+     "candidate_weights": [
+      0.9,
+      0.05,
+      0.05
+     ],
+     "heldout_dp_p": 0.08333333333333333,
+     "train_score": 0.16452991452991453,
+     "members": [
+      "NUDT15"
+     ]
+    },
+    "PRKN": {
+     "candidate_weights": [
+      0.9,
+      0.05,
+      0.05
+     ],
+     "heldout_dp_p": 0.041666666666666664,
+     "train_score": 0.16773504273504275,
+     "members": [
+      "PRKN"
+     ]
+    },
+    "PTEN": {
+     "candidate_weights": [
+      0.9,
+      0.05,
+      0.05
+     ],
+     "heldout_dp_p": 0.20833333333333334,
+     "train_score": 0.15491452991452992,
+     "members": [
+      "PTEN"
+     ]
+    },
+    "VKORC1": {
+     "candidate_weights": [
+      0.2,
+      0.8,
+      0.0
+     ],
+     "heldout_dp_p": 0.0,
+     "train_score": 0.15625,
+     "members": [
+      "VKORC1"
+     ]
+    }
+   },
+   "best_global": {
+    "weights": [
+     0.9,
+     0.05,
+     0.05
+    ],
+    "dp_p_14": 0.15873015873015872
+   },
+   "in_sample_oracle_dp_p_14": 0.21825396825396826,
+   "per_cluster": {
+    "RAS": {
+     "members": [
+      "KRAS",
+      "MRAS"
+     ],
+     "dp_p": 0.25,
+     "delta_vs_esm2": 0.020833333333333336
+    },
+    "RAF": {
+     "members": [
+      "ARAF",
+      "BRAF",
+      "RAF1"
+     ],
+     "dp_p": 0.05555555555555555,
+     "delta_vs_esm2": -0.02777777777777778
+    },
+    "MEK": {
+     "members": [
+      "MAP2K1",
+      "MAP2K2"
+     ],
+     "dp_p": 0.10416666666666666,
+     "delta_vs_esm2": 0.0625
+    },
+    "KSR": {
+     "members": [
+      "KSR1",
+      "KSR2"
+     ],
+     "dp_p": 0.0,
+     "delta_vs_esm2": 0.0
+    },
+    "RTK": {
+     "members": [
+      "EGFR",
+      "ERBB2",
+      "MET",
+      "RET"
+     ],
+     "dp_p": 0.0625,
+     "delta_vs_esm2": 0.03125
+    },
+    "adaptor/GEF": {
+     "members": [
+      "GRB2",
+      "SOS1",
+      "SOS2"
+     ],
+     "dp_p": 0.0,
+     "delta_vs_esm2": 0.0
+    },
+    "PTPN11": {
+     "members": [
+      "PTPN11"
+     ],
+     "dp_p": 0.041666666666666664,
+     "delta_vs_esm2": 0.041666666666666664
+    },
+    "CYP2C9": {
+     "members": [
+      "CYP2C9"
+     ],
+     "dp_p": 0.7083333333333334,
+     "delta_vs_esm2": 0.16666666666666674
+    },
+    "G6PD": {
+     "members": [
+      "G6PD"
+     ],
+     "dp_p": 0.125,
+     "delta_vs_esm2": -0.04166666666666666
+    },
+    "GCK": {
+     "members": [
+      "GCK"
+     ],
+     "dp_p": 0.25,
+     "delta_vs_esm2": 0.0
+    },
+    "NUDT15": {
+     "members": [
+      "NUDT15"
+     ],
+     "dp_p": 0.08333333333333333,
+     "delta_vs_esm2": 0.0
+    },
+    "PRKN": {
+     "members": [
+      "PRKN"
+     ],
+     "dp_p": 0.041666666666666664,
+     "delta_vs_esm2": 0.041666666666666664
+    },
+    "PTEN": {
+     "members": [
+      "PTEN"
+     ],
+     "dp_p": 0.20833333333333334,
+     "delta_vs_esm2": -0.04166666666666666
+    },
+    "VKORC1": {
+     "members": [
+      "VKORC1"
+     ],
+     "dp_p": 0.0,
+     "delta_vs_esm2": -0.16666666666666666
+    }
+   },
+   "per_gene": {
+    "ARAF": 0.041666666666666664,
+    "BRAF": 0.041666666666666664,
+    "CYP2C9": 0.7083333333333334,
+    "EGFR": 0.08333333333333333,
+    "ERBB2": 0.125,
+    "G6PD": 0.125,
+    "GCK": 0.25,
+    "GRB2": 0.0,
+    "KRAS": 0.0,
+    "KSR1": 0.0,
+    "KSR2": 0.0,
+    "MAP2K1": 0.08333333333333333,
+    "MAP2K2": 0.125,
+    "MET": 0.041666666666666664,
+    "MRAS": 0.5,
+    "NUDT15": 0.08333333333333333,
+    "PRKN": 0.041666666666666664,
+    "PTEN": 0.20833333333333334,
+    "PTPN11": 0.041666666666666664,
+    "RAF1": 0.08333333333333333,
+    "RET": 0.0,
+    "SOS1": 0.0,
+    "SOS2": 0.0,
+    "VKORC1": 0.0
+   }
+  }
+ },
+ "table2_mpnn": {
+  "definition": "ProteinMPNN single model: top-24 variants by raw ProteinMPNN score (equivalent to descending within-protein percentile); DP-P = dual-positive hits / 24; ZHR = 1 if zero hits; EF = DP-P / per-protein dual-positive base rate. 14-cluster weighting = equal weight per cluster, equal weight per protein within cluster; EF is the cluster-weighted mean of per-protein EF (same convention as canonical strategy_summary_14).",
+  "dp_p_14": 0.10689484126984126,
+  "zhr_14": 0.39285714285714285,
+  "ef_14": 2.1208196702919437,
+  "ef_ratio_of_weighted_means": 2.5775232971933244,
+  "per_cluster": {
+   "RAS": {
+    "members": [
+     "KRAS",
+     "MRAS"
+    ],
+    "dp_p": 0.22916666666666669,
+    "zhr": 0,
+    "ef": 5.006015302056875,
+    "base": 0.044919517263089126
+   },
+   "RAF": {
+    "members": [
+     "ARAF",
+     "BRAF",
+     "RAF1"
+    ],
+    "dp_p": 0.06944444444444445,
+    "zhr": 0,
+    "ef": 4.130146897834479,
+    "base": 0.021602768851538195
+   },
+   "MEK": {
+    "members": [
+     "MAP2K1",
+     "MAP2K2"
+    ],
+    "dp_p": 0.0,
+    "zhr": 1,
+    "ef": 0.0,
+    "base": 0.03668456669037111
+   },
+   "KSR": {
+    "members": [
+     "KSR1",
+     "KSR2"
+    ],
+    "dp_p": 0.0,
+    "zhr": 1,
+    "ef": 0.0,
+    "base": 0.004821537325536997
+   },
+   "RTK": {
+    "members": [
+     "EGFR",
+     "ERBB2",
+     "MET",
+     "RET"
+    ],
+    "dp_p": 0.03125,
+    "zhr": 0.5,
+    "ef": 0.8999127748687193,
+    "base": 0.025057254896124852
+   },
+   "adaptor/GEF": {
+    "members": [
+     "GRB2",
+     "SOS1",
+     "SOS2"
+    ],
+    "dp_p": 0.0,
+    "zhr": 1,
+    "ef": 0.0,
+    "base": 0.018283068124181286
+   },
+   "PTPN11": {
+    "members": [
+     "PTPN11"
+    ],
+    "dp_p": 0.0,
+    "zhr": 1,
+    "ef": 0.0,
+    "base": 0.042053836574384516
+   },
+   "CYP2C9": {
+    "members": [
+     "CYP2C9"
+    ],
+    "dp_p": 0.4583333333333333,
+    "zhr": 0,
+    "ef": 4.906275221953188,
+    "base": 0.09341777878308075
+   },
+   "G6PD": {
+    "members": [
+     "G6PD"
+    ],
+    "dp_p": 0.08333333333333333,
+    "zhr": 0,
+    "ef": 1.81631299734748,
+    "base": 0.04588049166362419
+   },
+   "GCK": {
+    "members": [
+     "GCK"
+    ],
+    "dp_p": 0.25,
+    "zhr": 0,
+    "ef": 5.021289537712896,
+    "base": 0.04978800726832223
+   },
+   "NUDT15": {
+    "members": [
+     "NUDT15"
+    ],
+    "dp_p": 0.125,
+    "zhr": 0,
+    "ef": 2.5035211267605635,
+    "base": 0.04992967651195499
+   },
+   "PRKN": {
+    "members": [
+     "PRKN"
+    ],
+    "dp_p": 0.08333333333333333,
+    "zhr": 0,
+    "ef": 1.668001525553013,
+    "base": 0.04995998628101063
+   },
+   "PTEN": {
+    "members": [
+     "PTEN"
+    ],
+    "dp_p": 0.16666666666666666,
+    "zhr": 0,
+    "ef": 3.7399999999999998,
+    "base": 0.044563279857397504
+   },
+   "VKORC1": {
+    "members": [
+     "VKORC1"
+    ],
+    "dp_p": 0.0,
+    "zhr": 1,
+    "ef": 0.0,
+    "base": 0.05364511691884457
+   }
+  },
+  "per_gene": {
+   "ARAF": {
+    "dp_p": 0.041666666666666664,
+    "zhr": 0,
+    "ef": 1.132019927536232,
+    "base": 0.03680736147229446
+   },
+   "BRAF": {
+    "dp_p": 0.041666666666666664,
+    "zhr": 0,
+    "ef": 3.511710239651416,
+    "base": 0.011865063978286157
+   },
+   "CYP2C9": {
+    "dp_p": 0.4583333333333333,
+    "zhr": 0,
+    "ef": 4.906275221953188,
+    "base": 0.09341777878308075
+   },
+   "EGFR": {
+    "dp_p": 0.08333333333333333,
+    "zhr": 0,
+    "ef": 2.400226757369614,
+    "base": 0.03471894189891356
+   },
+   "ERBB2": {
+    "dp_p": 0.041666666666666664,
+    "zhr": 0,
+    "ef": 1.1994243421052633,
+    "base": 0.034738886984344644
+   },
+   "G6PD": {
+    "dp_p": 0.08333333333333333,
+    "zhr": 0,
+    "ef": 1.81631299734748,
+    "base": 0.04588049166362419
+   },
+   "GCK": {
+    "dp_p": 0.25,
+    "zhr": 0,
+    "ef": 5.021289537712896,
+    "base": 0.04978800726832223
+   },
+   "GRB2": {
+    "dp_p": 0.0,
+    "zhr": 1,
+    "ef": 0.0,
+    "base": 0.03488943488943489
+   },
+   "KRAS": {
+    "dp_p": 0.16666666666666666,
+    "zhr": 0,
+    "ef": 4.240338164251208,
+    "base": 0.039305041298775274
+   },
+   "KSR1": {
+    "dp_p": 0.0,
+    "zhr": 1,
+    "ef": 0.0,
+    "base": 0.003975058456742011
+   },
+   "KSR2": {
+    "dp_p": 0.0,
+    "zhr": 1,
+    "ef": 0.0,
+    "base": 0.005668016194331984
+   },
+   "MAP2K1": {
+    "dp_p": 0.0,
+    "zhr": 1,
+    "ef": 0.0,
+    "base": 0.03625122945061121
+   },
+   "MAP2K2": {
+    "dp_p": 0.0,
+    "zhr": 1,
+    "ef": 0.0,
+    "base": 0.03711790393013101
+   },
+   "MET": {
+    "dp_p": 0.0,
+    "zhr": 1,
+    "ef": 0.0,
+    "base": 0.011819389110225764
+   },
+   "MRAS": {
+    "dp_p": 0.2916666666666667,
+    "zhr": 0,
+    "ef": 5.7716924398625435,
+    "base": 0.05053399322740297
+   },
+   "NUDT15": {
+    "dp_p": 0.125,
+    "zhr": 0,
+    "ef": 2.5035211267605635,
+    "base": 0.04992967651195499
+   },
+   "PRKN": {
+    "dp_p": 0.08333333333333333,
+    "zhr": 0,
+    "ef": 1.668001525553013,
+    "base": 0.04995998628101063
+   },
+   "PTEN": {
+    "dp_p": 0.16666666666666666,
+    "zhr": 0,
+    "ef": 3.7399999999999998,
+    "base": 0.044563279857397504
+   },
+   "PTPN11": {
+    "dp_p": 0.0,
+    "zhr": 1,
+    "ef": 0.0,
+    "base": 0.042053836574384516
+   },
+   "RAF1": {
+    "dp_p": 0.125,
+    "zhr": 0,
+    "ef": 7.746710526315789,
+    "base": 0.01613588110403397
+   },
+   "RET": {
+    "dp_p": 0.0,
+    "zhr": 1,
+    "ef": 0.0,
+    "base": 0.018951801591015442
+   },
+   "SOS1": {
+    "dp_p": 0.0,
+    "zhr": 1,
+    "ef": 0.0,
+    "base": 0.008360982083609822
+   },
+   "SOS2": {
+    "dp_p": 0.0,
+    "zhr": 1,
+    "ef": 0.0,
+    "base": 0.011598787399499143
+   },
+   "VKORC1": {
+    "dp_p": 0.0,
+    "zhr": 1,
+    "ef": 0.0,
+    "base": 0.05364511691884457
+   }
+  },
+  "unweighted": {
+   "dp_p": 0.08159722222222222,
+   "zhr": 0.4583333333333333,
+   "ef": 1.9023967836008002
+  },
+  "canonical_models_mpnn_alone": 0.08159722222222222,
+  "expected_approx": 0.107,
+  "confirmed": true
+ }
+}

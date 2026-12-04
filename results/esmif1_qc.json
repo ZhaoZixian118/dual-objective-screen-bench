@@ -1,0 +1,153 @@
+{
+ "model": "data/models/esm_if1_gvp4_t16_142M_UR50.pt",
+ "genes": {
+  "GRB2": {
+   "n_seq": 217,
+   "n_variants": 4070,
+   "n_synonymous": 0,
+   "n_skipped": 2,
+   "skipped": [
+    {
+     "variant": "G258E",
+     "reason": "wt/pos"
+    },
+    {
+     "variant": "G258N",
+     "reason": "wt/pos"
+    }
+   ],
+   "wt_sum_loss": 264.0528564453125,
+   "score_min": -26.62738037109375,
+   "score_max": 5.90704345703125,
+   "seconds": 26.9
+  },
+  "KRAS": {
+   "n_seq": 188,
+   "n_variants": 3511,
+   "n_synonymous": 0,
+   "n_skipped": 0,
+   "skipped": [],
+   "wt_sum_loss": 143.10971069335938,
+   "score_min": -30.697769165039062,
+   "score_max": 4.229827880859375,
+   "seconds": 14.9
+  },
+  "KSR1": {
+   "n_seq": 923,
+   "n_variants": 12830,
+   "n_synonymous": 0,
+   "n_skipped": 0,
+   "skipped": [],
+   "wt_sum_loss": 2418.20361328125,
+   "score_min": -22.154052734375,
+   "score_max": 7.316162109375,
+   "seconds": 318.3
+  },
+  "KSR2": {
+   "n_seq": 950,
+   "n_variants": 8645,
+   "n_synonymous": 0,
+   "n_skipped": 1,
+   "skipped": [
+    {
+     "variant": "G258N",
+     "reason": "wt/pos"
+    }
+   ],
+   "wt_sum_loss": 2503.68212890625,
+   "score_min": -4.994873046875,
+   "score_max": 3.796142578125,
+   "seconds": 217.8
+  },
+  "MAP2K1": {
+   "n_seq": 393,
+   "n_variants": 7118,
+   "n_synonymous": 0,
+   "n_skipped": 1,
+   "skipped": [
+    {
+     "variant": "P367N",
+     "reason": "wt/pos"
+    }
+   ],
+   "wt_sum_loss": 448.3328857421875,
+   "score_min": -30.603851318359375,
+   "score_max": 6.268402099609375,
+   "seconds": 61.2
+  },
+  "MAP2K2": {
+   "n_seq": 400,
+   "n_variants": 7328,
+   "n_synonymous": 0,
+   "n_skipped": 1,
+   "skipped": [
+    {
+     "variant": "G258N",
+     "reason": "wt/pos"
+    }
+   ],
+   "wt_sum_loss": 489.923828125,
+   "score_min": -27.68060302734375,
+   "score_max": 4.897613525390625,
+   "seconds": 64.2
+  },
+  "MRAS": {
+   "n_seq": 208,
+   "n_variants": 3839,
+   "n_synonymous": 0,
+   "n_skipped": 2,
+   "skipped": [
+    {
+     "variant": "G258N",
+     "reason": "wt/pos"
+    },
+    {
+     "variant": "S727K",
+     "reason": "wt/pos"
+    }
+   ],
+   "wt_sum_loss": 219.86859130859375,
+   "score_min": -30.798614501953125,
+   "score_max": 7.428436279296875,
+   "seconds": 15.4
+  },
+  "PTPN11": {
+   "n_seq": 593,
+   "n_variants": 10440,
+   "n_synonymous": 0,
+   "n_skipped": 2,
+   "skipped": [
+    {
+     "variant": "G258N",
+     "reason": "wt/pos"
+    },
+    {
+     "variant": "S727K",
+     "reason": "wt/pos"
+    }
+   ],
+   "wt_sum_loss": 792.9788818359375,
+   "score_min": -28.7943115234375,
+   "score_max": 9.291259765625,
+   "seconds": 147.7
+  },
+  "RAF1": {
+   "n_seq": 648,
+   "n_variants": 11775,
+   "n_synonymous": 0,
+   "n_skipped": 1,
+   "skipped": [
+    {
+     "variant": "K601D",
+     "reason": "wt/pos"
+    }
+   ],
+   "wt_sum_loss": 1283.067138671875,
+   "score_min": -28.04248046875,
+   "score_max": 8.2750244140625,
+   "seconds": 186.5
+  }
+ },
+ "torch": "2.12.0+cu130",
+ "cuda": "NVIDIA GeForce RTX 5070 Laptop GPU"
+}

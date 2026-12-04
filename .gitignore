@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# third-party weights and raw structures are downloaded, never committed
+data/models/
+data/raw/
+release/benchmark/*.csv
+release/Source_Data_NC.xlsx
+
+# SHP2 measurements are CC-BY-NC-ND 4.0 and are not redistributed
+data/processed/tier3/

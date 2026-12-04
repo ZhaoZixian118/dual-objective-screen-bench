@@ -1,0 +1,128 @@
+{
+ "EGFR": {
+  "L": 1210,
+  "windows": [
+   [
+    0,
+    1022
+   ],
+   [
+    188,
+    1210
+   ]
+  ],
+  "n": 8468,
+  "n_syn": 0,
+  "skipped": [
+   {
+    "variant": "P367N",
+    "reason": "wt/pos"
+   }
+  ],
+  "seconds": 247.2
+ },
+ "ERBB2": {
+  "L": 1255,
+  "windows": [
+   [
+    0,
+    1022
+   ],
+   [
+    233,
+    1255
+   ]
+  ],
+  "n": 8751,
+  "n_syn": 0,
+  "skipped": [
+   {
+    "variant": "G258N",
+    "reason": "wt/pos"
+   },
+   {
+    "variant": "P367N",
+    "reason": "wt/pos"
+   }
+  ],
+  "seconds": 248.4
+ },
+ "MET": {
+  "L": 1390,
+  "windows": [
+   [
+    0,
+    1022
+   ],
+   [
+    368,
+    1390
+   ]
+  ],
+  "n": 7530,
+  "n_syn": 0,
+  "skipped": [
+   {
+    "variant": "G258N",
+    "reason": "wt/pos"
+   }
+  ],
+  "seconds": 212.3
+ },
+ "RET": {
+  "L": 1114,
+  "windows": [
+   [
+    0,
+    1022
+   ],
+   [
+    92,
+    1114
+   ]
+  ],
+  "n": 8548,
+  "n_syn": 0,
+  "skipped": [
+   {
+    "variant": "G258N",
+    "reason": "wt/pos"
+   }
+  ],
+  "seconds": 237.6
+ },
+ "SOS1": {
+  "L": 1333,
+  "windows": [
+   [
+    0,
+    1022
+   ],
+   [
+    311,
+    1333
+   ]
+  ],
+  "n": 7535,
+  "n_syn": 0,
+  "skipped": [],
+  "seconds": 213.9
+ },
+ "SOS2": {
+  "L": 1332,
+  "windows": [
+   [
+    0,
+    1022
+   ],
+   [
+    310,
+    1332
+   ]
+  ],
+  "n": 7587,
+  "n_syn": 0,
+  "skipped": [],
+  "seconds": 215.3
+ }
+}

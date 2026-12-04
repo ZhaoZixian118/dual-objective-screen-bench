@@ -1,0 +1,173 @@
+{
+ "generated_by": "code/52_extension_stats.py",
+ "B": 24,
+ "method": {
+  "base": "per protein, fraction of variants with both readouts >= within-protein P80 among the analysis keys",
+  "dp_p": "random plate of B variants: expected DP-P = base rate (hypergeometric expectation)",
+  "zhr": "(1 - base)^B, the independent-draw/with-replacement approximation used in the current figure; exact without-replacement value C(N-K,B)/C(N,B) also reported",
+  "cluster_weighting": "14 clusters, equal weight per cluster; the cluster ZHR uses the cluster mean base rate"
+ },
+ "unweighted": {
+  "n_genes": 24,
+  "mean_base": 0.03424899778867799,
+  "dp_p": 0.03424899778867799,
+  "zhr_mean_of_per_gene": 0.48315765321712717,
+  "zhr_at_mean_base": 0.4332753883366348,
+  "zhr_exact_mean": 0.4823510885194678,
+  "figure_base_used": 0.0342,
+  "figure_zhr_coordinate": 0.43380327414590975
+ },
+ "cluster14": {
+  "dp_p": 0.04147192050067578,
+  "zhr": 0.40452002021439304,
+  "zhr_note": "cluster-weighted mean of (1 - base_cluster)^24, with base_cluster the unweighted mean base over the cluster's proteins",
+  "zhr_per_gene_mean_within_cluster": 0.40903226875726423,
+  "zhr_exact_hypergeometric": 0.40801568976064695,
+  "zhr_exact_note": "cluster-weighted mean of the per-protein exact without-replacement P(0) = C(N-K,24)/C(N,24), averaged within cluster and then across clusters",
+  "per_cluster": {
+   "RAS": {
+    "members": [
+     "KRAS",
+     "MRAS"
+    ],
+    "base": 0.044919517263089126,
+    "dp_p": 0.044919517263089126,
+    "zhr_independent": 0.33186334493448166,
+    "zhr_exact_hypergeometric": 0.33386429857177313
+   },
+   "RAF": {
+    "members": [
+     "ARAF",
+     "BRAF",
+     "RAF1"
+    ],
+    "base": 0.021602768851538195,
+    "dp_p": 0.021602768851538195,
+    "zhr_independent": 0.5920592348624774,
+    "zhr_exact_hypergeometric": 0.6109750229971814
+   },
+   "MEK": {
+    "members": [
+     "MAP2K1",
+     "MAP2K2"
+    ],
+    "base": 0.03668456669037111,
+    "dp_p": 0.03668456669037111,
+    "zhr_independent": 0.40779738499105933,
+    "zhr_exact_hypergeometric": 0.40722576127577925
+   },
+   "KSR": {
+    "members": [
+     "KSR1",
+     "KSR2"
+    ],
+    "base": 0.004821537325536997,
+    "dp_p": 0.004821537325536997,
+    "zhr_independent": 0.8904781062753182,
+    "zhr_exact_hypergeometric": 0.8905373369579834
+   },
+   "RTK": {
+    "members": [
+     "EGFR",
+     "ERBB2",
+     "MET",
+     "RET"
+    ],
+    "base": 0.025057254896124852,
+    "dp_p": 0.025057254896124852,
+    "zhr_independent": 0.5438744853024193,
+    "zhr_exact_hypergeometric": 0.5595228861766309
+   },
+   "adaptor/GEF": {
+    "members": [
+     "GRB2",
+     "SOS1",
+     "SOS2"
+    ],
+    "base": 0.018283068124181286,
+    "dp_p": 0.018283068124181286,
+    "zhr_independent": 0.6422006698618898,
+    "zhr_exact_hypergeometric": 0.666030183244189
+   },
+   "PTPN11": {
+    "members": [
+     "PTPN11"
+    ],
+    "base": 0.042053836574384516,
+    "dp_p": 0.042053836574384516,
+    "zhr_independent": 0.356604203333988,
+    "zhr_exact_hypergeometric": 0.3561899028055201
+   },
+   "CYP2C9": {
+    "members": [
+     "CYP2C9"
+    ],
+    "base": 0.09341777878308075,
+    "dp_p": 0.09341777878308075,
+    "zhr_independent": 0.09501075098922447,
+    "zhr_exact_hypergeometric": 0.09439923985740699
+   },
+   "G6PD": {
+    "members": [
+     "G6PD"
+    ],
+    "base": 0.04588049166362419,
+    "dp_p": 0.04588049166362419,
+    "zhr_independent": 0.32394152104513774,
+    "zhr_exact_hypergeometric": 0.3234176971489999
+   },
+   "GCK": {
+    "members": [
+     "GCK"
+    ],
+    "base": 0.04978800726832223,
+    "dp_p": 0.04978800726832223,
+    "zhr_independent": 0.2935568220521515,
+    "zhr_exact_hypergeometric": 0.29304200352380994
+   },
+   "NUDT15": {
+    "members": [
+     "NUDT15"
+    ],
+    "base": 0.04992967651195499,
+    "dp_p": 0.04992967651195499,
+    "zhr_independent": 0.2925082119470431,
+    "zhr_exact_hypergeometric": 0.2910117309310944
+   },
+   "PRKN": {
+    "members": [
+     "PRKN"
+    ],
+    "base": 0.04995998628101063,
+    "dp_p": 0.04995998628101063,
+    "zhr_independent": 0.292284331145407,
+    "zhr_exact_hypergeometric": 0.29179884794753225
+   },
+   "PTEN": {
+    "members": [
+     "PTEN"
+    ],
+    "base": 0.044563279857397504,
+    "dp_p": 0.044563279857397504,
+    "zhr_independent": 0.3348468998995894,
+    "zhr_exact_hypergeometric": 0.3337465452637893
+   },
+   "VKORC1": {
+    "members": [
+     "VKORC1"
+    ],
+    "base": 0.05364511691884457,
+    "dp_p": 0.05364511691884457,
+    "zhr_independent": 0.26625431636131597,
+    "zhr_exact_hypergeometric": 0.2604581999473671
+   }
+  }
+ },
+ "comparison": {
+  "figure_random_plate_dp_p": 0.0342,
+  "delta_dp_p_vs_figure_pp": 0.7271920500675779,
+  "figure_random_plate_zhr": 0.43380327414590975,
+  "delta_zhr_vs_figure": -0.029283253931516706,
+  "note": "the 0.0342 in the current figure is the DP-P (base rate) coordinate; the figure's ZHR coordinate is (1-0.0342)^24. With 14-cluster weighting the random-plate DP-P is the cluster-weighted mean base rate and ZHR uses the cluster mean base rate, as requested"
+ }
+}

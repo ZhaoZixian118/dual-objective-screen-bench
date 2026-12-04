@@ -1,0 +1,26 @@
+{
+ "sequential": {
+  "step1_DP_P": {
+   "estimate": -0.017463235294117637,
+   "t": -1.3114715588033252,
+   "p_wild": 0.244,
+   "ci_low": -0.041667,
+   "ci_high": 0.005208,
+   "n_clusters": 8,
+   "n_genes": 24
+  },
+  "step1_gate_passed": false,
+  "step2_ZHR": "NOT_TESTED（Step 1 未通过，按固定序贯规则不再检验）"
+ },
+ "primary": {
+  "contrast": "C2 vs S_act @ B=24",
+  "n_genes": 24,
+  "mean_delta": -0.017463235294117637,
+  "estimate": -0.017463235294117637,
+  "t": -1.3114715588033252,
+  "p_wild": 0.244,
+  "ci_low": -0.041667,
+  "ci_high": 0.005208,
+  "n_clusters": 8
+ }
+}

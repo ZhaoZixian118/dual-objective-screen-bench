@@ -1,0 +1,297 @@
+{
+ "meta": {
+  "source": "results/hsp90i_context.json + results/hsp90i_context_table.csv",
+  "definition_rho": "within-protein Spearman between model score and standardized abundance, paired by variant",
+  "gene_level_p": "two-sided Wilcoxon signed-rank across the 10 genes",
+  "cluster_level_p": "two-sided Wilcoxon signed-rank across the 5 non-empty of 14 clusters (minimum attainable p = 0.0625)",
+  "no_activity_arm": "0/17 Tier-2 genes have an HSP90i activity score set; DP-P and ZHR are not defined under HSP90i"
+ },
+ "table_s8": [
+  {
+   "model": "ThermoMPNN",
+   "model_key": "thermompnn",
+   "rho_vehicle": 0.21946228079737648,
+   "rho_hsp90i": 0.40026657258581705,
+   "delta": 0.18080429178844057,
+   "genes_positive": "9/10",
+   "gene_level_p": 0.005859375,
+   "cluster_level_p": 0.0625,
+   "n_clusters": 5,
+   "clusters_positive": "5/5",
+   "delta_cluster_equal": 0.15724823993649498,
+   "cluster_names": [
+    "RAF",
+    "MEK",
+    "KSR",
+    "RTK",
+    "adaptor/GEF"
+   ]
+  },
+  {
+   "model": "ESM-2",
+   "model_key": "esm2_650m",
+   "rho_vehicle": 0.2149460340298837,
+   "rho_hsp90i": 0.4060909632274903,
+   "delta": 0.19114492919760662,
+   "genes_positive": "10/10",
+   "gene_level_p": 0.001953125,
+   "cluster_level_p": 0.0625,
+   "n_clusters": 5,
+   "clusters_positive": "5/5",
+   "delta_cluster_equal": 0.1596908474143962,
+   "cluster_names": [
+    "RAF",
+    "MEK",
+    "KSR",
+    "RTK",
+    "adaptor/GEF"
+   ]
+  },
+  {
+   "model": "ProteinMPNN",
+   "model_key": "mpnn",
+   "rho_vehicle": 0.2381023503801005,
+   "rho_hsp90i": 0.42276792977880717,
+   "delta": 0.18466557939870668,
+   "genes_positive": "8/10",
+   "gene_level_p": 0.009765625,
+   "cluster_level_p": 0.125,
+   "n_clusters": 5,
+   "clusters_positive": "4/5",
+   "delta_cluster_equal": 0.15701680736932935,
+   "cluster_names": [
+    "RAF",
+    "MEK",
+    "KSR",
+    "RTK",
+    "adaptor/GEF"
+   ]
+  }
+ ],
+ "spread_check": {
+  "n_genes": 10,
+  "median_iqr_ratio": 0.8427896233750203,
+  "mean_iqr_ratio": 1.1280496918697498,
+  "n_iqr_wider": 4,
+  "median_sd_ratio": 0.9500945699602056,
+  "mean_sd_ratio": 1.0231772517387647,
+  "n_sd_wider": 5,
+  "wilcoxon_iqr_ratio_vs_1_p": 0.001953125,
+  "wilcoxon_sd_ratio_vs_1_p": 0.001953125,
+  "interpretation": "HSP90i does not globally inflate abundance dispersion: median within-gene IQR and SD ratios are 0.84 and 0.95 (6/10 and 5/10 genes narrower; Wilcoxon p = 0.0020 for both), although MAP2K2 (IQR 2.88x) and SOS2 (2.28x) widen.",
+  "per_gene": [
+   {
+    "gene": "ARAF",
+    "n": 4999,
+    "iqr_hsp90i": 0.07331005498303211,
+    "iqr_vehicle": 0.1890684736545074,
+    "iqr_ratio": 0.38774341150600594,
+    "sd_hsp90i": 0.08638800647900002,
+    "sd_vehicle": 0.2378653576767334,
+    "sd_ratio": 0.36318027695484806,
+    "median_hsp90i": 0.6311785826361401,
+    "median_vehicle": 1.496964993193015
+   },
+   {
+    "gene": "BRAF",
+    "n": 13050,
+    "iqr_hsp90i": 0.12897552234881737,
+    "iqr_vehicle": 0.1437549983690567,
+    "iqr_ratio": 0.8971898286117569,
+    "sd_hsp90i": 0.15545237796822128,
+    "sd_vehicle": 0.12688656275671426,
+    "sd_ratio": 1.2251287653388299,
+    "median_hsp90i": 0.7274985978689343,
+    "median_vehicle": 0.8587915115499503
+   },
+   {
+    "gene": "EGFR",
+    "n": 8847,
+    "iqr_hsp90i": 0.16030806177664814,
+    "iqr_vehicle": 0.15469163806662212,
+    "iqr_ratio": 1.0363072224214676,
+    "sd_hsp90i": 0.16166784861892014,
+    "sd_vehicle": 0.14761845044155836,
+    "sd_ratio": 1.0951737275072122,
+    "median_hsp90i": 0.5522783808665745,
+    "median_vehicle": 0.7610859681546285
+   },
+   {
+    "gene": "KSR2",
+    "n": 8709,
+    "iqr_hsp90i": 0.08717699630169595,
+    "iqr_vehicle": 0.11057606088569427,
+    "iqr_ratio": 0.7883894181382838,
+    "sd_hsp90i": 0.06963673101990774,
+    "sd_vehicle": 0.0865035997399818,
+    "sd_ratio": 0.805015412413199,
+    "median_hsp90i": 0.458502934064463,
+    "median_vehicle": 0.6190330776331089
+   },
+   {
+    "gene": "MAP2K1",
+    "n": 6880,
+    "iqr_hsp90i": 1.0074499419310943,
+    "iqr_vehicle": 0.8361675134516542,
+    "iqr_ratio": 1.2048422424023573,
+    "sd_hsp90i": 1.2055627354086844,
+    "sd_vehicle": 0.8168006219306476,
+    "sd_ratio": 1.4759571712361472,
+    "median_hsp90i": 5.265542941379949,
+    "median_vehicle": 4.763726096246336
+   },
+   {
+    "gene": "MAP2K2",
+    "n": 7307,
+    "iqr_hsp90i": 1.914949455620284,
+    "iqr_vehicle": 0.6644493600245833,
+    "iqr_ratio": 2.8820096320800648,
+    "sd_hsp90i": 1.3035294312566101,
+    "sd_vehicle": 0.8503867162454396,
+    "sd_ratio": 1.5328666433218179,
+    "median_hsp90i": 3.015439886980614,
+    "median_vehicle": 3.358175182795
+   },
+   {
+    "gene": "MET",
+    "n": 8205,
+    "iqr_hsp90i": 0.010497798848770196,
+    "iqr_vehicle": 0.013530715336771394,
+    "iqr_ratio": 0.7758495088756414,
+    "sd_hsp90i": 0.008300815096631109,
+    "sd_vehicle": 0.012706888937088412,
+    "sd_ratio": 0.6532531399092494,
+    "median_hsp90i": 0.0358556583718322,
+    "median_vehicle": 0.0502946675661354
+   },
+   {
+    "gene": "RAF1",
+    "n": 11810,
+    "iqr_hsp90i": 0.09695196776642084,
+    "iqr_vehicle": 0.2601843178991978,
+    "iqr_ratio": 0.372628022123849,
+    "sd_hsp90i": 0.0643570172136946,
+    "sd_vehicle": 0.21001159960698634,
+    "sd_ratio": 0.306445059863987,
+    "median_hsp90i": 0.32934257038866876,
+    "median_vehicle": 1.0007924697361148
+   },
+   {
+    "gene": "RET",
+    "n": 8552,
+    "iqr_hsp90i": 0.02942387761955377,
+    "iqr_vehicle": 0.044750697280141416,
+    "iqr_ratio": 0.6575065732575952,
+    "sd_hsp90i": 0.021605774240512906,
+    "sd_vehicle": 0.03708948469139508,
+    "sd_ratio": 0.5825309901252292,
+    "median_hsp90i": 0.1334677210451246,
+    "median_vehicle": 0.25086429278423716
+   },
+   {
+    "gene": "SOS2",
+    "n": 7406,
+    "iqr_hsp90i": 0.2675743989083288,
+    "iqr_vehicle": 0.11745862630724757,
+    "iqr_ratio": 2.278031059280476,
+    "sd_hsp90i": 0.24671266115914514,
+    "sd_vehicle": 0.11254003311720344,
+    "sd_ratio": 2.192221330717126,
+    "median_hsp90i": 0.748793290804284,
+    "median_vehicle": 0.48450878006851195
+   }
+  ]
+ },
+ "hsp90i_score_sets_for_table_s7": [
+  {
+   "gene": "ARAF",
+   "readout": "abundance (HSP90i)",
+   "identifier": "urn:mavedb:00001314-0-2",
+   "title": "ARAF abundance — HSP90i (standardized)",
+   "num_variants": 12682,
+   "vehicle_identifier": "urn:mavedb:00001314-0-3",
+   "vehicle_title": "ARAF abundance — baseline (standardized)"
+  },
+  {
+   "gene": "BRAF",
+   "readout": "abundance (HSP90i)",
+   "identifier": "urn:mavedb:00001315-0-2",
+   "title": "BRAF abundance — HSP90i (standardized)",
+   "num_variants": 15704,
+   "vehicle_identifier": "urn:mavedb:00001315-0-3",
+   "vehicle_title": "BRAF abundance — baseline (standardized)"
+  },
+  {
+   "gene": "EGFR",
+   "readout": "abundance (HSP90i)",
+   "identifier": "urn:mavedb:00001308-0-2",
+   "title": "EGFR abundance — HSP90i (standardized)",
+   "num_variants": 10029,
+   "vehicle_identifier": "urn:mavedb:00001308-0-1",
+   "vehicle_title": "EGFR abundance — DMSO (standardized)"
+  },
+  {
+   "gene": "KSR2",
+   "readout": "abundance (HSP90i)",
+   "identifier": "urn:mavedb:00001318-0-1",
+   "title": "KSR2 abundance — HSP90i (standardized)",
+   "num_variants": 10297,
+   "vehicle_identifier": "urn:mavedb:00001318-0-2",
+   "vehicle_title": "KSR2 abundance — baseline (standardized)"
+  },
+  {
+   "gene": "MAP2K1",
+   "readout": "abundance (HSP90i)",
+   "identifier": "urn:mavedb:00001306-0-2",
+   "title": "MAP2K1 abundance — HSP90i (standardized)",
+   "num_variants": 8108,
+   "vehicle_identifier": "urn:mavedb:00001306-0-1",
+   "vehicle_title": "MAP2K1 abundance — DMSO (standardized)"
+  },
+  {
+   "gene": "MAP2K2",
+   "readout": "abundance (HSP90i)",
+   "identifier": "urn:mavedb:00001307-0-2",
+   "title": "MAP2K2 abundance — HSP90i (standardized)",
+   "num_variants": 8559,
+   "vehicle_identifier": "urn:mavedb:00001307-0-1",
+   "vehicle_title": "MAP2K2 abundance — DMSO (standardized)"
+  },
+  {
+   "gene": "MET",
+   "readout": "abundance (HSP90i)",
+   "identifier": "urn:mavedb:00001310-0-2",
+   "title": "MET abundance — HSP90i (standardized)",
+   "num_variants": 9286,
+   "vehicle_identifier": "urn:mavedb:00001310-0-1",
+   "vehicle_title": "MET abundance — DMSO (standardized)"
+  },
+  {
+   "gene": "RAF1",
+   "readout": "abundance (HSP90i)",
+   "identifier": "urn:mavedb:00001316-0-1",
+   "title": "RAF1 abundance — HSP90i (standardized)",
+   "num_variants": 13814,
+   "vehicle_identifier": "urn:mavedb:00001316-0-2",
+   "vehicle_title": "RAF1 abundance — baseline (standardized)"
+  },
+  {
+   "gene": "RET",
+   "readout": "abundance (HSP90i)",
+   "identifier": "urn:mavedb:00001311-0-1",
+   "title": "RET abundance — HSP90i (standardized)",
+   "num_variants": 9660,
+   "vehicle_identifier": "urn:mavedb:00001311-0-2",
+   "vehicle_title": "RET abundance — baseline (standardized)"
+  },
+  {
+   "gene": "SOS2",
+   "readout": "abundance (HSP90i)",
+   "identifier": "urn:mavedb:00001313-0-2",
+   "title": "SOS2 abundance — HSP90i (standardized)",
+   "num_variants": 8580,
+   "vehicle_identifier": "urn:mavedb:00001313-0-1",
+   "vehicle_title": "SOS2 abundance — DMSO (standardized)"
+  }
+ ]
+}

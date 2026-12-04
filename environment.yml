@@ -1,0 +1,18 @@
+name: screen-bench
+channels:
+  - pytorch
+  - conda-forge
+dependencies:
+  - python=3.10.20
+  - pytorch=2.12.0
+  - numpy=1.26.3
+  - scipy=1.15.3
+  - pandas=2.3.3
+  - scikit-learn=1.7.2
+  - matplotlib=3.9.2
+  - openpyxl=3.1.5
+  - pip
+  - pip:
+      - fair-esm==2.0.0
+# Foldseek 8dc75c74, MMseqs2 20.ae60e and ProteinMPNN v_48_020 are installed
+# separately from their upstream releases.

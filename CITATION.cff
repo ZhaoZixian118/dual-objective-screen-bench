@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, score matrix, or analysis code, please cite this repository and the accompanying manuscript."
+title: "Dual-Objective Screen Bench: Practical Limits of Training-Free Model Combination for Small-Budget Dual-Objective Protein Screening"
+version: "1.0.0"
+date-released: "2026-12-04"
+# Reserved Zenodo DOI: uncomment and fill after pressing "Reserve DOI"
+# doi: "10.5281/zenodo.XXXXXXX"
+authors:
+  - family-names: "Zhao"
+    given-names: "Zixian"
+repository-code: "https://github.com/ZhaoZixian118/dual-objective-screen-bench"
+url: "https://github.com/ZhaoZixian118/dual-objective-screen-bench"
+license: MIT
+keywords:
+  - protein engineering
+  - zero-shot variant effect prediction
+  - dual-objective screening
+  - deep mutational scanning
+  - model combination
+  - ESM-2
+  - ThermoMPNN
+  - ProteinMPNN
+  - SaProt
+  - ESM-IF1
+abstract: >-
+  Code, preregistered protocols, and curated 24-protein paired abundance-activity
+  benchmark (173,005 single substitutions; 865,025 scores across five predictors
+  spanning four modeling paradigms) evaluating training-free model combination
+  for small-budget (B = 12-96) dual-objective protein screening.

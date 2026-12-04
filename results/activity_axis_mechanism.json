@@ -1,0 +1,228 @@
+{
+ "records": [
+  {
+   "gene": "CYP2C9",
+   "rho_act": 0.6857,
+   "rho_abn": 0.6183,
+   "med_pct": 0.8197,
+   "n_dual": 413,
+   "zhr": 0,
+   "delta_C4": 0.0417
+  },
+  {
+   "gene": "G6PD",
+   "rho_act": 0.7489,
+   "rho_abn": 0.3657,
+   "med_pct": 0.8113,
+   "n_dual": 377,
+   "zhr": 0,
+   "delta_C4": 0.0417
+  },
+  {
+   "gene": "GCK",
+   "rho_act": 0.5176,
+   "rho_abn": 0.3682,
+   "med_pct": 0.7206,
+   "n_dual": 411,
+   "zhr": 0,
+   "delta_C4": 0.0
+  },
+  {
+   "gene": "NUDT15",
+   "rho_act": 0.5267,
+   "rho_abn": 0.3786,
+   "med_pct": 0.6843,
+   "n_dual": 142,
+   "zhr": 0,
+   "delta_C4": 0.0
+  },
+  {
+   "gene": "PRKN",
+   "rho_act": 0.3288,
+   "rho_abn": 0.3212,
+   "med_pct": 0.5876,
+   "n_dual": 437,
+   "zhr": 1,
+   "delta_C4": 0.0417
+  },
+  {
+   "gene": "PTEN",
+   "rho_act": 0.5052,
+   "rho_abn": 0.4794,
+   "med_pct": 0.7177,
+   "n_dual": 175,
+   "zhr": 0,
+   "delta_C4": 0.0417
+  },
+  {
+   "gene": "VKORC1",
+   "rho_act": 0.4112,
+   "rho_abn": 0.5311,
+   "med_pct": 0.69,
+   "n_dual": 39,
+   "zhr": 0,
+   "delta_C4": 0.0417
+  },
+  {
+   "gene": "ARAF",
+   "rho_act": 0.0079,
+   "rho_abn": 0.1652,
+   "med_pct": 0.4325,
+   "n_dual": 184,
+   "zhr": 0,
+   "delta_C4": 0.0
+  },
+  {
+   "gene": "BRAF",
+   "rho_act": -0.043,
+   "rho_abn": 0.1972,
+   "med_pct": 0.3419,
+   "n_dual": 153,
+   "zhr": 0,
+   "delta_C4": 0.0
+  },
+  {
+   "gene": "EGFR",
+   "rho_act": 0.483,
+   "rho_abn": 0.2795,
+   "med_pct": 0.679,
+   "n_dual": 294,
+   "zhr": 0,
+   "delta_C4": 0.0
+  },
+  {
+   "gene": "ERBB2",
+   "rho_act": 0.5909,
+   "rho_abn": 0.345,
+   "med_pct": 0.6864,
+   "n_dual": 303,
+   "zhr": 0,
+   "delta_C4": -0.0417
+  },
+  {
+   "gene": "GRB2",
+   "rho_act": -0.2629,
+   "rho_abn": 0.2696,
+   "med_pct": 0.226,
+   "n_dual": 142,
+   "zhr": 1,
+   "delta_C4": 0.0
+  },
+  {
+   "gene": "KRAS",
+   "rho_act": 0.3274,
+   "rho_abn": 0.3734,
+   "med_pct": 0.5224,
+   "n_dual": 138,
+   "zhr": 0,
+   "delta_C4": -0.0417
+  },
+  {
+   "gene": "KSR1",
+   "rho_act": -0.4604,
+   "rho_abn": 0.3947,
+   "med_pct": 0.4654,
+   "n_dual": 51,
+   "zhr": 1,
+   "delta_C4": 0.0
+  },
+  {
+   "gene": "KSR2",
+   "rho_act": -0.3153,
+   "rho_abn": 0.3417,
+   "med_pct": 0.4464,
+   "n_dual": 49,
+   "zhr": 1,
+   "delta_C4": 0.0
+  },
+  {
+   "gene": "MAP2K1",
+   "rho_act": -0.0261,
+   "rho_abn": 0.1509,
+   "med_pct": 0.421,
+   "n_dual": 258,
+   "zhr": 0,
+   "delta_C4": 0.0417
+  },
+  {
+   "gene": "MAP2K2",
+   "rho_act": 0.0544,
+   "rho_abn": 0.2715,
+   "med_pct": 0.4547,
+   "n_dual": 272,
+   "zhr": 1,
+   "delta_C4": 0.0
+  },
+  {
+   "gene": "MET",
+   "rho_act": 0.5646,
+   "rho_abn": -0.0772,
+   "med_pct": 0.6362,
+   "n_dual": 90,
+   "zhr": 0,
+   "delta_C4": 0.0
+  },
+  {
+   "gene": "MRAS",
+   "rho_act": 0.589,
+   "rho_abn": 0.4575,
+   "med_pct": 0.7433,
+   "n_dual": 194,
+   "zhr": 0,
+   "delta_C4": 0.125
+  },
+  {
+   "gene": "PTPN11",
+   "rho_act": 0.1641,
+   "rho_abn": 0.1864,
+   "med_pct": 0.5281,
+   "n_dual": 439,
+   "zhr": 1,
+   "delta_C4": 0.0
+  },
+  {
+   "gene": "RAF1",
+   "rho_act": 0.222,
+   "rho_abn": 0.5351,
+   "med_pct": 0.6243,
+   "n_dual": 190,
+   "zhr": 0,
+   "delta_C4": -0.0833
+  },
+  {
+   "gene": "RET",
+   "rho_act": 0.2448,
+   "rho_abn": 0.0426,
+   "med_pct": 0.6445,
+   "n_dual": 162,
+   "zhr": 1,
+   "delta_C4": 0.0
+  },
+  {
+   "gene": "SOS1",
+   "rho_act": 0.1333,
+   "rho_abn": 0.2188,
+   "med_pct": 0.5524,
+   "n_dual": 63,
+   "zhr": 1,
+   "delta_C4": 0.0
+  },
+  {
+   "gene": "SOS2",
+   "rho_act": 0.0577,
+   "rho_abn": 0.2251,
+   "med_pct": 0.4913,
+   "n_dual": 88,
+   "zhr": 1,
+   "delta_C4": 0.0
+  }
+ ],
+ "test_rho_act_vs_dualpercentile": {
+  "rho": 0.9165,
+  "p": 3.200550483675243e-10
+ },
+ "test_rho_act_vs_zhr": {
+  "rho": -0.5782,
+  "p": 0.0030847177092894525
+ }
+}

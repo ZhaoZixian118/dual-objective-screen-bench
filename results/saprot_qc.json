@@ -1,0 +1,134 @@
+{
+ "model": "data/models/SaProt_650M_AF2",
+ "genes": {
+  "ERBB2": {
+   "n_seq": 1255,
+   "n_windows": 2,
+   "windows": [
+    [
+     0,
+     1022
+    ],
+    [
+     233,
+     1255
+    ]
+   ],
+   "n_variants": 8751,
+   "n_synonymous": 0,
+   "n_skipped": 2,
+   "skipped": [
+    {
+     "variant": "G258N",
+     "reason": "wt/pos"
+    },
+    {
+     "variant": "P367N",
+     "reason": "wt/pos"
+    }
+   ],
+   "n_low_plddt": 416,
+   "score_min": -12.2875563009982,
+   "score_max": 6.207042500437514,
+   "seconds": 58.7
+  },
+  "MET": {
+   "n_seq": 1390,
+   "n_windows": 2,
+   "windows": [
+    [
+     0,
+     1022
+    ],
+    [
+     368,
+     1390
+    ]
+   ],
+   "n_variants": 7530,
+   "n_synonymous": 0,
+   "n_skipped": 1,
+   "skipped": [
+    {
+     "variant": "G258N",
+     "reason": "wt/pos"
+    }
+   ],
+   "n_low_plddt": 298,
+   "score_min": -11.392213418846168,
+   "score_max": 4.213112997103309,
+   "seconds": 44.6
+  },
+  "RET": {
+   "n_seq": 1114,
+   "n_windows": 2,
+   "windows": [
+    [
+     0,
+     1022
+    ],
+    [
+     92,
+     1114
+    ]
+   ],
+   "n_variants": 8548,
+   "n_synonymous": 0,
+   "n_skipped": 1,
+   "skipped": [
+    {
+     "variant": "G258N",
+     "reason": "wt/pos"
+    }
+   ],
+   "n_low_plddt": 253,
+   "score_min": -11.353568364350318,
+   "score_max": 4.32813521539259,
+   "seconds": 47.8
+  },
+  "SOS1": {
+   "n_seq": 1333,
+   "n_windows": 2,
+   "windows": [
+    [
+     0,
+     1022
+    ],
+    [
+     311,
+     1333
+    ]
+   ],
+   "n_variants": 7535,
+   "n_synonymous": 0,
+   "n_skipped": 0,
+   "skipped": [],
+   "n_low_plddt": 368,
+   "score_min": -10.744517913601078,
+   "score_max": 4.768958942400195,
+   "seconds": 39.3
+  },
+  "SOS2": {
+   "n_seq": 1332,
+   "n_windows": 2,
+   "windows": [
+    [
+     0,
+     1022
+    ],
+    [
+     310,
+     1332
+    ]
+   ],
+   "n_variants": 7587,
+   "n_synonymous": 0,
+   "n_skipped": 0,
+   "skipped": [],
+   "n_low_plddt": 404,
+   "score_min": -10.99487926886392,
+   "score_max": 5.4703311643426815,
+   "seconds": 45.0
+  }
+ }
+}

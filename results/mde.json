@@ -1,0 +1,111 @@
+{
+ "generated_by": "code/52_extension_stats.py",
+ "source": "results/canonical_results.json",
+ "method": "half-width = (CI upper - CI lower)/2 from the canonical t interval; SE = half-width / t_{0.975,df}; MDE solves power = 0.80 for a two-sided alpha = 0.05 test under a noncentral t with df = n_clusters-1 (scipy.stats.nct); power(delta) = P(T' > t_crit) + P(T' < -t_crit), ncp = delta/SE",
+ "alpha_two_sided": 0.05,
+ "power_target": 0.8,
+ "primary_C2_minus_S_act": {
+  "cluster14": {
+   "df": 13,
+   "n_clusters": 14,
+   "estimate": -0.014880952380952375,
+   "estimate_pp": -1.4880952380952375,
+   "ci_t": [
+    -0.03341322976476113,
+    0.0036513250028563805
+   ],
+   "ci_t_pp": [
+    -3.341322976476113,
+    0.36513250028563804
+   ],
+   "half_width": 0.018532277383808755,
+   "half_width_pp": 1.8532277383808755,
+   "se_from_half_width": 0.008578293953843958,
+   "se_reported": 0.008578293953843958,
+   "t_crit_975": 2.1603686564627913,
+   "mde_absolute": 0.026003307654073587,
+   "mde_pp": 2.600330765407359,
+   "power_at_4pp": 0.990277181476123,
+   "power_at_5pp": 0.9996630525770726,
+   "ncp_at_4pp": 4.662931838804135,
+   "ncp_at_5pp": 5.828664798505169
+  },
+  "cluster8": {
+   "df": 7,
+   "n_clusters": 8,
+   "estimate": -0.017463235294117637,
+   "estimate_pp": -1.7463235294117636,
+   "ci_t": [
+    -0.04894999488913396,
+    0.014023524300898687
+   ],
+   "ci_t_pp": [
+    -4.894999488913395,
+    1.4023524300898687
+   ],
+   "half_width": 0.031486759595016324,
+   "half_width_pp": 3.1486759595016323,
+   "se_from_half_width": 0.01331575601231663,
+   "se_reported": 0.013315756012316628,
+   "t_crit_975": 2.364624251592784,
+   "mde_absolute": 0.04353932425348521,
+   "mde_pp": 4.353932425348521,
+   "power_at_4pp": 0.7317307647797671,
+   "power_at_5pp": 0.8939757166245824,
+   "ncp_at_4pp": 3.0039601178484596,
+   "ncp_at_5pp": 3.754950147310575
+  }
+ },
+ "secondary_C4_minus_S_act": {
+  "cluster14": {
+   "df": 13,
+   "n_clusters": 14,
+   "estimate": 0.016617063492063502,
+   "estimate_pp": 1.6617063492063502,
+   "ci_t": [
+    0.0024152960407048066,
+    0.0308188309434222
+   ],
+   "ci_t_pp": [
+    0.24152960407048066,
+    3.08188309434222
+   ],
+   "half_width": 0.014201767451358698,
+   "half_width_pp": 1.4201767451358698,
+   "se_from_half_width": 0.0065737703650133004,
+   "se_reported": 0.0065737703650133,
+   "t_crit_975": 2.1603686564627913,
+   "mde_absolute": 0.01992701277997986,
+   "mde_pp": 1.992701277997986,
+   "power_at_4pp": 0.999859930159402,
+   "power_at_5pp": 0.9999997321141424,
+   "ncp_at_4pp": 6.084788147284039,
+   "ncp_at_5pp": 7.605985184105049
+  },
+  "cluster8": {
+   "df": 7,
+   "n_clusters": 8,
+   "estimate": 0.02604166666666668,
+   "estimate_pp": 2.6041666666666683,
+   "ci_t": [
+    0.008013252763344261,
+    0.0440700805699891
+   ],
+   "ci_t_pp": [
+    0.8013252763344261,
+    4.40700805699891
+   ],
+   "half_width": 0.01802841390332242,
+   "half_width_pp": 1.802841390332242,
+   "se_from_half_width": 0.007624219319910419,
+   "se_reported": 0.007624219319910419,
+   "t_crit_975": 2.364624251592784,
+   "mde_absolute": 0.02492936614655754,
+   "mde_pp": 2.4929366146557537,
+   "power_at_4pp": 0.9934974667596809,
+   "power_at_5pp": 0.9998112764392619,
+   "ncp_at_4pp": 5.246438792171312,
+   "ncp_at_5pp": 6.55804849021414
+  }
+ }
+}
