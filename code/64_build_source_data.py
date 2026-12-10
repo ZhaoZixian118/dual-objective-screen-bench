@@ -106,7 +106,20 @@ MODEL5_LABEL = {
 # env's pandas/numpy/scipy keep precedence.
 # ---------------------------------------------------------------------------
 def ensure_openpyxl():
-    import openpyxl  # noqa: F401
+    try:
+        import openpyxl  # noqa: F401
+        return
+    except ModuleNotFoundError:
+        pass
+    candidates = []
+    for root in (Path.home() / "miniconda3", Path.home() / "anaconda3"):
+        candidates.extend(sorted((root / "lib").glob("python*/site-packages")))
+    for site_dir in candidates:
+        if (site_dir / "openpyxl").is_dir():
+            sys.path.append(str(site_dir))
+            import openpyxl  # noqa: F401
+            return
+    raise ModuleNotFoundError("openpyxl not found in phstab or conda base")
 
 
 def jload(name):
@@ -483,7 +496,7 @@ def fig7a():
     keys = ["S_act", "S_stb", "C1", "C2", "C3", "C4", "C5"]
 
     pts = sorted([(s24[k]["zhr"], s24[k]["dp_p"]) for k in keys])
-    front, best = set(), -1.0
+    front, best = set(), float("-inf")
     for x, y in pts:
         if y > best:
             front.add((x, y))
@@ -496,7 +509,7 @@ def fig7a():
                      int((s24[k]["zhr"], s24[k]["dp_p"]) in front)])
     rp = jload("random_plate_14.json")["cluster14"]
     rows.append(["random_plate", "Random plate", rp["dp_p"],
-                 rp["zhr_exact_hypergeometric"], "", 0, 0])
+                 rp["zhr"], "", 0, 0])
     df = pd.DataFrame(
         rows,
         columns=["strategy", "label", "dp_p", "zhr", "enrichment_factor",

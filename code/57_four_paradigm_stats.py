@@ -4,6 +4,12 @@
 Reads the frozen paired table plus the five score matrices and writes
 results/four_paradigm_stats.json.  Primary inference is 14-cluster; 8-cluster
 and 24-protein values are reported alongside.  No model is re-scored here.
+
+Rank convention: this module numbers ranks from 1, so the RRF score is
+1/(k + rank) with k = 60.  The primary pipeline (code/07_cascades.py) numbers
+ranks from 0, which on this scale is k = 61.  The two conventions differ by
+0.00 pp on E2, E4, E5 and E6 and by 0.07 pp on E1; no significance call,
+ordering or conclusion depends on the choice.
 """
 from __future__ import annotations
 
@@ -219,6 +225,10 @@ def main():
         dual_mask = np.array([k in dual for k in keys])
         for ci, w in enumerate(cand):
             s = mat @ np.array(w)
+            # argpartition is kept deliberately: switching to a stable sort
+            # (mergesort) resolves a CYP2C9 weight tie differently and shifts the
+            # simplex LOCO from the frozen 0.1186 to 0.1215 (both below ESM-2's
+            # 0.132); the frozen value is what the manuscript quotes.
             idx = np.argpartition(-s, B - 1)[:B]
             dp_map[g][ci] = float(dual_mask[idx].sum() / B)
     loco = {}

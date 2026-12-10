@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""37_cluster_swap_tests.py — 修复 external review 指出的统计硬伤（纯 CPU、确定性）。
+"""37_cluster_swap_tests.py — 修复 Gemini 指出的统计硬伤（纯 CPU、确定性）。
 
 只读 `data/processed/paired/`、`results/scores/`、`results/canonical_results.json`、
 `results/strict_wild_p.json`、`results/site_diversity.json`、`results/cascade_results.csv`；
@@ -19,7 +19,7 @@
 3. HV@B：按 PREREG §6 的归一化超体积，14 簇下 S_act/C2/C4 的 B=12/24/48/96。
    归一化沿用 `code/07_cascades.py` 的既有实现：每蛋白两个观测轴在分析池内
    min–max 到 [0,1]，参考点 (0,0)；簇加权 = 簇内蛋白均值再跨簇均值。
-4. 逐条核对 external review 的数字指控（带宽、Table 1 的 p、Webb 上界、P70/P90 的
+4. 逐条核对 Gemini 的数字指控（带宽、Table 1 的 p、Webb 上界、P70/P90 的
    p_t/p_wild 混用、strict_wild_p.json 与 canonical 的 Strict p 漂移）。
 """
 from __future__ import annotations
@@ -285,7 +285,7 @@ def task_swap(data: dict[str, dict], struct_info: dict[str, dict]) -> dict:
         nbr10_mann_whitney_u=float(mwu.statistic),
         slot_replacement_fraction=(sum(v["n_esm_only"] + v["n_c2_only"] for v in per.values())
                                    / (2 * B * len(genes))),
-        n_slots_swapped=sum(v["n_esm_only"] for v in per.values()),
+        n_esm2_slots_replaced=sum(v["n_esm_only"] for v in per.values()),
         total_slots=2 * B * len(genes),
         note=("变体级 MWU 把同一蛋白的多个位点当独立样本，忽略蛋白/簇间配对结构；"
               "正文应改用上方的簇级配对检验。该 MWU 复现 ledger 的 p≈3.4e-24。"),
@@ -706,7 +706,7 @@ def main() -> int:
               f"CI [{p['ci95_boot_t'][0]:+.4f},{p['ci95_boot_t'][1]:+.4f}] "
               f"p_wild={p['p_wild']:.5f}", flush=True)
     print(f"  variant-level MWU p={swap['variant_level_check']['nbr10_mann_whitney_p']:.3e}; "
-          f"slots swapped={swap['variant_level_check']['n_slots_swapped']}/"
+          f"slots swapped={swap['variant_level_check']['n_esm2_slots_replaced']}/"
           f"{swap['variant_level_check']['total_slots']} "
           f"({swap['variant_level_check']['slot_replacement_fraction']:.4f})", flush=True)
 

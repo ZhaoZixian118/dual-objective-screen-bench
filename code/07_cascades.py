@@ -229,8 +229,12 @@ def main() -> int:
                 continue
             t1 = [r["dp_p"] for r in sub if r["tier"] == "T1"]
             t2 = [r["dp_p"] for r in sub if r["tier"] == "T2"]
-            cluster_mean = (statistics.mean(t1) if t1 else 0) * len(t1) / max(len(sub), 1) + \
-                           (statistics.mean(t2) if t2 else 0) * len(t2) / max(len(sub), 1)
+            # Macro mean over the protocol's 8 clusters: each Tier 1 enzyme is
+            # its own cluster and all Tier 2 genes form one cluster (their mean
+            # enters once, not once per gene).
+            n_clusters = (1 if t2 else 0) + len(t1)
+            cluster_mean = ((sum(t1) if t1 else 0.0)
+                            + (statistics.mean(t2) if t2 else 0.0)) / n_clusters
             summary.append(dict(budget=B, strategy=st, n_genes=len(sub),
                                 dp_p_mean=statistics.mean(r["dp_p"] for r in sub),
                                 dp_p_cluster=cluster_mean,

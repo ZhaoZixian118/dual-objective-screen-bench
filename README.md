@@ -11,6 +11,13 @@ First-round protein engineering campaigns rarely screen thousands of variants. I
 
 This repository contains the analysis pipeline, preregistered protocols, processed benchmark tables, and methodological documentation accompanying our evaluation of **five off-the-shelf predictors across four modeling paradigms** on **24 human proteins** (**173,005 paired single substitutions**; **865,025 variant scores**).
 
+<p align="center">
+  <img src="docs/figures/fig1_workflow.png" width="790" alt="Small-budget dual-objective screening workflow">
+</p>
+
+<p align="center"><em><b>Figure 1.</b> Small-budget dual-objective screening workflow. An unlabeled library is ranked by five pre-existing models spanning four paradigms, mapped into an abundance–activity Pareto space, and deposited into 12–96-variant screening plates scored by dual-positive precision (DP-P) and zero-hit risk (ZHR).</em></p>
+
+
 ## Methodological Overview & Core Findings
 
 ### 1. Small-Budget Dual-Objective Framing (`DP-P@B` and `ZHR@B`)
@@ -74,6 +81,12 @@ Rank fusion fails to beat the best single model **not** because the predictors a
 
 **Practical guidance:** For a first-round library of $B = 12\text{--}96$ variants, default to a **goal-matched single predictor**—`ESM-2` when maximizing expected dual-positive yield (`DP-P@24 = 0.132`, $2.6\times$ over random), or `ThermoMPNN` (`ZHR@24 = 0.238`) / one-variant-per-site `ESM-2` (`ZHR@24 = 0.280`) as exploratory options when avoiding an empty plate is the top priority.
 
+<p align="center">
+  <img src="docs/figures/fig7_risk_return.png" width="820" alt="Risk-return plane of label-free screening strategies">
+</p>
+
+<p align="center"><em><b>Figure 7.</b> Risk–return plane at <i>B</i> = 24 under the primary 14-cluster weighting. ESM-2 and C2 RRF lie near the empirical non-dominated frontier; C4 is shown as exploratory because its nominal precision gain is not robust across cutoffs, weightings, or wild-type anchoring.</em></p>
+
 ## Repository Structure
 
 ```text
@@ -85,11 +98,13 @@ Rank fusion fails to beat the best single model **not** because the predictors a
 ├── README.md
 ├── environment.yml / requirements.txt  # Locked Python & external CLI versions
 ├── mavedb_license_manifest.csv         # Per-URN license verification across all 58 MaveDB sets
-├── code/                               # Numbered scoring, statistical, and plotting scripts (62 files)
+├── code/                               # 62 numbered scoring/statistical scripts
+│   ├── plotting/                       # Production plotting scripts (journal figures, v4)
 │   ├── 15_prepare_tier3.py             # Tier 3 in vitro preparation (requires manual SHP2 download)
 │   ├── 63_build_benchmark_package.py   # Assembles the 5-model 865,025-score benchmark CSVs
 │   ├── 64_build_source_data.py         # Builds per-figure Source Data workbook (19 sheets)
 │   └── ...
+├── docs/figures/                       # README figure previews (Figs. 1, 7, 10)
 ├── data/
 │   └── processed/
 │       └── paired/                     # Curated 24-protein paired abundance–activity tables (SHP2 excluded)
@@ -163,6 +178,12 @@ Experimental measurements for the purified *in vitro* SHP2 catalytic-domain data
    ```
 
 All primary 24-protein benchmark analyses and figures run completely without SHP2.
+
+<p align="center">
+  <img src="docs/figures/fig10_framework.png" width="800" alt="Mechanistic breakdown and first-round decision framework">
+</p>
+
+<p align="center"><em><b>Figure 10.</b> Mechanistic breakdown of the fusion plateau and the first-round decision framework. Disjoint top-ranked sets, modest per-model enrichment, and displacement into buried core sites explain why training-free fusion does not raise yield; the practical default is a goal-matched single model.</em></p>
 
 ## Licensing & Citation
 
