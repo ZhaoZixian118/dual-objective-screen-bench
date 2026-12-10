@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this benchmark, score matrix, or analysis code, please cite this repository and the accompanying manuscript."
 title: "Dual-Objective Screen Bench: Practical Limits of Training-Free Model Combination for Small-Budget Dual-Objective Protein Screening"
-version: "1.0.0"
-date-released: "2026-12-04"
-doi: "10.5281/zenodo.24836227"
+version: "1.1.0"
+date-released: "2026-12-11"
+doi: "10.5281/zenodo.25071128"
 authors:
   - family-names: "Zhao"
     given-names: "Zixian"
