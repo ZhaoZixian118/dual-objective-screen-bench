@@ -47,7 +47,7 @@ All five models were scored on the identical frozen set of **173,005 single subs
 | **Sequence language model** | `ESM-2 650M` | Masked marginal likelihood (whole-chain rotary embeddings, max length 1,600 aa) |
 | **Structure-conditioned inverse folding** | `ProteinMPNN` (`v_48_020`) | Per-position conditional log-likelihood ratio on fixed WT backbone (mean of 10 stochastic decodings) |
 | **Geometric inverse folding** | `ESM-IF1` (GVP-Transformer) | Backbone N, C$\alpha$, C coordinates; cached encoder, summed decoder $\log P(\text{mut}) - \log P(\text{wt})$ |
-| **Joint sequence–3Di language model** | `SaProt-650M-AF2` | Joint AA $\times$ Foldseek 3Di vocabulary (`pLDDT < 70` masked to `#`); amino-acid masked marginal summed over 20 3Di states |
+| **Joint sequence–3Di language model** | `SaProt-650M-AF2` | Joint AA $\times$ Foldseek 3Di vocabulary (`pLDDT < 70` masked to `#`); amino-acid masked marginal summed over 21 structural states (20 3Di plus `#`) |
 | **Supervised $\Delta\Delta G$ regression** | `ThermoMPNN` | Supervised stability predictor trained on external data including MegaScale; negated so higher = more stable |
 
 Here, *training-free* means zero labels from the 24-protein benchmark were used to fit, tune, or weight any predictor or fusion rule. For `SaProt-650M-AF2` and `ESM-IF1`, the 6 chains exceeding 1,022 residues (`EGFR`, `ERBB2`, `MET`, `RET`, `SOS1`, `SOS2`) were scored with two overlapping 1,022-aa windows, assigning each mutation to the window where it sits closest to the center (validated on `KRAS` at $\rho = 0.970$). An MMseqs2 homology audit ($24 \times 298$ MegaScale domains, $E \le 10^{-3}$) flagged only `GRB2` (SH3 domains); removing `GRB2` leaves the primary contrast unchanged ($\Delta = -0.0149$).
@@ -56,30 +56,35 @@ Here, *training-free* means zero labels from the 24-protein benchmark were used 
 
 Rank fusion fails to beat the best single model **not** because the predictors are redundant, but because of three measurable structural and statistical bottlenecks:
 
-1. **Nearly disjoint top-ranked sets:** `ESM-2` and `ThermoMPNN` share **zero top-12 variants in 21 of 24 proteins** (Gaussian-copula null expectation: $9.1/24$, Poisson-binomial $p = 1.6 \times 10^{-7}$; at $B = 24$: $15/24$ vs. $2.5/24$, $p = 1.7 \times 10^{-11}$).
-2. **A ~2$\times$ per-model enrichment ceiling:** even though the two models nominate disjoint candidates, each model's non-overlapping top-12 set achieves only ~2-fold enrichment over the 0.034 unweighted base dual-positive rate (`ESM-2`: 0.084 [~2.5$\times$]; `ThermoMPNN`: 0.066 [~1.9$\times$]). Mixing in individually weaker, partially collinear models (`SaProt-650M-AF2`, `ESM-IF1`) dilutes top-$B$ precision rather than sharpening it.
+1. **Nearly disjoint top-ranked sets:** `ESM-2` and `ThermoMPNN` share **zero top-12 variants in 21 of 24 proteins** (Gaussian-copula null expectation: $9.06/24$, Poisson-binomial $p = 1.4 \times 10^{-7}$; at $B = 24$: $15/24$ vs. $2.53/24$, $p = 1.6 \times 10^{-11}$).
+2. **A ~2$\times$ per-model enrichment ceiling:** even though the two models nominate disjoint candidates, each model's non-overlapping top-12 set achieves only ~2-fold enrichment over the 0.034 unweighted base dual-positive rate (`ESM-2`: 0.084 [~2.5$\times$]; `ThermoMPNN`: 0.066 [~1.9$\times$]). Mixing a strong model with weaker, partially collinear partners (`ESM-IF1`, `ThermoMPNN`) dilutes top-$B$ precision rather than sharpening it.
 3. **Displacement into buried core sites:** reciprocal-rank fusion (`C2 RRF`) replaces **52%** of `ESM-2`'s top-24 picks with substitutions at significantly more buried positions (**$+4.5$ C$\alpha$ neighbors within 10 Å**, 95% CI $[+2.6, +6.4]$, wild-bootstrap $p = 4.5 \times 10^{-4}$; 12/14 clusters positive; across-protein medians $12.5 \to 18.0$). Shifting selections deeper into the hydrophobic core without an explicit activity signal fails to raise joint abundance–activity yield ($\Delta\text{DP-P} = -2.8$ pp, $p = 0.12$).
 
-**Out-of-sample weight tuning (50/50 cross-fitting & LOCO):** sweeping all linear rank mixtures $S_\alpha = (1-\alpha)u + \alpha v$ ($\alpha \in [0, 1]$, step 0.05) produces an apparent in-sample per-protein ceiling of **$+5.8$ pp** (`DP-P@24 = 0.1892` vs. `0.1317`). Under **200-split 50/50 cross-fitting**, however, the out-of-sample gain collapses to **$+0.32$ pp** (`0.1208` vs. `0.1176` for fixed $\alpha = 0$), and **leave-one-cluster-out (LOCO)** transfer retains only **$+1.24$ pp** (`0.1441`). Across the full four-paradigm simplex, LOCO drops below `ESM-2` (`0.119`), and 50/50 cross-fitting adds only $+1.02$ pp.
+**Out-of-sample weight tuning (50/50 cross-fitting & LOCO):** sweeping all linear rank mixtures $S_\alpha = (1-\alpha)u + \alpha v$ ($\alpha \in [0, 1]$, step 0.05) produces an apparent in-sample per-protein ceiling of **$+5.8$ pp** (`DP-P@24 = 0.1892` vs. `0.1317`). Under **200-split 50/50 cross-fitting**, however, the out-of-sample gain collapses to **$+0.32$ pp** (`0.1208` vs. `0.1176` for fixed $\alpha = 0$), and **leave-one-cluster-out (LOCO)** transfer retains only **$+1.24$ pp** (`0.1441`). Across the full four-paradigm simplex, LOCO reaches `0.139` ($-1.44$ pp vs. `SaProt-650M`), and **50-split 50/50 cross-fitting** adds $+0.97$ pp over `ESM-2` (76% of held-out evaluations positive) while trailing `SaProt-650M` by $0.78$ pp (27% positive).
 
 ### 5. Headline Benchmark Results ($B = 24$, Primary 14-Cluster Weighting)
 
-| Strategy / Model | DP-P@24 | ZHR@24 | $\Delta$ vs. ESM-2 (pp) | 95% CI (pp) | Non-superiority $p$ ($H_0: \Delta \ge +5$ pp) |
+| Strategy / Model | DP-P@24 | ZHR@24 | $\Delta$ vs. reference (pp) | 95% CI (pp) | $p$ |
 |---|---:|---:|---:|---:|---:|
-| **ESM-2 650M** *(baseline)* | **0.132** | 0.339 | — | — | — |
-| ProteinMPNN (`v_48_020`) | 0.107 | 0.393 | $-2.5$ | — | — |
-| ESM-IF1 | 0.095 | — | $-3.7$ | — | — |
-| SaProt-650M-AF2 | 0.077 | — | $-5.5$ | — | — |
-| ThermoMPNN | 0.073 | **0.238** | $-5.8$ | — | — |
-| **C2 RRF** *(preregistered primary)* | 0.117 | 0.399 | **$-1.49$** | $[-3.3, +0.3]$ | **$2.1 \times 10^{-6}$** |
-| C4 stability-first *(exploratory)* | 0.148 | 0.286 | $+1.66$ | $[+0.2, +3.1]$ | *(fails P90, 24p, WT-anchor)* |
-| **E2** *(RRF: ESM-2 + ESM-IF1)* | 0.145 | — | $+1.31$ | $[-2.17, +4.80]$ | **0.023** *(Holm)* |
-| **E5** *(4-paradigm RRF)* | 0.130 | — | $-0.15$ | $[-3.11, +2.82]$ | **0.005** *(Holm)* |
-| **E6** *(all 5 models RRF)* | 0.140 | — | $+0.79$ | $[-2.74, +4.33]$ | **0.023** *(Holm)* |
-| Linear $\alpha$ (50/50 cross-fit) | 0.121 | — | **$+0.32$** | — | *(out-of-sample)* |
-| Linear $\alpha$ (LOCO) | 0.144 | — | $+1.24$ | — | *(transferable)* |
+| **ESM-2 650M** *(sequence baseline)* | 0.132 | 0.339 | — | — | — |
+| ProteinMPNN (`v_48_020`) | 0.107 | 0.393 | $-2.5$ vs. ESM-2 | — | — |
+| ESM-IF1 | 0.095 | — | $-3.7$ vs. ESM-2 | — | — |
+| **SaProt-650M-AF2** *(highest single-model point estimate)* | **0.153** | 0.256 | $+2.16$ vs. ESM-2 | $[-2.09, +6.40]$ | **0.295** *(not significant)* |
+| ThermoMPNN | 0.073 | **0.238** | $-5.8$ vs. ESM-2 | — | — |
+| **C2 RRF** *(preregistered primary)* | 0.117 | 0.399 | **$-1.49$ vs. ESM-2** | $[-3.3, +0.3]$ | **$2.1 \times 10^{-6}$** *(non-superiority)* |
+| C4 stability-first *(exploratory)* | 0.148 | 0.286 | $+1.66$ vs. ESM-2 | $[+0.2, +3.1]$ | *(fails P90, 24p, WT-anchor)* |
+| **E1** *(SaProt + ESM-2)* | 0.130 | — | $-2.28$ vs. SaProt | $[-4.58, +0.02]$ | **$<0.001$** *(Holm)* |
+| **E2** *(ESM-2 + ESM-IF1)* | 0.145 | — | $-0.84$ vs. SaProt | $[-4.36, +2.67]$ | **0.003** *(Holm)* |
+| **E3** *(SaProt + ThermoMPNN)* | 0.118 | — | $-3.50$ vs. SaProt | $[-6.96, -0.03]$ | **$<0.001$** *(Holm)* |
+| **E4** *(SaProt + ESM-IF1)* | 0.145 | — | $-0.79$ vs. SaProt | $[-4.96, +3.38]$ | **0.005** *(Holm)* |
+| **E5** *(4-paradigm RRF)* | 0.141 | — | $-1.19$ vs. SaProt | $[-4.69, +2.31]$ | **0.003** *(Holm)* |
+| **E6** *(all 5 models RRF)* | 0.134 | — | $-1.93$ vs. SaProt | $[-4.72, +0.85]$ | **$<0.001$** *(Holm)* |
+| Four-paradigm simplex (50-split cross-fit) | — | — | **$+0.97$ vs. ESM-2; $-0.78$ vs. SaProt** | — | *(out-of-sample; 76% positive)* |
+| Four-paradigm simplex (LOCO) | 0.139 | — | $-1.44$ vs. SaProt | — | *(transferable)* |
+| Linear $\alpha$ (two-model 50/50 cross-fit) | 0.121 | — | **$+0.32$ vs. ESM-2** | — | *(out-of-sample)* |
+| Linear $\alpha$ (two-model LOCO) | 0.144 | — | $+1.24$ vs. ESM-2 | — | *(transferable)* |
 
-**Practical guidance:** For a first-round library of $B = 12\text{--}96$ variants, default to a **goal-matched single predictor**—`ESM-2` when maximizing expected dual-positive yield (`DP-P@24 = 0.132`, $2.6\times$ over random), or `ThermoMPNN` (`ZHR@24 = 0.238`) / one-variant-per-site `ESM-2` (`ZHR@24 = 0.280`) as exploratory options when avoiding an empty plate is the top priority.
+**Practical guidance:** For a first-round library of $B = 12\text{--}96$ variants, default to a **goal-matched single predictor**—`SaProt-650M-AF2` (structure available) or `ESM-2` (sequence only) when maximizing expected dual-positive yield ($0.153$ vs. $0.132$ at $B=24$), or `ThermoMPNN` (`ZHR@24 = 0.238`) / one-variant-per-site `ESM-2` (`ZHR@24 = 0.280`) as exploratory options when avoiding an empty plate is the top priority.
 
 <p align="center">
   <img src="docs/figures/fig7_risk_return.png" width="820" alt="Risk-return plane of label-free screening strategies">

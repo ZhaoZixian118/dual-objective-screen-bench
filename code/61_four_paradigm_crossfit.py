@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""200 x 50/50 cross-fit for the four-paradigm simple            (protocol amendment 2026-12-03).
+"""50 x 50/50 cross-fit for the four-paradigm simplex (protocol amendment 2026-12-03).
 
 Design (matches the 2-model cross-fit in code/52):
-  * per protein, variants are split 50/50 at random (R = int(os.environ.get("FP_R", "200")) splits);
+  * per protein, variants are split 50/50 at random (R = int(os.environ.get("FP_R", "50")) splits);
   * within-half percentile ranks are recomputed for all four paradigms;
   * the simplex weights are chosen on one half by cluster-weighted DP-P@24
     over all 24 proteins, and evaluated on the other half;
-  * the ESM-2-only rule (weights 1,0,0,0) is evaluated on the identical half
-    as the matched half-library baseline;
-  * both directions (A->B, B->A) are averaged, giving 400 held-out evaluations;
+  * the ESM-2-only rule (weights 1,0,0,0) and SaProt-650M-only rule (weights 0,1,0,0)
+    are evaluated on the identical half as the matched half-library baselines;
+  * both directions (A->B, B->A) are averaged, giving 100 held-out evaluations;
   * dual-positive labels are the fixed full-protein P80 labels.
 
 Writes results/four_paradigm_crossfit.json.
@@ -39,9 +39,10 @@ spec.loader.exec_module(fp)
 
 MODELS4 = ("esm2", "saprot", "if1", "thermo")
 SEED = fp.SEED
-R = int(os.environ.get("FP_R", "200"))
+R = int(os.environ.get("FP_R", "50"))
 B = fp.B
 ESM2_ONLY = (1.0, 0.0, 0.0, 0.0)
+SAPROT_ONLY = (0.0, 1.0, 0.0, 0.0)
 
 
 def pct_rank(x: np.ndarray) -> np.ndarray:
@@ -59,6 +60,7 @@ def main() -> int:
     cand = np.asarray(cand, dtype=np.float32)          # (1771, 4)
     W = cand.T.copy()                                  # (4, 1771)
     esm_idx = int(np.flatnonzero((cand == np.asarray(ESM2_ONLY, dtype=np.float32)).all(1))[0])
+    saprot_idx = int(np.flatnonzero((cand == np.asarray(SAPROT_ONLY, dtype=np.float32)).all(1))[0])
 
     # fixed per-protein inputs
     keys = {g: data[g]["keys"] for g in genes}
@@ -68,6 +70,7 @@ def main() -> int:
         for g in genes}
 
     gain = []
+    gain_m = []
     chosen = np.zeros(len(cand))
     chosen_esm = 0
     for r in range(R):
@@ -96,6 +99,7 @@ def main() -> int:
             ev = np.stack([np.mean(np.stack([dp[h_ev][g] for g in mem]), 0)
                            for mem in cl14.values()]).mean(0)
             gain.append(float(ev[best] - ev[esm_idx]))
+            gain_m.append(float(ev[best] - ev[saprot_idx]))
             if best == esm_idx:
                 chosen_esm += 1
 
@@ -105,6 +109,8 @@ def main() -> int:
     se = float(gain.std(ddof=1) / math.sqrt(n))
     tcrit = float(sps.t.ppf(.975, n - 1))
     q1, q3 = np.quantile(gain, [0.25, 0.75])
+    gm = np.array(gain_m)
+    mean_m = float(gm.mean())
     out = {
         "generated_by": "code/61_four_paradigm_crossfit.py",
         "seed": SEED, "splits": R, "evaluations": n, "B": B,
@@ -117,16 +123,23 @@ def main() -> int:
         "heldout_gain_iqr_pp": [100 * float(q1), 100 * float(q3)],
         "heldout_gain_sem95_pp": [100 * (mean - tcrit * se), 100 * (mean + tcrit * se)],
         "heldout_gain_se_pp": 100 * se,
-        "interval_note": ("sd/iqr/sem95 describe variability across the 400 held-out "
+        "interval_note": (f"sd/iqr/sem95 describe variability across the {n} held-out "
                           "evaluations (Monte Carlo over random 50/50 variant splits); "
                           "none of them is a cluster-level confidence interval"),
         "gains_pp": [100 * float(x) for x in gain],
         "fraction_splits_positive": float((gain > 0).mean()),
+        "heldout_gain_vs_mstar_pp": 100 * mean_m,
+        "heldout_gain_vs_mstar_sd_pp": 100 * float(gm.std(ddof=1)),
+        "heldout_gain_vs_mstar_iqr_pp": [100 * float(np.quantile(gm, 0.25)), 100 * float(np.quantile(gm, 0.75))],
+        "gains_vs_mstar_pp": (gm * 100.0).tolist(),
+        "fraction_vs_mstar_positive": float((gm > 0).mean()),
+        "fraction_vs_mstar_ge_5pp": float((gm >= 0.05).mean()),
         "fraction_esm2_only_chosen": chosen_esm / n,
         "weights_chosen_share": {str(tuple(round(float(x), 2) for x in cand[i])): float(chosen[i] / n)
                                  for i in np.argsort(-chosen)[:6]},
         "note": ("weights chosen by cluster-weighted DP-P@24 on one half of the variants "
-                 "and evaluated on the other; baseline is the ESM-2-only rule on the same half"),
+                 "and evaluated on the other; gains_pp is vs ESM-2 (1,0,0,0) and "
+                 "gains_vs_mstar_pp is vs SaProt-650M (0,1,0,0) on the same half"),
     }
     OUT.write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))

@@ -378,31 +378,26 @@ def main() -> int:
     out["linear"] = linear
 
     # ---- copula 聚合 ----
-    copula = {}
-    rng = np.random.default_rng(SEED)
-    for k in (12, 24):
-        p0s, observed = [], 0
-        for g, d in data.items():
-            keys = duals[g]["keys"]
-            esm = np.array([d["models"]["esm2_650m"][x] for x in keys])
-            the = np.array([d["models"]["thermompnn"][x] for x in keys])
-            rho = stats.spearmanr(esm, the)[0]
-            top_e = set(np.array(keys)[np.argsort(-esm)[:k]])
-            top_t = set(np.array(keys)[np.argsort(-the)[:k]])
-            observed += int(len(top_e & top_t) == 0)
-            N, nrep = len(keys), 400
-            z = rng.standard_normal((nrep, N, 2))
-            z[:, :, 1] = rho * z[:, :, 0] + math.sqrt(1 - rho ** 2) * z[:, :, 1]
-            a = np.zeros((nrep, N), bool); b = np.zeros((nrep, N), bool)
-            a[np.arange(nrep)[:, None], np.argpartition(z[:, :, 0], N - k, axis=1)[:, -k:]] = True
-            b[np.arange(nrep)[:, None], np.argpartition(z[:, :, 1], N - k, axis=1)[:, -k:]] = True
-            p0s.append(float(((a & b).sum(axis=1) == 0).mean()))
-        dist = np.array([1.0])
-        for p in p0s:
-            dist = np.convolve(dist, [1 - p, p])
-        copula[f"k{k}"] = dict(n=len(p0s), observed_zero=observed,
-                               expected_zero=sum(p0s), p0_mean=statistics.mean(p0s),
-                               poisson_binomial_p=float(dist[observed:].sum()))
+    # The 10,000-draw copula is computed in parallel by 72_copula_10k.py, which
+    # owns the single random stream (per-gene seed SEED + sum(ord(gene)),
+    # float32 draws).  Reuse its committed output so that rerunning this script
+    # cannot silently replace the published p values with a different stream.
+    cop_path = RES / "copula_10k.json"
+    if cop_path.exists():
+        cop = json.load(open(cop_path))
+        copula = {
+            f"k{k}": dict(n=cop[f"k{k}"]["n_proteins"],
+                          observed_zero=cop[f"k{k}"]["observed_zero"],
+                          expected_zero=cop[f"k{k}"]["expected_zero"],
+                          p0_mean=cop[f"k{k}"]["p0_mean"],
+                          poisson_binomial_p=cop[f"k{k}"]["poisson_binomial_p"])
+            for k in (12, 24)
+        }
+    else:
+        raise FileNotFoundError(
+            f"{cop_path} not found. Run code/72_copula_10k.py first; the "
+            "10,000-draw copula is the single source of the random stream."
+        )
     out["copula"] = copula
 
     # ---- 尾部分离 vs 互补：互不重叠 top-12 池的双阳率 ----

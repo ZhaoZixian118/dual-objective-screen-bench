@@ -1,6 +1,200 @@
 {
  "model": "data/models/SaProt_650M_AF2",
  "genes": {
+  "CYP2C9": {
+   "n_seq": 490,
+   "n_windows": 1,
+   "windows": [
+    [
+     0,
+     490
+    ]
+   ],
+   "n_variants": 4421,
+   "n_synonymous": 0,
+   "n_skipped": 0,
+   "skipped": [],
+   "n_low_plddt": 13,
+   "score_min": -18.392468607575555,
+   "score_max": 6.406201756568193,
+   "seconds": 42.2
+  },
+  "VKORC1": {
+   "n_seq": 163,
+   "n_windows": 1,
+   "windows": [
+    [
+     0,
+     163
+    ]
+   ],
+   "n_variants": 727,
+   "n_synonymous": 35,
+   "n_skipped": 0,
+   "skipped": [],
+   "n_low_plddt": 10,
+   "score_min": -16.24944174718001,
+   "score_max": 3.7499889087629072,
+   "seconds": 4.8
+  },
+  "NUDT15": {
+   "n_seq": 164,
+   "n_windows": 1,
+   "windows": [
+    [
+     0,
+     164
+    ]
+   ],
+   "n_variants": 2844,
+   "n_synonymous": 0,
+   "n_skipped": 0,
+   "skipped": [],
+   "n_low_plddt": 12,
+   "score_min": -17.11484794922846,
+   "score_max": 4.875000915676969,
+   "seconds": 10.1
+  },
+  "PTEN": {
+   "n_seq": 403,
+   "n_windows": 1,
+   "windows": [
+    [
+     0,
+     403
+    ]
+   ],
+   "n_variants": 3927,
+   "n_synonymous": 0,
+   "n_skipped": 0,
+   "skipped": [],
+   "n_low_plddt": 90,
+   "score_min": -16.803640566633444,
+   "score_max": 4.624968669087701,
+   "seconds": 18.6
+  },
+  "GCK": {
+   "n_seq": 465,
+   "n_windows": 1,
+   "windows": [
+    [
+     0,
+     465
+    ]
+   ],
+   "n_variants": 8255,
+   "n_synonymous": 0,
+   "n_skipped": 0,
+   "skipped": [],
+   "n_low_plddt": 10,
+   "score_min": -19.780726699904886,
+   "score_max": 7.187440953636415,
+   "seconds": 34.9
+  },
+  "G6PD": {
+   "n_seq": 515,
+   "n_windows": 1,
+   "windows": [
+    [
+     0,
+     515
+    ]
+   ],
+   "n_variants": 8217,
+   "n_synonymous": 0,
+   "n_skipped": 0,
+   "skipped": [],
+   "n_low_plddt": 29,
+   "score_min": -19.783894286024605,
+   "score_max": 5.541283124824785,
+   "seconds": 36.5
+  },
+  "PRKN": {
+   "n_seq": 465,
+   "n_windows": 1,
+   "windows": [
+    [
+     0,
+     465
+    ]
+   ],
+   "n_variants": 8747,
+   "n_synonymous": 0,
+   "n_skipped": 0,
+   "skipped": [],
+   "n_low_plddt": 95,
+   "score_min": -17.382542459408945,
+   "score_max": 6.438158672900108,
+   "seconds": 35.5
+  },
+  "ARAF": {
+   "n_seq": 606,
+   "n_windows": 1,
+   "windows": [
+    [
+     0,
+     606
+    ]
+   ],
+   "n_variants": 4999,
+   "n_synonymous": 0,
+   "n_skipped": 1,
+   "skipped": [
+    {
+     "variant": "S727K",
+     "reason": "wt/pos"
+    }
+   ],
+   "n_low_plddt": 238,
+   "score_min": -17.341388114189147,
+   "score_max": 6.374911788922731,
+   "seconds": 22.9
+  },
+  "BRAF": {
+   "n_seq": 766,
+   "n_windows": 1,
+   "windows": [
+    [
+     0,
+     766
+    ]
+   ],
+   "n_variants": 12895,
+   "n_synonymous": 0,
+   "n_skipped": 0,
+   "skipped": [],
+   "n_low_plddt": 343,
+   "score_min": -19.54812360813093,
+   "score_max": 5.812255944026998,
+   "seconds": 69.0
+  },
+  "EGFR": {
+   "n_seq": 1210,
+   "n_windows": 2,
+   "windows": [
+    [
+     0,
+     1022
+    ],
+    [
+     188,
+     1210
+    ]
+   ],
+   "n_variants": 8468,
+   "n_synonymous": 0,
+   "n_skipped": 1,
+   "skipped": [
+    {
+     "variant": "P367N",
+     "reason": "wt/pos"
+    }
+   ],
+   "n_low_plddt": 355,
+   "score_min": -21.255327463086157,
+   "score_max": 6.686833730405471,
+   "seconds": 50.7
+  },
   "ERBB2": {
    "n_seq": 1255,
    "n_windows": 2,
@@ -28,9 +222,141 @@
     }
    ],
    "n_low_plddt": 416,
-   "score_min": -12.2875563009982,
-   "score_max": 6.207042500437514,
-   "seconds": 58.7
+   "score_min": -20.9306955546703,
+   "score_max": 9.56218468362582,
+   "seconds": 57.7
+  },
+  "GRB2": {
+   "n_seq": 217,
+   "n_windows": 1,
+   "windows": [
+    [
+     0,
+     217
+    ]
+   ],
+   "n_variants": 4070,
+   "n_synonymous": 0,
+   "n_skipped": 2,
+   "skipped": [
+    {
+     "variant": "G258E",
+     "reason": "wt/pos"
+    },
+    {
+     "variant": "G258N",
+     "reason": "wt/pos"
+    }
+   ],
+   "n_low_plddt": 14,
+   "score_min": -17.655757853861083,
+   "score_max": 4.968753137050987,
+   "seconds": 13.5
+  },
+  "KRAS": {
+   "n_seq": 188,
+   "n_windows": 1,
+   "windows": [
+    [
+     0,
+     188
+    ]
+   ],
+   "n_variants": 3511,
+   "n_synonymous": 0,
+   "n_skipped": 0,
+   "skipped": [],
+   "n_low_plddt": 13,
+   "score_min": -18.4369792676336,
+   "score_max": 3.8124460565205665,
+   "seconds": 10.9
+  },
+  "KSR1": {
+   "n_seq": 923,
+   "n_windows": 1,
+   "windows": [
+    [
+     0,
+     923
+    ]
+   ],
+   "n_variants": 12830,
+   "n_synonymous": 0,
+   "n_skipped": 0,
+   "skipped": [],
+   "n_low_plddt": 499,
+   "score_min": -20.001429601821897,
+   "score_max": 6.218771149039858,
+   "seconds": 79.9
+  },
+  "KSR2": {
+   "n_seq": 950,
+   "n_windows": 1,
+   "windows": [
+    [
+     0,
+     950
+    ]
+   ],
+   "n_variants": 8645,
+   "n_synonymous": 0,
+   "n_skipped": 1,
+   "skipped": [
+    {
+     "variant": "G258N",
+     "reason": "wt/pos"
+    }
+   ],
+   "n_low_plddt": 510,
+   "score_min": -20.412402929420523,
+   "score_max": 6.68749030582993,
+   "seconds": 49.8
+  },
+  "MAP2K1": {
+   "n_seq": 393,
+   "n_windows": 1,
+   "windows": [
+    [
+     0,
+     393
+    ]
+   ],
+   "n_variants": 7118,
+   "n_synonymous": 0,
+   "n_skipped": 1,
+   "skipped": [
+    {
+     "variant": "P367N",
+     "reason": "wt/pos"
+    }
+   ],
+   "n_low_plddt": 75,
+   "score_min": -21.307172281607123,
+   "score_max": 5.062526346060875,
+   "seconds": 27.2
+  },
+  "MAP2K2": {
+   "n_seq": 400,
+   "n_windows": 1,
+   "windows": [
+    [
+     0,
+     400
+    ]
+   ],
+   "n_variants": 7328,
+   "n_synonymous": 0,
+   "n_skipped": 1,
+   "skipped": [
+    {
+     "variant": "G258N",
+     "reason": "wt/pos"
+    }
+   ],
+   "n_low_plddt": 91,
+   "score_min": -21.24841620717277,
+   "score_max": 6.406249848164473,
+   "seconds": 27.3
   },
   "MET": {
    "n_seq": 1390,
@@ -55,9 +381,86 @@
     }
    ],
    "n_low_plddt": 298,
-   "score_min": -11.392213418846168,
-   "score_max": 4.213112997103309,
-   "seconds": 44.6
+   "score_min": -19.17068230703597,
+   "score_max": 4.234383359004689,
+   "seconds": 46.2
+  },
+  "MRAS": {
+   "n_seq": 208,
+   "n_windows": 1,
+   "windows": [
+    [
+     0,
+     208
+    ]
+   ],
+   "n_variants": 3839,
+   "n_synonymous": 0,
+   "n_skipped": 2,
+   "skipped": [
+    {
+     "variant": "G258N",
+     "reason": "wt/pos"
+    },
+    {
+     "variant": "S727K",
+     "reason": "wt/pos"
+    }
+   ],
+   "n_low_plddt": 38,
+   "score_min": -18.155779652602664,
+   "score_max": 6.421855663799284,
+   "seconds": 12.0
+  },
+  "PTPN11": {
+   "n_seq": 593,
+   "n_windows": 1,
+   "windows": [
+    [
+     0,
+     593
+    ]
+   ],
+   "n_variants": 10440,
+   "n_synonymous": 0,
+   "n_skipped": 2,
+   "skipped": [
+    {
+     "variant": "G258N",
+     "reason": "wt/pos"
+    },
+    {
+     "variant": "S727K",
+     "reason": "wt/pos"
+    }
+   ],
+   "n_low_plddt": 88,
+   "score_min": -17.839935915713884,
+   "score_max": 7.43750274272846,
+   "seconds": 44.9
+  },
+  "RAF1": {
+   "n_seq": 648,
+   "n_windows": 1,
+   "windows": [
+    [
+     0,
+     648
+    ]
+   ],
+   "n_variants": 11775,
+   "n_synonymous": 0,
+   "n_skipped": 1,
+   "skipped": [
+    {
+     "variant": "K601D",
+     "reason": "wt/pos"
+    }
+   ],
+   "n_low_plddt": 280,
+   "score_min": -17.708897489983883,
+   "score_max": 6.62498547605814,
+   "seconds": 54.6
   },
   "RET": {
    "n_seq": 1114,
@@ -82,9 +485,9 @@
     }
    ],
    "n_low_plddt": 253,
-   "score_min": -11.353568364350318,
-   "score_max": 4.32813521539259,
-   "seconds": 47.8
+   "score_min": -19.654069786429922,
+   "score_max": 6.062456314813072,
+   "seconds": 47.9
   },
   "SOS1": {
    "n_seq": 1333,
@@ -104,9 +507,9 @@
    "n_skipped": 0,
    "skipped": [],
    "n_low_plddt": 368,
-   "score_min": -10.744517913601078,
-   "score_max": 4.768958942400195,
-   "seconds": 39.3
+   "score_min": -17.473088121272383,
+   "score_max": 8.12440745086618,
+   "seconds": 44.4
   },
   "SOS2": {
    "n_seq": 1332,
@@ -126,9 +529,9 @@
    "n_skipped": 0,
    "skipped": [],
    "n_low_plddt": 404,
-   "score_min": -10.99487926886392,
-   "score_max": 5.4703311643426815,
-   "seconds": 45.0
+   "score_min": -17.73322123109548,
+   "score_max": 6.625000478895195,
+   "seconds": 48.6
   }
  }
 }

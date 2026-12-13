@@ -177,6 +177,7 @@ def main():
             "dp_p24": cw(d24, cl24),
             "delta_vs_esm2": contrast({g: d14[g] - single_vals["esm2"][g] for g in genes}, cl14),
             "delta_vs_mstar": contrast({g: d14[g] - single_vals[mstar][g] for g in genes}, cl14),
+            "delta_vs_mstar_8": contrast({g: d14[g] - single_vals[mstar][g] for g in genes}, cl8),
         }
         # one-sided non-superiority p is not directly in contrast; compute from t
         est = out["configs"][name]["delta_vs_mstar"]["estimate"]
@@ -184,6 +185,10 @@ def main():
         df = len(cl14) - 1
         p_ns = sps.t.cdf((est - .05) / se, df)
         out["configs"][name]["p_non_sup_mstar"] = float(p_ns)
+        est8 = out["configs"][name]["delta_vs_mstar_8"]["estimate"]
+        se8 = out["configs"][name]["delta_vs_mstar_8"]["se"]
+        p_ns8 = sps.t.cdf((est8 - .05) / se8, len(cl8) - 1)
+        out["configs"][name]["p_non_sup_mstar_8"] = float(p_ns8)
         holm.append((name, float(p_ns)))
 
     # Holm across six
@@ -194,6 +199,10 @@ def main():
         adj[name] = val
     for name, p in holm:
         out["configs"][name]["p_holm"] = adj[name]
+
+    # SaProt-650M vs ESM-2 paired contrast (the new M* became strongest)
+    out["saprot_vs_esm2"] = contrast(
+        {g: single_vals["saprot"][g] - single_vals["esm2"][g] for g in genes}, cl14)
 
     # correlation matrix (median within-protein Spearman)
     for a, b in itertools.combinations(MODELS, 2):

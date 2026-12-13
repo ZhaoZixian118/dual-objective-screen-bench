@@ -1531,16 +1531,16 @@
   "k12": {
    "n": 24,
    "observed_zero": 21,
-   "expected_zero": 9.08,
-   "p0_mean": 0.37833333333333335,
-   "poisson_binomial_p": 1.639701313830816e-07
+   "expected_zero": 9.0615,
+   "p0_mean": 0.3775625,
+   "poisson_binomial_p": 1.3582538356747756e-07
   },
   "k24": {
    "n": 24,
    "observed_zero": 15,
-   "expected_zero": 2.5375,
-   "p0_mean": 0.10572916666666667,
-   "poisson_binomial_p": 1.6958327715148336e-11
+   "expected_zero": 2.5276,
+   "p0_mean": 0.10531666666666667,
+   "poisson_binomial_p": 1.6104416525366012e-11
   }
  },
  "tail": {

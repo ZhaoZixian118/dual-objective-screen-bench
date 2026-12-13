@@ -290,6 +290,29 @@ def task_swap(data: dict[str, dict], struct_info: dict[str, dict]) -> dict:
         note=("变体级 MWU 把同一蛋白的多个位点当独立样本，忽略蛋白/簇间配对结构；"
               "正文应改用上方的簇级配对检验。该 MWU 复现 ledger 的 p≈3.4e-24。"),
     )
+
+    # Mutant-identity shift: hydrophobic/aromatic residues (I, L, V, F, W, Y, M)
+    # among the 302 displaced versus 302 promoted substitutions.  This is the
+    # +44.4 pp figure reported in Results and Figure S8A; persisting it here
+    # keeps the headline number traceable to a results file rather than a plot.
+    hydro = set("ILVFMWY")
+    esm_variants = [v for p in per.values() for v in p["esm_only_variants"]]
+    c2_variants = [v for p in per.values() for v in p["c2_only_variants"]]
+    n_esm = len(esm_variants)
+    n_c2 = len(c2_variants)
+    h_esm = sum(1 for v in esm_variants if v[-1] in hydro)
+    h_c2 = sum(1 for v in c2_variants if v[-1] in hydro)
+    out["hydrophobic_shift"] = dict(
+        definition=("Mutant residue of each displaced (ESM-only) and promoted (C2-only) "
+                    "substitution; hydrophobic/aromatic class = I, L, V, F, W, Y, M."),
+        residues=sorted(hydro),
+        esm_only_n=n_esm, esm_only_hydrophobic=h_esm,
+        c2_only_n=n_c2, c2_only_hydrophobic=h_c2,
+        esm_only_pct=100.0 * h_esm / n_esm,
+        c2_only_pct=100.0 * h_c2 / n_c2,
+        delta_pp=100.0 * (h_c2 / n_c2 - h_esm / n_esm),
+        ratio=(h_c2 / n_c2) / (h_esm / n_esm),
+    )
     return out
 
 

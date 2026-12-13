@@ -89,6 +89,7 @@ def main() -> int:
             "models": list(models),
             "dp_p13": fp.cw(vals, cl),
             "vs_esm2": contrast({g: vals[g] - single["esm2"][g] for g in genes}, cl),
+            "vs_mstar": contrast({g: vals[g] - single["saprot"][g] for g in genes}, cl),
         }
     out["if1_vs_esm2"] = contrast({g: single["if1"][g] - single["esm2"][g] for g in genes}, cl)
 
@@ -102,6 +103,12 @@ def main() -> int:
         val = max(val, prev)
         prev = val
         out["configs"][n]["p_non_sup_holm"] = val
+    rows_m = sorted(((n, c["vs_mstar"]["p_non_sup_005"]) for n, c in out["configs"].items()),
+                    key=lambda x: x[1])
+    prev = 0.0
+    for i, (n, p) in enumerate(rows_m):
+        val = min(1.0, (k - i) * p); val = max(val, prev); prev = val
+        out["configs"][n]["p_non_sup_holm_mstar"] = val
 
     OUT.write_text(json.dumps(out, indent=1))
     print(json.dumps({k: v for k, v in out.items() if k != "clusters"}, indent=1))

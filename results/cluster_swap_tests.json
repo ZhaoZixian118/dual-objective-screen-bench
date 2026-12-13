@@ -1562,5 +1562,25 @@
    "supplement_tables": "manuscript/supplementary/tables.tex",
    "site_diversity": "results/site_diversity.json"
   }
+ },
+ "hydrophobic_shift": {
+  "definition": "Mutant residue of each displaced (ESM-only) and promoted (C2-only) substitution; hydrophobic/aromatic class = I, L, V, F, W, Y, M.",
+  "residues": [
+   "F",
+   "I",
+   "L",
+   "M",
+   "V",
+   "W",
+   "Y"
+  ],
+  "esm_only_n": 302,
+  "esm_only_hydrophobic": 77,
+  "c2_only_n": 302,
+  "c2_only_hydrophobic": 211,
+  "esm_only_pct": 25.496688741721854,
+  "c2_only_pct": 69.86754966887418,
+  "delta_pp": 44.370860927152314,
+  "ratio": 2.74025974025974
  }
 }

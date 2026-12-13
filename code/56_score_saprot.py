@@ -3,7 +3,7 @@
 
 For each protein, Foldseek extracts the full-length 3Di string; pLDDT < 70 is
 replaced by '#'.  A masked-marginal score is computed by masking only the amino
-acid (token '#' + the wild-type 3Di) and summing the 20 3Di states for each
+acid (token '#' + the wild-type 3Di) and summing the 21 structural states (20 3Di plus `#`) for each
 candidate amino acid:
     score = log P(mut) - log P(wt), higher = more favorable.
 
@@ -116,7 +116,7 @@ def main() -> int:
     from transformers import EsmTokenizer, EsmForMaskedLM
     tok = EsmTokenizer.from_pretrained(MODEL_DIR)
     vocab = tok.get_vocab()
-    # 20 token ids per amino acid: AA + each 3Di symbol
+    # 21 token ids per amino acid: AA + each 3Di symbol (including `#`)
     aa_ids = {a: [vocab[a + c] for c in STRUC] for a in AA}
     t0 = time.time()
     model = EsmForMaskedLM.from_pretrained(MODEL_DIR, torch_dtype=torch.bfloat16)
@@ -160,7 +160,7 @@ def main() -> int:
             bs = min(args.batch_size, 2) if (e - s) > 800 else args.batch_size
             for i in range(0, len(positions), bs):
                 chunk = positions[i:i + bs]
-                seqs = [full[:2 * p] + "#" + full[2 * p + 1] for p in chunk]
+                seqs = [full[:2 * p] + "#" + full[2 * p + 1:] for p in chunk]
                 inp = tok(seqs, return_tensors="pt", padding=True)
                 inp = {k: v.to(torch.device(args.device)) for k, v in inp.items()}
                 with torch.inference_mode():

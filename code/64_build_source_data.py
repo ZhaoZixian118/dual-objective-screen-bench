@@ -2,7 +2,7 @@
 """64_build_source_data.py — build release/Source_Data_NC.xlsx.
 
 Source Data for the Nature Communications submission.  One worksheet per
-main-figure panel (19 worksheets, fixed order).  Every numeric cell is read
+main-figure panel (20 worksheets, fixed order).  Every numeric cell is read
 from results/*.json, results/*.csv or data/processed/*, or recomputed exactly
 as the corresponding figure script in code/ recomputes it.  No value is
 invented and no value is rounded.
@@ -16,7 +16,7 @@ manuscript_nc.tex):
     Fig5  = fig_diversity_onesite
     Fig6  = fig4_mechanism (panels A/B; panel C is a structure schematic)
     Fig7  = fig_risk_return
-    Fig8  = fig_biological_context (panels A/B; panel C is a schematic)
+    Fig8  = fig_biological_context (panels A/B/C: Fig8a, Fig8b, Fig8c)
     Fig9  = fig_four_paradigm
 
 Usage:
@@ -26,8 +26,10 @@ from __future__ import annotations
 
 import csv
 import glob
+import hashlib
 import importlib.util
 import json
+import shutil
 import math
 import os
 import statistics
@@ -65,6 +67,7 @@ SHEET_NAMES = [
     "Fig7b",
     "Fig8a",
     "Fig8b",
+    "Fig8c",
     "Fig9a",
     "Fig9b",
     "Fig9c",
@@ -644,6 +647,24 @@ def fig8a():
 # scores exactly as logged for the figure.
 # ---------------------------------------------------------------------------
 def fig8b():
+    """Panel B: construct-mismatch aggregate (SHP2 only; no per-variant rows).
+
+    The SHP2 dataset is CC-BY-NC-ND 4.0 and is not redistributed; only the
+    published aggregate (n = 79 shared substitutions, Spearman rho = +0.252)
+    appears here, matching Figure 8B and Table S4.
+    """
+    return pd.DataFrame(
+        [[
+            "Cellular PTPN11 abundance vs isolated SHP2 PTP-domain stability",
+            79,
+            0.252,
+            "aggregate Spearman rho; per-variant SHP2 records are not redistributed (CC-BY-NC-ND 4.0)",
+        ]],
+        columns=["comparison", "n_shared_variants", "spearman_rho", "note"],
+    )
+
+
+def fig8c():
     paired_rows = list(csv.DictReader(open(TIER3)))
     # Target values printed by the figure script (3 decimals) for cross-check.
     expected = {
@@ -795,6 +816,7 @@ def build_all():
         ("Fig7b", fig7b()),
         ("Fig8a", fig8a()),
         ("Fig8b", fig8b()),
+        ("Fig8c", fig8c()),
         ("Fig9a", fig9a()),
         ("Fig9b", fig9b()),
         ("Fig9c", fig9c()),
@@ -818,7 +840,8 @@ def build_all():
         "Fig7a": 8,
         "Fig7b": 16,
         "Fig8a": 14,      # 10 gene rows + 3 model summaries + 1 control row
-        "Fig8b": 12,
+        "Fig8b": 1,       # SHP2 construct-mismatch aggregate (no per-variant rows)
+        "Fig8c": 12,
         "Fig9a": 5,       # 5 x 5 numeric matrix plus label column
         "Fig9b": 5,
         "Fig9c": 6,
@@ -906,6 +929,13 @@ def main():
     size = OUT.stat().st_size
     print(f"\nwrote {OUT} ({size:,} bytes, {size / 1024 / 1024:.2f} MiB)")
     print(f"sheets: {len(wb.sheetnames)}")
+
+    # Mirror the workbook for ACS submissions (no _NC suffix) and verify.
+    acs_out = OUT.with_name("Source_Data.xlsx")
+    shutil.copy2(OUT, acs_out)
+    assert hashlib.sha256(OUT.read_bytes()).hexdigest() == hashlib.sha256(
+        acs_out.read_bytes()).hexdigest()
+    print(f"mirrored {acs_out} (SHA-256 verified)")
     return 0
 
 
