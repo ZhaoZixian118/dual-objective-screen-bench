@@ -204,10 +204,10 @@ This repository uses a dual-license model (see `THIRD_PARTY_NOTICES.md` for full
 If you use this benchmark, score matrix, or evaluation pipeline, please cite:
 
 ```bibtex
-@article{zhao2026practical,
-  title   = {Practical Limits of Training-Free Model Combination for Small-Budget Dual-Objective Protein Screening},
+@article{zhao2026single,
+  title   = {Single Models Matched to Engineering Goals Anchor Small-Budget Dual-Objective Protein Screening},
   author  = {Zhao, Zixian},
   year    = {2026},
-  note    = {Code and benchmark archived at https://github.com/ZhaoZixian118/dual-objective-screen-bench and Zenodo DOI: 10.5281/zenodo.25071128}
+  note    = {Code and benchmark archived at https://github.com/ZhaoZixian118/dual-objective-screen-bench and Zenodo DOI: 10.5281/zenodo.25157703}
 }
 ```
