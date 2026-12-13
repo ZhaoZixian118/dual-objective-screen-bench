@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25157702.svg)](https://doi.org/10.5281/zenodo.25157702)
 
-**Practical Limits of Training-Free Model Combination for Small-Budget Dual-Objective Protein Screening**
+**Single Models Matched to Engineering Goals Anchor Small-Budget Dual-Objective Protein Screening**
 
 Archived releases: v1.2.0 at [10.5281/zenodo.25157703](https://doi.org/10.5281/zenodo.25157703); legacy v1.1.0 at [10.5281/zenodo.25071128](https://doi.org/10.5281/zenodo.25071128); v1.0.0 at [10.5281/zenodo.24836227](https://doi.org/10.5281/zenodo.24836227).
 
