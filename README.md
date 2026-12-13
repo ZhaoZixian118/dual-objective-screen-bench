@@ -103,11 +103,11 @@ Rank fusion fails to beat the best single model **not** because the predictors a
 ├── README.md
 ├── environment.yml / requirements.txt  # Locked Python & external CLI versions
 ├── mavedb_license_manifest.csv         # Per-URN license verification across all 58 MaveDB sets
-├── code/                               # 62 numbered scoring/statistical scripts
+├── code/                               # 64 numbered scoring/statistical scripts
 │   ├── plotting/                       # Production plotting scripts (journal figures, v4)
 │   ├── 15_prepare_tier3.py             # Tier 3 in vitro preparation (requires manual SHP2 download)
 │   ├── 63_build_benchmark_package.py   # Assembles the 5-model 865,025-score benchmark CSVs
-│   ├── 64_build_source_data.py         # Builds per-figure Source Data workbook (19 sheets)
+│   ├── 64_build_source_data.py         # Builds per-figure Source Data workbook (20 sheets)
 │   └── ...
 ├── docs/figures/                       # README figure previews (Figs. 1, 7, 10)
 ├── data/
@@ -120,6 +120,7 @@ Rank fusion fails to beat the best single model **not** because the predictors a
 │   └── benchmark/
 │       └── SHA256SUMS.txt              # Checksums for Zenodo / Release-hosted 5-model score matrices
 └── results/
+    ├── scores/                         # Five-model per-gene score tables (24 proteins; 120 CSVs)
     ├── sensitivity/                    # Cutoff, clustering, and hyperparameter sensitivity outputs
     └── *.json, *.csv                   # Processed summary statistics for main & supplementary tables
 ```
