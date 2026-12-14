@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25157702.svg)](https://doi.org/10.5281/zenodo.25157702)
 
-**Single Models Matched to Engineering Goals Anchor Small-Budget Dual-Objective Protein Screening**
+**Goal-Matched Single Models Guide Small-Budget Dual-Objective Protein Screening**
 
 Archived releases: v1.2.0 at [10.5281/zenodo.25157703](https://doi.org/10.5281/zenodo.25157703); legacy v1.1.0 at [10.5281/zenodo.25071128](https://doi.org/10.5281/zenodo.25071128); v1.0.0 at [10.5281/zenodo.24836227](https://doi.org/10.5281/zenodo.24836227).
 
@@ -205,7 +205,7 @@ If you use this benchmark, score matrix, or evaluation pipeline, please cite:
 
 ```bibtex
 @article{zhao2026single,
-  title   = {Single Models Matched to Engineering Goals Anchor Small-Budget Dual-Objective Protein Screening},
+  title   = {Goal-Matched Single Models Guide Small-Budget Dual-Objective Protein Screening},
   author  = {Zhao, Zixian},
   year    = {2026},
   note    = {Code and benchmark archived at https://github.com/ZhaoZixian118/dual-objective-screen-bench and Zenodo DOI: 10.5281/zenodo.25157703}
