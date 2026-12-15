@@ -1,4 +1,4 @@
-"""Fig. 4 (Nature Communications): Linear-combination ceiling & per-protein in-sample max gain.
+"""Fig. 9 (Nature Communications): Untuned generalization vs. in-sample weight-tuning optimism.
 
 Layout (183 mm x 108 mm, double-column, width_ratios=[1.05, 1.05]):
   - Panel A: Iconic "In-Sample Illusion (+5.8 pp) -> Out-of-Sample Collapse (+1.2 / +0.3 pp)".
@@ -55,7 +55,7 @@ from nature_style import (
     set_panel_title,
 )
 
-# Unified editorial palette for Fig. 4 (decoupled from ESM-2 / ThermoMPNN Blue/Gold)
+# Unified editorial palette for Fig. 9 (decoupled from ESM-2 / ThermoMPNN Blue/Gold)
 FIG4_COLORS = {
     "global_slate": "#94A3B8",     # Global best alpha (light slate; Y=160 vs LOCO Y=112)
     "mirage_fill": "#FDF6E7",      # In-sample max mirage fill (warm cream)
@@ -443,7 +443,7 @@ def load_fig4_data(
     panel_b_rows.sort(key=lambda r: (-round(r["in_sample_max_gain"], 9), r["tier"], r["protein"]))
 
     print(
-        f"[OK] Loaded Fig. 4 from {rdir} (paired: {resolved_paired_dir}) | "
+        f"[OK] Loaded Fig. 9 from {rdir} (paired: {resolved_paired_dir}) | "
         f"Panel A deltas (pp): best_global={_fmt_signed_pp(d_global_pp)}, "
         f"oracle={_fmt_signed_pp(d_oracle_pp)}, loco={_fmt_signed_pp(d_loco_pp)}, "
         f"crossfit={_fmt_signed_pp(d_cross_pp)} | "
@@ -455,7 +455,7 @@ def load_fig4_data(
 
 def _draw_panel_a(ax: plt.Axes, panel_a: dict[str, Any]) -> None:
     """Render Panel A: Delta DP-P@24 (pp vs. matched alpha=0) showing in-sample illusion & OOS collapse."""
-    set_panel_title(ax, "A", "In-sample illusion vs. out-of-sample collapse", pad=6.5, fontsize=8.0)
+    set_panel_title(ax, "A", "Weight-tuning optimism vs. out-of-sample transfer", pad=6.5, fontsize=8.0)
 
     bars = panel_a["bars"]
     x = np.arange(len(bars), dtype=float)
@@ -518,14 +518,15 @@ def _draw_panel_a(ax: plt.Axes, panel_a: dict[str, Any]) -> None:
         zorder=4,
     )
     ax.text(
-        1.5,
-        -0.22,
+        -0.56,
+        7.30,
         f"0 pp = ESM-2 alone ({alpha0:.3f} full / {split_a0:.3f} split)",
         color=FIG4_COLORS["muted_text"],
         fontsize=6.9,
-        ha="center",
+        ha="left",
         va="top",
         zorder=6,
+        bbox=dict(boxstyle="round,pad=0.18", facecolor="white", edgecolor="none", alpha=0.85),
     )
 
     # Draw 4 editorial bars
@@ -610,7 +611,7 @@ def _draw_panel_a(ax: plt.Axes, panel_a: dict[str, Any]) -> None:
     ax.text(
         2.50,
         5.55,
-        f"OOS collapse\n({_fmt_signed_pp(loco_drop_pp)} / {_fmt_signed_pp(cross_drop_pp)} pp on \u0394)",
+        f"Shrinkage out-of-sample\n({_fmt_signed_pp(loco_drop_pp)} / {_fmt_signed_pp(cross_drop_pp)} pp on \u0394)",
         ha="center",
         va="bottom",
         fontsize=6.9,
@@ -656,21 +657,21 @@ def _draw_panel_a(ax: plt.Axes, panel_a: dict[str, Any]) -> None:
 
 def _draw_panel_b(ax: plt.Axes, panel_b: list[dict[str, Any]]) -> None:
     """Render Panel B: 24-protein uncorrected in-sample max gain over ESM-2."""
-    set_panel_title(ax, "B", "In-sample max gain over ESM-2 (uncorrected)", pad=6.5, fontsize=8.0)
+    set_panel_title(ax, "B", "Per-protein in-sample upper bound vs. ESM-2", pad=6.5, fontsize=8.0)
 
     n = len(panel_b)
     y = np.arange(n, dtype=float)
     proteins = [row["protein"] for row in panel_b]
     tiers = [int(row["tier"]) for row in panel_b]
-    gains = np.array([float(row["in_sample_max_gain"]) for row in panel_b], dtype=float)
+    gains = np.array([float(row["in_sample_max_gain"]) for row in panel_b], dtype=float) * 100.0
 
     n_tier1 = sum(1 for t in tiers if t == 1)
     n_tier2 = sum(1 for t in tiers if t == 2)
     n_zero = int(np.sum(gains <= 1e-9))
-    n_gt5 = int(np.sum(gains > 0.05 + 1e-9))
+    n_gt5 = int(np.sum(gains > 5.0 + 1e-9))
 
-    x_min = -0.007
-    x_max = 0.228
+    x_min = -0.7
+    x_max = 22.8
     ax.set_xlim(x_min, x_max)
     ax.set_ylim(-0.75, n - 0.15)
 
@@ -680,7 +681,7 @@ def _draw_panel_b(ax: plt.Axes, panel_b: list[dict[str, Any]]) -> None:
 
     # Faint right-side shaded zone above +5 pp threshold (unified with Panel A #B84A24)
     ax.axvspan(
-        0.050,
+        5.0,
         x_max,
         facecolor=FIG4_COLORS["threshold"],
         alpha=0.065,
@@ -688,7 +689,7 @@ def _draw_panel_b(ax: plt.Axes, panel_b: list[dict[str, Any]]) -> None:
         zorder=1,
     )
     ax.axvline(
-        0.050,
+        5.0,
         color=FIG4_COLORS["threshold"],
         linestyle="--",
         linewidth=1.0,
@@ -735,7 +736,7 @@ def _draw_panel_b(ax: plt.Axes, panel_b: list[dict[str, Any]]) -> None:
 
     # "+5 pp" label near top of the dashed line
     ax.text(
-        0.045,
+        4.5,
         n - 0.65,
         "+5 pp",
         color=FIG4_COLORS["threshold"],
@@ -767,7 +768,7 @@ def _draw_panel_b(ax: plt.Axes, panel_b: list[dict[str, Any]]) -> None:
             markeredgecolor=NC_PALETTE["muted"],
             markeredgewidth=1.15,
             linestyle="none",
-            label="0.000 gain",
+            label="0 pp gain",
         ),
     ]
     ax.legend(
@@ -789,7 +790,7 @@ def _draw_panel_b(ax: plt.Axes, panel_b: list[dict[str, Any]]) -> None:
     ax.text(
         0.985,
         0.77,
-        f"{n_zero}/{n}: 0 gain in-sample; {n_gt5}/{n} > +5 pp",
+        f"ESM-2 best in-sample: {n_zero}/{n}; >+5 pp: {n_gt5}/{n}",
         transform=ax.transAxes,
         ha="right",
         va="top",
@@ -807,13 +808,13 @@ def _draw_panel_b(ax: plt.Axes, panel_b: list[dict[str, Any]]) -> None:
 
     ax.set_yticks(y)
     ax.set_yticklabels(proteins, fontsize=6.9)
-    ax.set_xticks([0.000, 0.050, 0.100, 0.150, 0.200])
-    ax.set_xticklabels(["0.000", "0.050", "0.100", "0.150", "0.200"], fontsize=7.0)
-    ax.set_xlabel("In-sample max gain over ESM-2 (DP-P@24)", fontsize=7.6, labelpad=4.5)
+    ax.set_xticks([0, 5, 10, 15, 20])
+    ax.set_xticklabels(["0", "5", "10", "15", "20"], fontsize=7.0)
+    ax.set_xlabel("In-sample max gain over ESM-2 (pp)", fontsize=7.6, labelpad=4.5)
 
 
 def build_figure(data: dict[str, Any]) -> plt.Figure:
-    """Construct the 183 mm x 108 mm two-panel Nature Communications Fig. 4."""
+    """Construct the 183 mm x 108 mm two-panel Nature Communications Fig. 9."""
     apply_nature_style()
 
     fig = plt.figure(figsize=(DOUBLE_COL_IN, 108.0 * MM_TO_INCH))
@@ -839,7 +840,7 @@ def build_figure(data: dict[str, Any]) -> plt.Figure:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Render Nature Communications Fig. 4 (linear weight family ceiling)."
+        description="Render Nature Communications Fig. 9 (untuned generalization vs. weight tuning)."
     )
     parser.add_argument(
         "--out",

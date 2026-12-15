@@ -157,7 +157,7 @@ def main() -> None:
     ax_a.set_axis_off()
     ax_a.set_xlim(0, 1)
     ax_a.set_ylim(0, 1)
-    set_panel_title(ax_a, "A", "Empirical breakdown of the training-free fusion plateau")
+    set_panel_title(ax_a, "A", "Biophysical basis of single-model dual-positive yield")
 
     ax_a_img = ax_a.inset_axes([0.008, 0.465, 0.984, 0.525])
     _embed_trimmed_illustration(ax_a_img, asset_path, white_threshold=248, pad_px=12)
@@ -168,13 +168,13 @@ def main() -> None:
             0.220,
             EDITORIAL_BLUE,
             "1. Disjoint top-ranked sets",
-            "• 21/24 proteins: zero\n  top-12 overlap\n• Copula null: 9.1/24\n  (p = 1.6 × 10⁻⁷)",
+            "• 21/24 proteins: zero\n  top-12 overlap\n• Copula null: 9.1/24\n  (p = 1.4 × 10⁻⁷)",
         ),
         (
             0.262,
             0.220,
             EDITORIAL_AMBER,
-            "2. Modest hit enrichment",
+            "2. Dual-positive enrichment",
             "• ESM-2 0.084 (~2.4×)\n• ThermoMPNN 0.066 (~1.9×)\n• Over 0.034 base rate\n• Weak models dilute top-B",
         ),
         (
@@ -182,13 +182,13 @@ def main() -> None:
             0.220,
             EDITORIAL_VERMILION,
             "3. Shift to buried core",
-            "• 52% of ESM-2 picks replaced\n• +4.5 Cα neighbors\n  (p = 4.5 × 10⁻⁴)\n• ΔDP-P: −2.8 pp (n.s.)",
+            "• 52% of ESM-2\n  selections replaced\n• +4.5 Cα neighbors\n  (p = 4.5 × 10⁻⁴)\n• ΔDP-P: −2.8 pp (n.s.)",
         ),
         (
             0.756,
             0.230,
             INK_CHARCOAL,
-            "4. Fusion plateau",
+            "4. No out-of-sample gain",
             "• RRF vs. ESM-2: −1.5 pp\n  (p = 0.106)\n• In-sample max: +5.8 pp\n• Cross-fit: +0.3 pp; LOCO: +1.2 pp",
         ),
     ]
@@ -267,10 +267,10 @@ def main() -> None:
             "border_lw": 0.6,
             "ls": "-",
             "title": "Maximize dual-positive yield",
-            "action": "Single sequence model (ESM-2)",
+            "action": "Single model matched to objective",
             "pill_bg": NC_PALETTE["esm2_tint"],
-            "metric": "DP-P@24 = 0.132 (2.6× base)",
-            "note": "Strongest label-free baseline across\n14 clusters and B = 12–96.",
+            "metric": "DP-P@24 = 0.153 / 0.132",
+            "note": "SaProt-650M with structure;\nESM-2 when sequence-only.",
         },
         {
             "x0": 0.346,
@@ -281,10 +281,10 @@ def main() -> None:
             "border_lw": 0.6,
             "ls": "-",
             "title": "Minimize empty-plate risk",
-            "action": "ThermoMPNN or ESM-2 (1/site)",
+            "action": "ThermoMPNN or ESM-2 1/site",
             "pill_bg": NC_PALETTE["thermo_tint"],
-            "metric": "ZHR = 0.238 | 0.280 (−5.9 pp)",
-            "note": "1 variant/site reduces 14-cluster ZHR\n(0.0 pp at 24-protein unweighted).",
+            "metric": "ZHR@24 = 0.238 | 0.280 (−6.0 pp)",
+            "note": "1/site: 84% of DP-P;\n100% site coverage;\nZHR −6.0 pp (0.0 pp unweighted).",
         },
         {
             "x0": 0.674,
@@ -294,8 +294,8 @@ def main() -> None:
             "border_col": EDITORIAL_TEAL,
             "border_lw": 0.7,
             "ls": "--",
-            "title": "Beat single-model ceiling (> +5 pp)",
-            "action": "Round-1 design or fine-tuning",
+            "title": "Exceed training-free ceiling",
+            "action": "Exploratory design or fine-tuning",
             "pill_bg": NC_PALETTE["mpnn_tint"],
             "metric": "Needs assay labels or joint tuning",
             "note": f"Naive top-B 5-feature linear re-ranking\ndid not surpass ESM-2 ({tbl12}).",
@@ -305,8 +305,8 @@ def main() -> None:
     cx_left = cards[0]["x0"] + cards[0]["w"] / 2.0    # 0.172
     cx_mid = cards[1]["x0"] + cards[1]["w"] / 2.0     # 0.500
     cx_right = cards[2]["x0"] + cards[2]["w"] / 2.0   # 0.828
-    card_y0 = 0.225
-    card_h = 0.460
+    card_y0 = 0.205
+    card_h = 0.480
     card_top = card_y0 + card_h  # 0.685
     arrow_tip_y = card_top + 0.010
 
@@ -398,7 +398,8 @@ def main() -> None:
             c["action"],
             ha="left",
             va="top",
-            fontsize=7.2,
+            fontsize=6.9,
+            linespacing=1.12,
             fontweight="bold",
             color=INK_CHARCOAL,
             zorder=4,
@@ -406,7 +407,7 @@ def main() -> None:
         # Clean semantic metric pill
         ax_b.add_patch(
             mpatches.FancyBboxPatch(
-                (x0 + 0.014, card_y0 + 0.155),
+                (x0 + 0.014, card_y0 + 0.160),
                 w - 0.028,
                 0.088,
                 boxstyle="round,pad=0.0,rounding_size=0.012",
@@ -417,11 +418,11 @@ def main() -> None:
         )
         ax_b.text(
             x0 + w / 2.0,
-            card_y0 + 0.199,
+            card_y0 + 0.204,
             c["metric"],
             ha="center",
             va="center",
-            fontsize=6.9,
+            fontsize=6.0,
             fontweight="bold",
             color=INK_CHARCOAL,
             zorder=4,
@@ -429,12 +430,12 @@ def main() -> None:
         # Concise explanatory note
         ax_b.text(
             x0 + 0.014,
-            card_y0 + 0.125,
+            card_y0 + 0.143,
             c["note"],
             ha="left",
             va="top",
             fontsize=6.9,
-            linespacing=1.32,
+            linespacing=1.24,
             color=MUTED_TEXT,
             zorder=4,
         )
@@ -465,7 +466,7 @@ def main() -> None:
     ax_b.text(
         0.036,
         0.128,
-        f"Avoid without labels: reciprocal-rank fusion (−1.5 pp) | extended & 4-paradigm fusions ({tbl1113})",
+        f"Skip post hoc fusion without labels: RRF (−1.5 pp) | extended & 4-paradigm fusions ({tbl1113})",
         ha="left",
         va="center",
         fontsize=6.9,
@@ -476,7 +477,7 @@ def main() -> None:
     ax_b.text(
         0.036,
         0.062,
-        "Stability-first filter C4 is exploratory only (not robust across P90, 24-protein unweighted, or wild-type-anchored definitions).",
+        "Hold stability-first filter C4 for validated cutoffs (cutoff- and WT-anchoring sensitive).",
         ha="left",
         va="center",
         fontsize=6.9,

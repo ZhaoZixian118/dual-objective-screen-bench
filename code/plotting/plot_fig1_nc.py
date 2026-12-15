@@ -172,7 +172,7 @@ def _add_kde_contours(ax: plt.Axes, x: np.ndarray, y: np.ndarray) -> None:
 def draw_panel_a(ax_a: plt.Axes, asset_path: Path) -> None:
     """Render Panel A hero schematic with vector labels aligned in pure-white margins."""
     ax_a.set_axis_off()
-    set_panel_title(ax_a, "A", "Small-budget dual-objective screening", pad=5.0)
+    set_panel_title(ax_a, "A", "Goal-matched dual-objective screening", pad=5.0)
 
     # Embed 21:9 (3061 x 1312) artwork in the middle band, anchored left so it spans
     # ~0.00..0.885 of ax_a width and leaves clean pure-white top, bottom, and right bands.

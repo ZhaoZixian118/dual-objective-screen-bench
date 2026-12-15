@@ -1,18 +1,18 @@
-"""Fig. 7 v4 (Nature Communications): Risk–return trade-off and budget trajectories.
+"""Fig. 7 v4 (Nature Communications): Precision–risk trade-off and budget trajectories.
 
 Publication-grade refinement matching 02_benchmark.png & figS5_multiverse_hv_v2.png:
   - Canvas: 183.0 mm x 96.0 mm (double-column NC width), all fonts >= 6.9 pt, Type 42 PDF
   - Zero hardcoding: all metrics dynamically loaded from results directory
     (canonical_results.json, random_plate_14.json, cascade_results.csv).
-  - Panel A (Risk–return trade-off at B = 24):
+  - Panel A (Precision–risk trade-off at B = 24):
       * Soft pastel quadrant washes anchored at ESM-2: pale green upper-left
         ("Higher yield, lower risk") and pale warm lower-right ("Dominated by ESM-2")
       * Visual hierarchy: ESM-2 (hero blue double-ring circle) & C2 RRF (hero vermilion
-        square) as focal points; C4 Cascade demoted to low-key hollow slate diamond
+        square) as focal points; C4 (stability-first) demoted to low-key hollow slate diamond
         with "(exploratory; fails P90 & WT)" annotation
       * Clean, straight, collision-free leader lines for C1 z-score, C3 Pareto, C5 ESM-2-first
   - Panel B (2x2 Budget trajectories, B = 12–96):
-      * Core 4 strategies: ESM-2 (deep blue solid), C4 Cascade (slate dash-dot),
+      * Core 4 strategies: ESM-2 (deep blue solid), C4 (stability-first) (slate dash-dot),
         C2 RRF (vermilion solid), ThermoMPNN (amber thin solid)
       * Secondary/background curves faded to ultra-light #D9E2EC (lw=0.7, alpha=0.65)
         with zero background scatter clutter; subtle ESM-2 dotted reference in C4 & C2 facets
@@ -20,8 +20,8 @@ Publication-grade refinement matching 02_benchmark.png & figS5_multiverse_hv_v2.
 
 Usage:
     python3 plot_fig7_nc_v4.py \
-        --results-dir results \
-        --out figures/final/07_risk_return_v4
+        --results-dir /working_dir/c_0b5cabd450d74699/workspace_29/05_results \
+        --out /working_dir/c_0b5cabd450d74699/artifacts/file_generation/ttl=63d/output/07_risk_return_v4
 """
 
 from __future__ import annotations
@@ -45,7 +45,7 @@ from matplotlib.lines import Line2D
 _SCRIPT_DIR = Path(__file__).resolve().parent
 _CANDIDATE_STYLE_DIRS = [
     _SCRIPT_DIR,
-    Path("_HERE"),
+    Path("/working_dir/c_0b5cabd450d74699/workspace_29/04_code/code/plotting"),
 ]
 for _d in _CANDIDATE_STYLE_DIRS:
     if (_d / "nature_style.py").is_file() and str(_d) not in sys.path:
@@ -70,7 +70,7 @@ _RAW_TO_DISPLAY: Dict[str, str] = {
     "C1": "C1 z-score",
     "C2": "C2 RRF",
     "C3": "C3 Pareto",
-    "C4": "C4 Cascade",
+    "C4": "C4 (stability-first)",
     "C5": "C5 ESM-2-first",
 }
 _REQUIRED_PANEL_A_KEYS: Tuple[str, ...] = tuple(_RAW_TO_DISPLAY.values()) + ("random plate",)
@@ -105,13 +105,13 @@ def _resolve_results_dir(repo: Optional[Path], results_dir: Optional[Path]) -> P
     candidates: List[Path] = []
     if repo is not None:
         r = repo.resolve()
-        candidates.extend([r / "results", r / "results", r])
+        candidates.extend([r / "05_results", r / "results", r])
     else:
         default_root = get_repo_root(Path(__file__))
         candidates.extend([
+            default_root / "05_results",
             default_root / "results",
-            default_root / "results",
-            Path("results"),
+            Path("/working_dir/c_0b5cabd450d74699/workspace_29/05_results"),
         ])
 
     for cand in candidates:
@@ -156,7 +156,7 @@ def load_fig7_data(results_dir: Path) -> Dict[str, Any]:
 
     curves = get_with_warn(canon, "budget_curves", str(canon_path))
     bc14 = get_with_warn(curves, "cluster14", f"{canon_path}['budget_curves']")
-    for raw_k, disp_name in (("S_act", "ESM-2"), ("C4", "C4 Cascade"), ("C2", "C2 RRF")):
+    for raw_k, disp_name in (("S_act", "ESM-2"), ("C4", "C4 (stability-first)"), ("C2", "C2 RRF")):
         zhr_list: List[float] = []
         dpp_list: List[float] = []
         for b in _REQUIRED_BUDGETS:
@@ -247,8 +247,8 @@ def _blend_with_white(hex_color: str, alpha: float) -> Tuple[float, float, float
 
 
 def _plot_panel_a(ax: plt.Axes, data_a: Dict[str, Dict[str, float]]) -> None:
-    """Plot Panel A: Risk–return trade-off at B = 24 with clear visual hierarchy."""
-    set_panel_title(ax, "A", r"Risk–return trade-off at $B = 24$", pad=6.5)
+    """Plot Panel A: Precision–risk trade-off at B = 24 with clear visual hierarchy."""
+    set_panel_title(ax, "A", r"Precision–risk frontier at $B = 24$", pad=6.5)
 
     xlim = (0.045, 0.485)
     ylim = (0.022, 0.172)
@@ -260,7 +260,7 @@ def _plot_panel_a(ax: plt.Axes, data_a: Dict[str, Dict[str, float]]) -> None:
 
     esm_x, esm_y = data_a["ESM-2"]["zhr"], data_a["ESM-2"]["dpp"]
     th_x, th_y = data_a["ThermoMPNN"]["zhr"], data_a["ThermoMPNN"]["dpp"]
-    c4_x, c4_y = data_a["C4 Cascade"]["zhr"], data_a["C4 Cascade"]["dpp"]
+    c4_x, c4_y = data_a["C4 (stability-first)"]["zhr"], data_a["C4 (stability-first)"]["dpp"]
     c2_x, c2_y = data_a["C2 RRF"]["zhr"], data_a["C2 RRF"]["dpp"]
     c1_x, c1_y = data_a["C1 z-score"]["zhr"], data_a["C1 z-score"]["dpp"]
     c3_x, c3_y = data_a["C3 Pareto"]["zhr"], data_a["C3 Pareto"]["dpp"]
@@ -333,7 +333,7 @@ def _plot_panel_a(ax: plt.Axes, data_a: Dict[str, Dict[str, float]]) -> None:
         zorder=2.2,
     )
 
-    # 2. Softened non-dominated frontier dashed line: ThermoMPNN -> C4 Cascade
+    # 2. Softened non-dominated frontier dashed line: ThermoMPNN -> C4 (stability-first)
     ax.plot(
         [th_x, c4_x],
         [th_y, c4_y],
@@ -366,7 +366,7 @@ def _plot_panel_a(ax: plt.Axes, data_a: Dict[str, Dict[str, float]]) -> None:
         "C2 RRF": {
             "marker": "s", "s": 66, "fc": NC_PALETTE["fusion"], "ec": "white", "lw": 1.0, "z": 6.2,
         },
-        "C4 Cascade": {
+        "C4 (stability-first)": {
             "marker": "D", "s": 44, "fc": "#F8FAFC", "ec": NC_PALETTE["tier1"], "lw": 1.15, "z": 5.2,
         },
         "ThermoMPNN": {
@@ -420,17 +420,18 @@ def _plot_panel_a(ax: plt.Axes, data_a: Dict[str, Dict[str, float]]) -> None:
         zorder=6.8,
     )
 
-    # C4 Cascade wrapped cleanly onto 3 compact lines strictly inside xlim
+    # C4 (stability-first) wrapped cleanly onto 3 compact lines strictly inside xlim
     ax.text(
-        c4_x + 0.014,
+        c4_x + 0.020,
         c4_y + 0.006,
-        "C4 Cascade\n(exploratory;\nfails P90 & WT)",
+        "C4 (stability-first)\n(exploratory;\nfails P90 & WT)",
         fontsize=6.9,
         color=NC_PALETTE["tier1"],
         ha="left",
         va="center",
         linespacing=1.06,
-        zorder=5.5,
+        bbox=dict(boxstyle="round,pad=0.2", facecolor="white", edgecolor="none", alpha=0.88),
+        zorder=6.2,
     )
 
     # C1 z-score — short straight leader left into open white space
@@ -567,7 +568,7 @@ def _plot_panel_b_small_multiples(
     # Dynamically compute crisp callout card text from loaded trajectories
     esm_dpp96 = trajs["ESM-2"]["dpp"][-1] * 100.0
     esm_zhr96 = trajs["ESM-2"]["zhr"][-1] * 100.0
-    c4_diff96 = (trajs["C4 Cascade"]["dpp"][-1] - trajs["ESM-2"]["dpp"][-1]) * 100.0
+    c4_diff96 = (trajs["C4 (stability-first)"]["dpp"][-1] - trajs["ESM-2"]["dpp"][-1]) * 100.0
     c2_diff24 = (trajs["C2 RRF"]["dpp"][1] - trajs["ESM-2"]["dpp"][1]) * 100.0
     th_dpp96 = trajs["ThermoMPNN"]["dpp"][-1] * 100.0
     th_zhr96 = trajs["ThermoMPNN"]["zhr"][-1] * 100.0
@@ -585,14 +586,14 @@ def _plot_panel_b_small_multiples(
             (0.96, 0.10, "right", "bottom"),
         ),
         (
-            "C4 Cascade",
-            "C4 Cascade (exploratory)",
+            "C4 (stability-first)",
+            "C4 (stability-first)",
             NC_PALETTE["tier1"],
             NC_PALETTE["tier1"],
             "-.",
             1.55,
             True,
-            f"C4 fades to ESM-2\nat B=96 ({_fmt_signed_pp(c4_diff96)})",
+            f"C4 converges to ESM-2\nat B=96 ({_fmt_signed_pp(c4_diff96)})",
             (0.96, 0.10, "right", "bottom"),
         ),
         (
@@ -624,7 +625,7 @@ def _plot_panel_b_small_multiples(
             "12": (0.025, -0.002, "left", "center"),
             "96": (-0.004, -0.013, "center", "top"),
         },
-        "C4 Cascade": {
+        "C4 (stability-first)": {
             "12": (0.025, 0.001, "left", "center"),
             "96": (-0.006, -0.013, "center", "top"),
         },
@@ -640,7 +641,7 @@ def _plot_panel_b_small_multiples(
 
     arrow_seg_idx = {
         "ESM-2": 1,
-        "C4 Cascade": 1,
+        "C4 (stability-first)": 1,
         "C2 RRF": 1,
         "ThermoMPNN": 0,
     }
@@ -826,7 +827,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Generate Nature Communications Fig. 7 (v4).")
     parser.add_argument(
         "--out",
-        default="figures/final/07_risk_return_v4",
+        default="/working_dir/c_0b5cabd450d74699/artifacts/file_generation/ttl=63d/output/07_risk_return_v4",
         help="Output path stem (without extension).",
     )
     parser.add_argument(
@@ -837,7 +838,7 @@ def main() -> None:
     parser.add_argument(
         "--repo",
         default=None,
-        help="Optional repository/workspace root (checks <repo>/results and <repo>/results).",
+        help="Optional repository/workspace root (checks <repo>/05_results and <repo>/results).",
     )
     args = parser.parse_args()
 

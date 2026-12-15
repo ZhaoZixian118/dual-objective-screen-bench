@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Figure 9: mechanistic summary and first-round decision framework (vector).
+"""Figure 10: biophysical mechanism and first-round decision framework (vector).
 
-Recreates the external review schematic with verified numbers and corrected typography
+Recreates the Gemini schematic with verified numbers and corrected typography
 (C-alpha, x10^-7 / x10^-4 superscripts, multiplication sign).
 """
 from pathlib import Path
@@ -106,13 +106,13 @@ def main() -> None:
 
     # ---------------- Panel A ----------------
     txt(fig, 0.012, 0.975, "A", 10, "bold", va="top")
-    txt(fig, 0.035, 0.975, "Empirical breakdown of the training-free fusion plateau",
+    txt(fig, 0.035, 0.975, "Biophysical basis of single-model dual-positive yield",
         8.6, "bold", va="top")
 
     xs = [0.015, 0.262, 0.509, 0.756]
     w, y0, h = 0.229, 0.640, 0.290
-    titles = ["1. Disjoint top-ranked sets", "2. Modest hit enrichment",
-              "3. Shift to buried residues", "Outcome: no practical gain"]
+    titles = ["1. Disjoint top-ranked sets", "2. Dual-positive enrichment",
+              "3. Shift to buried residues", "4. No out-of-sample gain"]
     colors = [BLUE, ORANGE, VERM, VERM]
     faces = [TINT["blue"], TINT["yellow"], TINT["orange"], TINT["orange"]]
     bullets = [
@@ -148,14 +148,14 @@ def main() -> None:
         "bold", "white", ha="center")
 
     heads = ["Maximize dual-positive yield", "Minimize empty-plate risk",
-             "Exceed single-model ceiling (> +5 pp)"]
+             "Exceed training-free ceiling"]
     hcols = [BLUE, ORANGE, GREEN]
     # (text, fontsize, weight) stacked lines for each card body
     bodies = [
-        [("Single sequence model (ESM-2)", 6.4, "bold"),
-         ("DP-P@24 = 0.132 (2.6× base)", 6.4, "normal")],
+        [("Single model matched to goal", 6.4, "bold"),
+         ("SaProt 0.153 | ESM-2 0.132", 6.4, "normal")],
         [("ThermoMPNN or ESM-2 (ZHR)", 6.3, "bold"),
-         ("ZHR = 0.238 | 0.280 (−5.9 pp)", 6.2, "normal"),
+         ("ZHR = 0.238 | 0.280 (−6.0 pp)", 6.2, "normal"),
          ("1 variant/site; 0.0 pp at 24-protein unweighted", 5.6, "normal")],
         [("Exploratory Round-1 design or\nrepresentation fine-tuning", 6.2, "bold"),
          ("Naive top-B 5-feature linear\nre-ranking did not surpass ESM-2 (Table S12)", 5.7, "normal")],
@@ -192,11 +192,11 @@ def main() -> None:
     # warning strip
     box(fig, 0.015, 0.010, 0.97, 0.072, VERM, "#FDF0E8", lw=0.9, ls=(0, (3, 2)))
     txt(fig, 0.5, 0.060,
-        "Not recommended without labels:  reciprocal-rank fusion (−1.5 pp)   |   "
+        "Skip post hoc fusion without labels:  RRF (−1.5 pp)   |   "
         "extended & four-paradigm fusions (Tables S11, S13)",
         6.3, "bold", "#7A2E00", ha="center")
     txt(fig, 0.5, 0.032,
-        "stability-first filter C4 (not robust; fails WT anchoring)",
+        "Hold stability-first filter C4 for validated cutoffs (cutoff- & WT-anchoring sensitive)",
         6.3, "bold", "#7A2E00", ha="center")
 
     out = Path(__file__).resolve().parents[1] / "figures" / "fig_framework.pdf"

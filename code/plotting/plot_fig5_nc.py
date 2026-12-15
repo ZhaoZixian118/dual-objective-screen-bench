@@ -65,19 +65,19 @@ DATA: Dict[str, Any] = {
                 "label": "B = 12",
                 "obs_pct": 87.5,
                 "obs_num": 21,
-                "null_pct": 37.833333333333336,
-                "null_num": 9.08,
-                "p_value": 1.639701313830816e-7,
-                "p_label": r"$p = 1.6 \times 10^{-7}$",
+                "null_pct": 37.75625,
+                "null_num": 9.0615,
+                "p_value": 1.3582538356747756e-7,
+                "p_label": r"$p = 1.4 \times 10^{-7}$",
             },
             {
                 "label": "B = 24",
                 "obs_pct": 62.5,
                 "obs_num": 15,
-                "null_pct": 10.572916666666668,
-                "null_num": 2.5375,
-                "p_value": 1.6958327715148336e-11,
-                "p_label": r"$p = 1.7 \times 10^{-11}$",
+                "null_pct": 10.531666666666668,
+                "null_num": 2.5276,
+                "p_value": 1.6104416525366012e-11,
+                "p_label": r"$p = 1.6 \times 10^{-11}$",
             },
         ],
     },
@@ -99,9 +99,8 @@ DATA: Dict[str, Any] = {
             "proteins_24": {"default": 0.0989583333333, "one_per_site": 0.0815972222222, "delta_pp": -1.7},
         },
         "zhr": {
-            # Exact unrounded diff: 0.279761904762 - 0.339285714286 = -0.059523809524 (-5.952 pp);
-            # harmonized to 3-decimal displayed endpoints (0.280 - 0.339 = -5.9 pp) to match Fig. 10B & manuscript.
-            "clusters_14": {"default": 0.339285714286, "one_per_site": 0.279761904762, "delta_pp": -5.9},
+            # Exact unrounded diff: 0.279761904762 - 0.339285714286 = -0.0595 (-6.0 pp at 1 dp).
+            "clusters_14": {"default": 0.339285714286, "one_per_site": 0.279761904762, "delta_pp": -6.0},
             "proteins_24": {"default": 0.375, "one_per_site": 0.375, "delta_pp": 0.0},
         },
     },
@@ -309,12 +308,11 @@ def auto_load_data(
                     "one_per_site": dp_ops,
                     "delta_pp": round((dp_ops - dp_def) * 100.0, 1),
                 }
-                # Compute ZHR delta_pp from 3-decimal displayed endpoints so 14-cluster 0.280 - 0.339 = -5.9 pp
-                # (exact unrounded: 47/168 - 19/56 = -0.0595238... = -5.952 pp), matching Fig. 10B & manuscript.
+                # Compute ZHR delta_pp from the unrounded rates: -5.952 pp rounds to -6.0 pp, matching the text.
                 data["panel_c"]["zhr"][target_l] = {
                     "default": zhr_def,
                     "one_per_site": zhr_ops,
-                    "delta_pp": round((round(zhr_ops, 3) - round(zhr_def, 3)) * 100.0, 1),
+                    "delta_pp": round((zhr_ops - zhr_def) * 100.0, 1),
                 }
             loaded_sources.append(str(ops_path))
         except Exception as exc:
@@ -356,7 +354,7 @@ def _draw_panel_a(
     panel_a: Dict[str, Any],
 ) -> None:
     """Panel A: Minimal disjoint-set strip (12 vs 12) + Observed vs Copula null bars."""
-    set_panel_title(ax_strip, "A", "Zero-overlap rate (N = 24)", pad=6.0, fontsize=7.6)
+    set_panel_title(ax_strip, "A", "Zero-overlap rate (n = 24)", pad=6.0, fontsize=7.6)
 
     # --- Top minimal disjoint-set concept strip ---
     ax_strip.set_xlim(0.0, 1.0)
@@ -562,7 +560,7 @@ def _draw_panel_b(
     """Panel B: Decoupled dual sub-axes — Left (58%) positive bars with 1x/2x/3x lines,
     Right (42%) independent 0-anchored 14-cluster delta error bar.
     """
-    set_panel_title(ax_left, "B", "Top-12 enrichment ceiling", pad=6.0, fontsize=7.6)
+    set_panel_title(ax_left, "B", "Top-12 unique-set enrichment", pad=6.0, fontsize=7.6)
 
     base_v = float(panel_b["base"])
     th_v = float(panel_b["thermompnn"])
@@ -736,7 +734,7 @@ def _draw_panel_c(
     """
     # Round-2.2 P0-2 fix: nudge title left (x=-0.10) so x1 <= 514 pt (>= 4 pt right margin in 183 mm PDF)
     ax_top.set_title(
-        r"$\mathbf{C}$  One-per-site trade-off (B = 24)",
+        r"$\mathbf{C}$  One-per-site risk cut (B = 24)",
         loc="left",
         x=-0.08,
         pad=6.0,

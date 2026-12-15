@@ -9,15 +9,15 @@ Archived releases: v1.2.0 at [10.5281/zenodo.25157703](https://doi.org/10.5281/z
 [License: MIT (Code)](LICENSE)
 [License: CC BY 4.0 (Data)](DATA_LICENSE)
 
-First-round protein engineering campaigns rarely screen thousands of variants. In practice, a wet lab assays **12–96 single substitutions**—a single 96-well plate or a focused panel of 12–48 designs—and needs label-free rankers that recover mutations preserving **both cellular abundance and functional activity** without returning an empty plate. Combining an evolutionary sequence language model with a structure-conditioned or thermodynamic stability ($\Delta\Delta G$) predictor is widely assumed to improve multi-objective yield, yet this assumption had not been tested systematically in the low-$N$ screening regime with cluster-aware statistical inference.
+First-round protein engineering campaigns rarely screen thousands of variants. In practice, a wet lab assays **12–96 single substitutions**—a single 96-well plate or a focused panel of 12–48 designs—and needs training-free rankers that recover mutations preserving **both cellular abundance and functional activity** without returning an empty plate. Combining an evolutionary sequence language model with a structure-conditioned or thermodynamic stability ($\Delta\Delta G$) predictor is widely assumed to improve multi-objective yield, yet this assumption had not been tested systematically in the low-$N$ screening regime with cluster-aware statistical inference.
 
 This repository contains the analysis pipeline, preregistered protocols, processed benchmark tables, and methodological documentation accompanying our evaluation of **five off-the-shelf predictors across four modeling paradigms** on **24 human proteins** (**173,005 paired single substitutions**; **865,025 variant scores**).
 
 <p align="center">
-  <img src="docs/figures/fig1_workflow.png" width="790" alt="Small-budget dual-objective screening workflow">
+  <img src="docs/figures/fig1_workflow.png" width="790" alt="Goal-matched dual-objective screening workflow">
 </p>
 
-<p align="center"><em><b>Figure 1.</b> Small-budget dual-objective screening workflow. An unlabeled library is ranked by five pre-existing models spanning four paradigms, mapped into an abundance–activity Pareto space, and deposited into 12–96-variant screening plates scored by dual-positive precision (DP-P) and zero-hit risk (ZHR).</em></p>
+<p align="center"><em><b>Figure 1.</b> Goal-matched dual-objective screening workflow. An unlabeled library is ranked by five pre-existing models spanning four paradigms, mapped into an abundance–activity Pareto space, and deposited into 12–96-variant screening plates scored by dual-positive precision (DP-P) and zero-hit risk (ZHR).</em></p>
 
 
 ## Methodological Overview & Core Findings
@@ -89,10 +89,10 @@ Rank fusion fails to beat the best single model **not** because the predictors a
 **Practical guidance:** For a first-round library of $B = 12\text{--}96$ variants, default to a **goal-matched single predictor**—`SaProt-650M-AF2` (structure available) or `ESM-2` (sequence only) when maximizing expected dual-positive yield ($0.153$ vs. $0.132$ at $B=24$), or `ThermoMPNN` (`ZHR@24 = 0.238`) / one-variant-per-site `ESM-2` (`ZHR@24 = 0.280`) as exploratory options when avoiding an empty plate is the top priority.
 
 <p align="center">
-  <img src="docs/figures/fig7_risk_return.png" width="820" alt="Risk-return plane of label-free screening strategies">
+  <img src="docs/figures/fig7_risk_return.png" width="820" alt="Precision-risk frontier of training-free screening strategies">
 </p>
 
-<p align="center"><em><b>Figure 7.</b> Risk–return plane at <i>B</i> = 24 under the primary 14-cluster weighting. ESM-2 and C2 RRF lie near the empirical non-dominated frontier; C4 is shown as exploratory because its nominal precision gain is not robust across cutoffs, weightings, or wild-type anchoring.</em></p>
+<p align="center"><em><b>Figure 7.</b> Precision–risk frontier at <i>B</i> = 24 and budget trajectories (<i>B</i> = 12–96) under the primary 14-cluster weighting. Single models span the frontier; C4 is exploratory because its nominal precision gain is not robust across cutoffs, weightings, or wild-type anchoring.</em></p>
 
 ## Repository Structure
 
@@ -188,10 +188,10 @@ Experimental measurements for the purified *in vitro* SHP2 catalytic-domain data
 All primary 24-protein benchmark analyses and figures run completely without SHP2.
 
 <p align="center">
-  <img src="docs/figures/fig10_framework.png" width="800" alt="Mechanistic breakdown and first-round decision framework">
+  <img src="docs/figures/fig10_framework.png" width="800" alt="Biophysical basis of single-model dual-objective yield and first-round decision framework">
 </p>
 
-<p align="center"><em><b>Figure 10.</b> Mechanistic breakdown of the fusion plateau and the first-round decision framework. Disjoint top-ranked sets, modest per-model enrichment, and displacement into buried core sites explain why training-free fusion does not raise yield; the practical default is a goal-matched single model.</em></p>
+<p align="center"><em><b>Figure 10.</b> Biophysical basis of single-model dual-objective yield and first-round decision framework. Disjoint top-ranked sets, dual-positive enrichment, buried-core diversion, and out-of-sample weight-tuning gains below the +5 pp margin summarize the mechanism; the decision guide maps screening goals to a goal-matched single model or exploratory designs.</em></p>
 
 ## Licensing & Citation
 

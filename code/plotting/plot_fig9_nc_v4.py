@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Fig. 9 (Nature Communications): Four-paradigm, five-model extension.
+"""Fig. 4 (Nature Communications): Four-paradigm, five-model extension.
 
 v4 Publication-Grade Polish (aligned with `02_benchmark.png` & `figS5_multiverse_hv_v2.png`):
-  - 100% live data loaded from `results/four_paradigm_stats.json` &
-    `results/random_plate_14.json` (zero hardcoded numbers).
+  - 100% live data loaded from `05_results/four_paradigm_stats.json` &
+    `05_results/random_plate_14.json` (zero hardcoded numbers).
   - Compressed top conceptual legend strip (~14.5% figure height) with crisp
     2-line semantic cards and inverse-folding paradigm bracket, returning
     generous vertical space to Panels A, B, and C.
   - Panel A: Lower-triangular median Spearman rho heatmap with inset colorbar.
   - Panel B: Single-model 14-cluster DP-P@24 lollipop plot with soft split
-    background wash, M* (ESM-2) row highlight, and non-overlapping random line.
+    background wash, M* (SaProt-650M) row highlight, and non-overlapping random line.
   - Panel C: E1–E6 forest plot + aligned non-superiority statistics table:
       * Eliminates p=0.023 false-positive misreading: explicitly labels the
         one-sided non-superiority test (H0: Delta >= +5 pp), formats right-hand
@@ -25,14 +25,15 @@ v4 Publication-Grade Polish (aligned with `02_benchmark.png` & `figS5_multiverse
 
 Usage:
     python3 plot_fig9_nc_v4.py \
-        --results-dir results \
-        --out figures/final/09_four_paradigm_v4
+        --results-dir /working_dir/c_0b5cabd450d74699/workspace_29/05_results \
+        --out /working_dir/c_0b5cabd450d74699/artifacts/file_generation/ttl=63d/output/09_four_paradigm_v4
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
@@ -46,7 +47,7 @@ import numpy as np
 _HERE = Path(__file__).resolve().parent
 for _cand in [
     _HERE,
-    Path("_HERE"),
+    Path("/working_dir/c_0b5cabd450d74699/workspace_29/04_code/code/plotting"),
 ]:
     if (_cand / "nature_style.py").is_file() and str(_cand) not in sys.path:
         sys.path.insert(0, str(_cand))
@@ -246,7 +247,7 @@ def _lookup_corr_median(corr_dict: Dict[str, Any], s1: str, s2: str, source_name
 def _load_data(
     results_dir: Path,
 ) -> Tuple[np.ndarray, List[Tuple[str, float]], List[Dict[str, Any]], float, str, float]:
-    """Load Fig. 9 data strictly from results/ JSONs with zero silent fallback."""
+    """Load Fig. 4 data strictly from 05_results/ JSONs with zero silent fallback."""
     stats_path = results_dir / "four_paradigm_stats.json"
     rand_path = results_dir / "random_plate_14.json"
 
@@ -422,7 +423,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
     # =========================================================================
     set_panel_title(ax_b, "B", "Single models (14c)", pad=5.0)
     y_pos = np.arange(len(single_sorted))[::-1].astype(float)
-    x_b_max = 0.258
+    x_b_max = 0.295
 
     # Soft split background wash (matching 02_benchmark.png Panel B)
     ax_b.axvspan(0.0, rand_dpp, fc=NEUTRAL_WASH, ec="none", zorder=0)
@@ -436,7 +437,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
     ax_b.text(
         rand_dpp + 0.006,
         0.54,
-        f"Random\n({rand_dpp:.3f})",
+        f"Random\n({rand_dpp:.4f})",
         fontsize=6.9,
         color=MUTED_TEXT,
         ha="left",
@@ -480,7 +481,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
     # =========================================================================
     # PANEL C: E1-E6 Forest Plot + Non-Superiority Statistics Table
     # =========================================================================
-    set_panel_title(ax_c, "C", rf"E1–E6 fusion vs. $M^*$ ({mstar_display})", pad=5.0)
+    set_panel_title(ax_c, "C", rf"Post hoc fusions vs. $M^*$ ({mstar_display})", pad=5.0)
 
     # Grouped top-down y coordinates: Pairwise (E1-E4) | divider | Multi-paradigm (E5-E6)
     y_map = {
@@ -518,16 +519,17 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
     # Horizontal dotted group divider between Pairwise (E1-E4) and Multi-paradigm (E5-E6)
     ax_c.axhline(divider_y, color="#9FB3C8", ls=":", lw=0.75, zorder=1.5)
 
-    # Clean white-backed pill label for +5 pp threshold (clear of hatching, w/ ESM-2, and Δ pp)
+    # Clean white-backed pill label for +5 pp threshold, placed in the open
+    # E2/E3 row gap inside the warm band (clear of all bars, spine and table)
     ax_c.text(
-        5.0,
-        6.28,
-        "+5 pp bar",
-        fontsize=6.9,
+        5.18,
+        3.70,
+        "+5 pp",
+        fontsize=6.0,
         fontweight="bold",
         color=THRESHOLD_VERMILION,
-        ha="center",
-        va="top",
+        ha="left",
+        va="center",
         bbox=dict(boxstyle="round,pad=0.20", fc="white", ec=THRESHOLD_VERMILION, lw=0.65),
         zorder=5,
     )
@@ -642,7 +644,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
         ax_c.text(
             x_col_pns,
             y,
-            f"{ph:.3f}",
+            ("<0.001" if ph < 0.001 else f"{ph:.3f}"),
             va="center",
             ha="right",
             fontsize=6.9,
@@ -691,21 +693,21 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
     loco_delta_pp = (loco_mean - mstar_dpp) * 100.0
 
     card_txt = (
-        rf"Non-sup. ($H_0$: $\Delta \geq +5$ pp): {n_rej}/{n_tot}, $p_{{\mathrm{{non\text{{-}}sup}}}} \leq {max_p_ns:.3f}$"
+        rf"Non-sup. ($H_0$: $\Delta \geq$ +5 pp): {n_rej}/{n_tot}, $p_{{\mathrm{{non\text{{-}}sup}}}} \leq {math.ceil(max_p_ns * 1000) / 1000:.3f}$"
         "\n"
         rf"vs 0: w/ ESM-2 $p_{{\mathrm{{wild}}}} \geq {min_p_wild_esm2:.2f}$ · LOCO {_fmt_signed(loco_delta_pp, 2)} pp"
     )
     ax_c.text(
-        0.475,
+        0.505,
         0.055,
         card_txt,
         transform=ax_c.transAxes,
         ha="center",
         va="bottom",
-        fontsize=6.9,
+        fontsize=6.4,
         color=INK_CHARCOAL,
         linespacing=1.22,
-        bbox=dict(boxstyle="round,pad=0.24", fc="white", ec=CARD_BORDER, lw=0.75, alpha=0.97),
+        bbox=dict(boxstyle="round,pad=0.22", fc="white", ec=CARD_BORDER, lw=0.75, alpha=0.97),
         zorder=6,
     )
 
@@ -721,16 +723,16 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Generate polished Nature Communications Fig. 9 v4 (Four-paradigm extension)."
+        description="Generate polished Nature Communications Fig. 4 v4 (Four-paradigm extension)."
     )
     parser.add_argument(
         "--results-dir",
-        default="results",
+        default="/working_dir/c_0b5cabd450d74699/workspace_29/05_results",
         help="Directory containing four_paradigm_stats.json and random_plate_14.json.",
     )
     parser.add_argument(
         "--out",
-        default="figures/final/09_four_paradigm_v4",
+        default="/working_dir/c_0b5cabd450d74699/artifacts/file_generation/ttl=63d/output/09_four_paradigm_v4",
         help="Output path stem without extension.",
     )
     args = parser.parse_args()

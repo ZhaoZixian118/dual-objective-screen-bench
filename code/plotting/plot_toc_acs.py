@@ -49,15 +49,15 @@ DATA: Dict[str, Any] = {
     "esm2_label": "ESM-2 (single)",
     "esm2_bar_text": "13.2% (2.6×)",
     "esm2_dp_p24": 0.132,              # 13.2% dual-positive precision @ 24
-    "fusion_label": "Model fusion",
+    "fusion_label": "Post hoc fusion",
     "fusion_bar_text": "11.7% (−1.5 pp, n.s.)",
     "fusion_dp_p24": 0.117,            # 11.7% (−1.5 pp vs ESM-2)
     "overlap_badge": "21/24: 0 top-12 overlap",
     # Right panel: structural burial shift mechanism
     "burial_shift_val": "+4.5 Cα",
-    "burial_shift_sub": "pushed to core",
+    "burial_shift_sub": "shifted to core",
     # Bottom take-home banner
-    "banner_text": "Training-free fusion shifts picks inward without raising yield",
+    "banner_text": "Single-model ESM-2 matches burial; skip post hoc fusion",
     # Color palette (100% migrated to unified editorial NC_PALETTE)
     "colors": {
         "esm2_blue": NC_PALETTE["esm2"],             # #165B8C
@@ -498,7 +498,7 @@ def build_toc_figure(data: Dict[str, Any] = DATA) -> mpl.figure.Figure:
     sphere_cx, sphere_cy, sphere_r = 65.5, 29.0, 11.4
     draw_cutaway_protein_sphere(ax, sphere_cx, sphere_cy, sphere_r, c)
 
-    # Callout below sphere: "+4.5 Cα" / "pushed to core"
+    # Callout below sphere: "+4.5 Cα" / "shifted to core"
     ax.text(
         sphere_cx,
         13.6,
