@@ -4,7 +4,7 @@
 
 **Goal-Matched Single Models Guide Small-Budget Dual-Objective Protein Screening**
 
-Archived releases: v1.2.0 at [10.5281/zenodo.25157703](https://doi.org/10.5281/zenodo.25157703); legacy v1.1.0 at [10.5281/zenodo.25071128](https://doi.org/10.5281/zenodo.25071128); v1.0.0 at [10.5281/zenodo.24836227](https://doi.org/10.5281/zenodo.24836227).
+Archived releases: v1.3.0 at [10.5281/zenodo.25582488](https://doi.org/10.5281/zenodo.25582488); v1.2.0 at [10.5281/zenodo.25157703](https://doi.org/10.5281/zenodo.25157703); legacy v1.1.0 at [10.5281/zenodo.25071128](https://doi.org/10.5281/zenodo.25071128); v1.0.0 at [10.5281/zenodo.24836227](https://doi.org/10.5281/zenodo.24836227).
 
 [License: MIT (Code)](LICENSE)
 [License: CC BY 4.0 (Data)](DATA_LICENSE)
@@ -219,6 +219,6 @@ If you use this benchmark, score matrix, or evaluation pipeline, please cite:
   title   = {Goal-Matched Single Models Guide Small-Budget Dual-Objective Protein Screening},
   author  = {Zhao, Zixian},
   year    = {2026},
-  note    = {Code and benchmark archived at https://github.com/ZhaoZixian118/dual-objective-screen-bench and Zenodo DOI: 10.5281/zenodo.25157703}
+  note    = {Code and benchmark archived at https://github.com/ZhaoZixian118/dual-objective-screen-bench and Zenodo DOI: 10.5281/zenodo.25582488}
 }
 ```
