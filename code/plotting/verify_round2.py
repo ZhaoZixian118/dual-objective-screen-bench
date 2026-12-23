@@ -70,7 +70,7 @@ STEM_TO_SCRIPT: Dict[str, str] = {
     "06_mechanism": "plot_fig6_nc.py",
     "07_risk_return": "plot_fig7_nc.py",
     "08_biological": "plot_fig8_nc.py",
-    "09_four_paradigm": "plot_fig9_nc.py",
+    "09_four_paradigm": "plot_fig9_nc_v4.py",
     "10_framework": "plot_fig10_nc.py",
 }
 

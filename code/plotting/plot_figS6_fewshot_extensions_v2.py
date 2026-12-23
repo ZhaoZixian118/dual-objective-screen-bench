@@ -4,7 +4,7 @@ Naive few-shot linear re-ranking failure mechanism & multi-model extension panor
 Visual DNA matched to `02_benchmark.png`:
   - Exact 183.0 mm double-column width, >= 6.9 pt DejaVu Sans, Type 42 PDF, 300 dpi PNG + graycheck
   - Soft tinted background zones, crisp left-side square grouping brackets, rounded white stat cards
-  - Zero hardcoding: all values loaded live from results/ (14-cluster task2_rrf_k_14)
+  - Zero hardcoding: all values loaded live from 05_results/ (14-cluster task2_rrf_k_14)
   - Zero text overlap, zero clipping, zero "Supplementary Table" / "Table S" references
 
 Usage:
@@ -29,7 +29,7 @@ import numpy as np
 _HERE = Path(__file__).resolve().parent
 for cand in [
     _HERE,
-    Path("_HERE"),
+    Path("code/plotting"),
 ]:
     if (cand / "nature_style.py").exists() and str(cand) not in sys.path:
         sys.path.insert(0, str(cand))
@@ -309,7 +309,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
     #   Lower-left (open negative whitespace beside PTEN–NUDT15 in fitted zone): Logistic W/T/L
     ax_b.text(
         23.6, float(y_fallback[4]),
-        f"Cont. Ridge:\n{cw}W / {ct}T / {cl}L",
+        f"Cont. Ridge:\n{cw}+ / {ct}= / {cl}\u2212",
         ha="right", va="center", fontsize=6.9, fontweight="semibold",
         color=col_cdr_edge, linespacing=1.18,
         bbox=dict(boxstyle="round,pad=0.28", fc="white", ec=col_cdr_b, lw=0.75),
@@ -317,7 +317,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
     )
     ax_b.text(
         -32.2, float(y_fitted[4]) + 0.35,
-        f"Logistic:\n{lw}W / {lt}T / {ll}L",
+        f"Logistic:\n{lw}+ / {lt}= / {ll}\u2212",
         ha="left", va="center", fontsize=6.9, fontweight="semibold",
         color=col_log_edge, linespacing=1.18,
         bbox=dict(boxstyle="round,pad=0.28", fc="white", ec=col_log_b, lw=0.75),
@@ -338,7 +338,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
     )
     ax_b.text(
         x_b_txt, 0.5 * (float(y_fallback[0]) + float(y_fallback[-1])),
-        f"One-class fallback\n(n = {len(fallback)}, 0 R1 hits)",
+        f"Zero-hit fallback\n(n = {len(fallback)}, 0 R1 hits)",
         transform=trans_b, ha="center", va="center", rotation=90,
         fontsize=6.9, fontweight="semibold", color=NC_PALETTE["muted"],
         linespacing=1.08, clip_on=False,
@@ -414,7 +414,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
 
     # Clear +5 pp bar label inside warm zone, cleanly below legend headroom
     ax_c.text(
-        5.30, float(y_rrf[0]) + 0.02, "+5 pp bar",
+        5.30, float(y_rrf[0]) + 0.02, "+5 pp threshold",
         ha="left", va="center", fontsize=6.9, fontweight="semibold",
         color=NC_PALETTE["mpnn"], zorder=5,
     )
@@ -472,7 +472,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
     )
     ax_c.text(
         x_c_txt, 0.5 * (float(y_rrf[-1]) + float(y_rrf[0])),
-        "RRF-k\nablation",
+        "RRF-k\nsensitivity",
         transform=trans_c, ha="center", va="center", rotation=90,
         fontsize=6.9, fontweight="semibold", color=NC_PALETTE["fusion"],
         linespacing=1.05, clip_on=False,

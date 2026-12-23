@@ -1,0 +1,98 @@
+{
+  "EGFR": {
+    "windowed_esmif1": {
+      "n": 8468,
+      "rho_ab": -0.0467,
+      "rho_act": 0.0459,
+      "dp_p24": 0.0,
+      "zhr24": 1.0
+    },
+    "domain_esmif1": {
+      "n": 8468,
+      "rho_ab": 0.393,
+      "rho_act": 0.3524,
+      "dp_p24": 0.0,
+      "zhr24": 1.0
+    }
+  },
+  "ERBB2": {
+    "windowed_esmif1": {
+      "n": 8751,
+      "rho_ab": 0.0391,
+      "rho_act": 0.0132,
+      "dp_p24": 0.0,
+      "zhr24": 1.0
+    },
+    "domain_esmif1": {
+      "n": 8751,
+      "rho_ab": 0.4228,
+      "rho_act": 0.5783,
+      "dp_p24": 0.0,
+      "zhr24": 1.0
+    }
+  },
+  "MET": {
+    "windowed_esmif1": {
+      "n": 7530,
+      "rho_ab": 0.063,
+      "rho_act": -0.0323,
+      "dp_p24": 0.0417,
+      "zhr24": 0.0
+    },
+    "domain_esmif1": {
+      "n": 7530,
+      "rho_ab": -0.1092,
+      "rho_act": 0.5326,
+      "dp_p24": 0.0,
+      "zhr24": 1.0
+    }
+  },
+  "RET": {
+    "windowed_esmif1": {
+      "n": 8548,
+      "rho_ab": -0.0002,
+      "rho_act": 0.0528,
+      "dp_p24": 0.0,
+      "zhr24": 1.0
+    },
+    "domain_esmif1": {
+      "n": 8548,
+      "rho_ab": 0.0322,
+      "rho_act": 0.2385,
+      "dp_p24": 0.0,
+      "zhr24": 1.0
+    }
+  },
+  "SOS1": {
+    "windowed_esmif1": {
+      "n": 7535,
+      "rho_ab": -0.0233,
+      "rho_act": -0.0115,
+      "dp_p24": 0.0,
+      "zhr24": 1.0
+    },
+    "domain_esmif1": {
+      "n": 7535,
+      "rho_ab": 0.1062,
+      "rho_act": 0.3453,
+      "dp_p24": 0.0,
+      "zhr24": 1.0
+    }
+  },
+  "SOS2": {
+    "windowed_esmif1": {
+      "n": 7587,
+      "rho_ab": 0.0455,
+      "rho_act": -0.0607,
+      "dp_p24": 0.0417,
+      "zhr24": 0.0
+    },
+    "domain_esmif1": {
+      "n": 7587,
+      "rho_ab": 0.0239,
+      "rho_act": 0.1646,
+      "dp_p24": 0.0,
+      "zhr24": 1.0
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "EGFR": {
+    "uniprot": "P00533",
+    "L": 1210,
+    "pae_used": true,
+    "protected": [
+      [
+        712,
+        979
+      ]
+    ],
+    "domains": [
+      {
+        "dom_idx": 0,
+        "start": 1,
+        "end": 695,
+        "len": 695,
+        "pdb": "data/processed/domain_pdbs/EGFR_dom0_1_695.pdb"
+      },
+      {
+        "dom_idx": 1,
+        "start": 696,
+        "end": 1210,
+        "len": 515,
+        "pdb": "data/processed/domain_pdbs/EGFR_dom1_696_1210.pdb"
+      }
+    ]
+  },
+  "ERBB2": {
+    "uniprot": "P04626",
+    "L": 1255,
+    "pae_used": true,
+    "protected": [
+      [
+        720,
+        987
+      ]
+    ],
+    "domains": [
+      {
+        "dom_idx": 0,
+        "start": 1,
+        "end": 702,
+        "len": 702,
+        "pdb": "data/processed/domain_pdbs/ERBB2_dom0_1_702.pdb"
+      },
+      {
+        "dom_idx": 1,
+        "start": 703,
+        "end": 1255,
+        "len": 553,
+        "pdb": "data/processed/domain_pdbs/ERBB2_dom1_703_1255.pdb"
+      }
+    ]
+  },
+  "MET": {
+    "uniprot": "P08581",
+    "L": 1390,
+    "pae_used": true,
+    "protected": [
+      [
+        1078,
+        1345
+      ]
+    ],
+    "domains": [
+      {
+        "dom_idx": 0,
+        "start": 1,
+        "end": 900,
+        "len": 900,
+        "pdb": "data/processed/domain_pdbs/MET_dom0_1_900.pdb"
+      },
+      {
+        "dom_idx": 1,
+        "start": 901,
+        "end": 1390,
+        "len": 490,
+        "pdb": "data/processed/domain_pdbs/MET_dom1_901_1390.pdb"
+      }
+    ]
+  },
+  "RET": {
+    "uniprot": "P07949",
+    "L": 1114,
+    "pae_used": true,
+    "protected": [
+      [
+        724,
+        1016
+      ]
+    ],
+    "domains": [
+      {
+        "dom_idx": 0,
+        "start": 1,
+        "end": 687,
+        "len": 687,
+        "pdb": "data/processed/domain_pdbs/RET_dom0_1_687.pdb"
+      },
+      {
+        "dom_idx": 1,
+        "start": 688,
+        "end": 1114,
+        "len": 427,
+        "pdb": "data/processed/domain_pdbs/RET_dom1_688_1114.pdb"
+      }
+    ]
+  },
+  "SOS1": {
+    "uniprot": "Q07889",
+    "L": 1333,
+    "pae_used": true,
+    "protected": [
+      [
+        597,
+        741
+      ],
+      [
+        780,
+        1019
+      ]
+    ],
+    "domains": [
+      {
+        "dom_idx": 0,
+        "start": 1,
+        "end": 753,
+        "len": 753,
+        "pdb": "data/processed/domain_pdbs/SOS1_dom0_1_753.pdb"
+      },
+      {
+        "dom_idx": 1,
+        "start": 754,
+        "end": 1333,
+        "len": 580,
+        "pdb": "data/processed/domain_pdbs/SOS1_dom1_754_1333.pdb"
+      }
+    ]
+  },
+  "SOS2": {
+    "uniprot": "Q07890",
+    "L": 1332,
+    "pae_used": true,
+    "protected": [
+      [
+        595,
+        739
+      ],
+      [
+        778,
+        1017
+      ]
+    ],
+    "domains": [
+      {
+        "dom_idx": 0,
+        "start": 1,
+        "end": 750,
+        "len": 750,
+        "pdb": "data/processed/domain_pdbs/SOS2_dom0_1_750.pdb"
+      },
+      {
+        "dom_idx": 1,
+        "start": 751,
+        "end": 1332,
+        "len": 582,
+        "pdb": "data/processed/domain_pdbs/SOS2_dom1_751_1332.pdb"
+      }
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""37_cluster_swap_tests.py — 修复 Gemini 指出的统计硬伤（纯 CPU、确定性）。
+"""37_cluster_swap_tests.py — 修复独立评审指出的统计硬伤（纯 CPU、确定性）。
 
 只读 `data/processed/paired/`、`results/scores/`、`results/canonical_results.json`、
 `results/strict_wild_p.json`、`results/site_diversity.json`、`results/cascade_results.csv`；
@@ -19,7 +19,7 @@
 3. HV@B：按 PREREG §6 的归一化超体积，14 簇下 S_act/C2/C4 的 B=12/24/48/96。
    归一化沿用 `code/07_cascades.py` 的既有实现：每蛋白两个观测轴在分析池内
    min–max 到 [0,1]，参考点 (0,0)；簇加权 = 簇内蛋白均值再跨簇均值。
-4. 逐条核对 Gemini 的数字指控（带宽、Table 1 的 p、Webb 上界、P70/P90 的
+4. 逐条核对独立评审的数字指控（带宽、Table 1 的 p、Webb 上界、P70/P90 的
    p_t/p_wild 混用、strict_wild_p.json 与 canonical 的 Strict p 漂移）。
 """
 from __future__ import annotations

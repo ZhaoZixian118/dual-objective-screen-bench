@@ -376,7 +376,7 @@ def main() -> None:
 
     # --- Panel B-left: Burial slopegraph (24 paired proteins) ---
     ax_b = fig.add_subplot(gs_top[0, 1])
-    set_panel_title(ax_b, "B", "Fusion pulls selections into buried core")
+    set_panel_title(ax_b, "B", "Fusion shifts selections into buried core")
 
     # Surface vs buried background bands
     ax_b.axhspan(4.5, 14.0, color=ESM2_BLUE, alpha=0.045, zorder=0)
@@ -393,12 +393,12 @@ def main() -> None:
     # Bold median line with non-overlapping outer labels
     ax_b.plot([0, 1], [med_disp, med_prom], color=OKABE_ITO["black"], lw=1.9, zorder=5)
     ax_b.scatter([0, 1], [med_disp, med_prom], marker="D", s=38, c=OKABE_ITO["black"], zorder=6)
-    ax_b.text(-0.10, med_disp, f"{med_disp:.1f}", ha="right", va="center", fontsize=7.2, fontweight="bold")
-    ax_b.text(1.10, med_prom, f"{med_prom:.1f}", ha="left", va="center", fontsize=7.2, fontweight="bold")
+    ax_b.text(-0.10, med_disp, f"med.\n{med_disp:.1f}", ha="right", va="center", fontsize=7.2, fontweight="bold", linespacing=1.05)
+    ax_b.text(1.10, med_prom, f"med.\n{med_prom:.1f}", ha="left", va="center", fontsize=7.2, fontweight="bold", linespacing=1.05)
 
     ax_b.text(
         0.02, 0.97,
-        f"$\\Delta$ = +{delta_ca:.1f} C$\\alpha$ (95% CI {ci_lo:.1f}\u2013{ci_hi:.1f})\n"
+        f"14-cl. $\\Delta$ = +{delta_ca:.1f} C$\\alpha$ (95% CI {ci_lo:.1f}\u2013{ci_hi:.1f})\n"
         f"wild-bootstrap {p_ca_str} \u00b7 {replaced_pct:.0f}% replaced",
         transform=ax_b.transAxes, ha="left", va="top", fontsize=6.9, color=OKABE_ITO["black"],
         zorder=7,
@@ -434,7 +434,7 @@ def main() -> None:
     ax_bar.set_xticks([0, 1])
     ax_bar.set_xticklabels(["Displaced", "Promoted"], fontsize=7.0)
     ax_bar.set_ylabel("Dual-positive rate (%)")
-    ax_bar.set_title("Yield impact", loc="left", fontsize=7.8, pad=4.5)
+    ax_bar.set_title("Dual-positive rate", loc="left", fontsize=7.8, pad=4.5)
 
     # --- Panel C: Full-width structural mechanism panel (dual / cutaway modes via inset_axes) ---
     ax_c = fig.add_subplot(gs_outer[1])
@@ -443,7 +443,7 @@ def main() -> None:
     ax_c.set_ylim(0, 1)
     set_panel_title(
         ax_c, "C",
-        "Structural mechanism: stability fusion trades surface diversity for buried core sites",
+        "Structural mechanism: stability fusion shifts selections from surface to buried core sites",
     )
 
     view1_path = _resolve_cyp_asset(repo, args.cyp_view1)
@@ -526,7 +526,7 @@ def main() -> None:
             accent_color=FUSION_VERMILION,
             header="Promoted (C2 RRF only)",
             body_lines=[
-                "\u2022 Buried core ($\\Delta\\Delta G$ pull)",
+                "\u2022 Buried core ($\\Delta\\Delta G$ bias)",
                 f"\u2022 Median: {med_prom:.1f} C$\\alpha$",
                 f"\u2022 Dual-pos: {dpp_prom:.2f}%",
             ],
@@ -561,7 +561,7 @@ def main() -> None:
             header="Promoted (C2 RRF only)",
             body_lines=[
                 "\u2022 Deep buried hydrophobic",
-                "  core ($\\Delta\\Delta G$ pull)",
+                "  core ($\\Delta\\Delta G$ bias)",
                 f"\u2022 Median: {med_prom:.1f} C$\\alpha$ neighbors",
                 f"\u2022 Dual-positive: {dpp_prom:.2f}%",
             ],

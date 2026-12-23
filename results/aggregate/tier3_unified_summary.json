@@ -1,0 +1,173 @@
+{
+  "rows": [
+    {
+      "dataset": "BglB",
+      "model": "esm2_650m",
+      "display_name": "ESM-2 650M",
+      "n_variants": 78,
+      "n_dual_p80": 2,
+      "rho_stability": -0.23815,
+      "p_stability": 0.035759,
+      "rho_activity": 0.68192,
+      "p_activity": 6.2702e-12,
+      "auroc_dual_p80": 0.53947
+    },
+    {
+      "dataset": "BglB",
+      "model": "esmc_600m",
+      "display_name": "ESM-C 600M",
+      "n_variants": 78,
+      "n_dual_p80": 2,
+      "rho_stability": -0.23846,
+      "p_stability": 0.035514,
+      "rho_activity": 0.72025,
+      "p_activity": 1.0653e-13,
+      "auroc_dual_p80": 0.625
+    },
+    {
+      "dataset": "BglB",
+      "model": "saprot_650m",
+      "display_name": "SaProt-650M",
+      "n_variants": 78,
+      "n_dual_p80": 2,
+      "rho_stability": -0.16162,
+      "p_stability": 0.15747,
+      "rho_activity": 0.68914,
+      "p_activity": 3.0527e-12,
+      "auroc_dual_p80": 0.60526
+    },
+    {
+      "dataset": "BglB",
+      "model": "mpnn",
+      "display_name": "ProteinMPNN",
+      "n_variants": 78,
+      "n_dual_p80": 2,
+      "rho_stability": 0.21436,
+      "p_stability": 0.059481,
+      "rho_activity": 0.07195,
+      "p_activity": 0.53129,
+      "auroc_dual_p80": 0.82895
+    },
+    {
+      "dataset": "BglB",
+      "model": "esmif1",
+      "display_name": "ESM-IF1",
+      "n_variants": 78,
+      "n_dual_p80": 2,
+      "rho_stability": -0.11236,
+      "p_stability": 0.32737,
+      "rho_activity": 0.58888,
+      "p_activity": 1.4201e-08,
+      "auroc_dual_p80": 0.59211
+    },
+    {
+      "dataset": "BglB",
+      "model": "thermompnn",
+      "display_name": "ThermoMPNN",
+      "n_variants": 78,
+      "n_dual_p80": 2,
+      "rho_stability": 0.19015,
+      "p_stability": 0.09542,
+      "rho_activity": 0.16047,
+      "p_activity": 0.16047,
+      "auroc_dual_p80": 0.79605
+    },
+    {
+      "dataset": "BglB",
+      "model": "foldx5",
+      "display_name": "FoldX 5.1",
+      "n_variants": 78,
+      "n_dual_p80": 2,
+      "rho_stability": 0.14738,
+      "p_stability": 0.19787,
+      "rho_activity": 0.25214,
+      "p_activity": 0.025946,
+      "auroc_dual_p80": 0.72368
+    },
+    {
+      "dataset": "SHP2",
+      "model": "esm2_650m",
+      "display_name": "ESM-2 650M",
+      "n_variants": 87,
+      "n_dual_p80": 2,
+      "rho_stability": 0.6079,
+      "p_stability": 4.2611e-10,
+      "rho_activity": 0.27213,
+      "p_activity": 0.010778,
+      "auroc_dual_p80": 0.77059
+    },
+    {
+      "dataset": "SHP2",
+      "model": "esmc_600m",
+      "display_name": "ESM-C 600M",
+      "n_variants": 87,
+      "n_dual_p80": 2,
+      "rho_stability": 0.58785,
+      "p_stability": 2.1471e-09,
+      "rho_activity": -0.1199,
+      "p_activity": 0.26866,
+      "auroc_dual_p80": 0.41176
+    },
+    {
+      "dataset": "SHP2",
+      "model": "saprot_650m",
+      "display_name": "SaProt-650M",
+      "n_variants": 87,
+      "n_dual_p80": 2,
+      "rho_stability": 0.57742,
+      "p_stability": 4.7732e-09,
+      "rho_activity": -0.01263,
+      "p_activity": 0.90757,
+      "auroc_dual_p80": 0.61765
+    },
+    {
+      "dataset": "SHP2",
+      "model": "mpnn",
+      "display_name": "ProteinMPNN",
+      "n_variants": 87,
+      "n_dual_p80": 2,
+      "rho_stability": 0.63454,
+      "p_stability": 4.1337e-11,
+      "rho_activity": -0.08023,
+      "p_activity": 0.46009,
+      "auroc_dual_p80": 0.38824
+    },
+    {
+      "dataset": "SHP2",
+      "model": "esmif1",
+      "display_name": "ESM-IF1",
+      "n_variants": 87,
+      "n_dual_p80": 2,
+      "rho_stability": 0.67857,
+      "p_stability": 5.1239e-13,
+      "rho_activity": -0.1428,
+      "p_activity": 0.18702,
+      "auroc_dual_p80": 0.63529
+    },
+    {
+      "dataset": "SHP2",
+      "model": "thermompnn",
+      "display_name": "ThermoMPNN",
+      "n_variants": 87,
+      "n_dual_p80": 2,
+      "rho_stability": 0.59248,
+      "p_stability": 1.4931e-09,
+      "rho_activity": 0.00346,
+      "p_activity": 0.97461,
+      "auroc_dual_p80": 0.44706
+    },
+    {
+      "dataset": "SHP2",
+      "model": "foldx5",
+      "display_name": "FoldX 5.1",
+      "n_variants": 87,
+      "n_dual_p80": 2,
+      "rho_stability": 0.48431,
+      "p_stability": 2.0053e-06,
+      "rho_activity": -0.18448,
+      "p_activity": 0.087167,
+      "auroc_dual_p80": 0.30588
+    }
+  ],
+  "privacy_mode": "aggregate_only"
+}

@@ -1,13 +1,13 @@
 """Supplementary Fig. 9 (Nature Communications):
-Four-paradigm 200-split simplex cross-fit vs LOCO collapse & >1,022-aa window-split QC.
+Four-paradigm 50-split simplex cross-fit vs LOCO collapse & >1,022-aa window-split QC.
 
-All data are loaded dynamically from results/ JSON files (zero hardcoded metrics or gene sets).
+All data are loaded dynamically from 06_results/ JSON files (zero hardcoded metrics or gene sets).
 Layout: 183.0 mm x 94.0 mm (double-column), DejaVu Sans >= 6.9 pt, Type 42 vector PDF + 300 dpi PNG + BT.709 grayscale QA.
 
 Usage:
     python3 plot_figS9_simplex_longchain_v2.py \
-        --results-dir results \
-        --out figures/final/figS9_simplex_longchain_v2
+        --results-dir 06_results \
+        --out figures/figS9_simplex_longchain_v2
 """
 
 from __future__ import annotations
@@ -22,10 +22,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 _HERE = Path(__file__).resolve().parent
-for cand in [_HERE, Path("_HERE")]:
-    if (cand / "nature_style.py").exists() and str(cand) not in sys.path:
-        sys.path.insert(0, str(cand))
-        break
+if (_HERE / "nature_style.py").exists() and str(_HERE) not in sys.path:
+    sys.path.insert(0, str(_HERE))
 
 from nature_style import (
     DOUBLE_COL_IN,
@@ -117,7 +115,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
     ax_c = fig.add_axes([0.762, 0.165, 0.224, 0.725])
 
     # =========================================================================
-    # PANEL A: 200-split (400 evals) simplex cross-fit vs 14-cluster LOCO
+    # PANEL A: 50-split (100 evals) simplex cross-fit vs 14-cluster LOCO
     # =========================================================================
     gains = np.asarray(cf["gains_pp"], dtype=float)
     n_evals = int(cf.get("evaluations", len(gains)))
@@ -145,7 +143,16 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
         zorder=2,
     )
     max_cnt = float(np.max(counts))
-    ax_a.set_ylim(0, max_cnt * 1.56)
+    y_a_top = max(max_cnt * 1.72, 24.0)
+    if y_a_top <= 12.0:
+        y_a_step = 2
+    elif y_a_top <= 30.0:
+        y_a_step = 5
+    elif y_a_top <= 60.0:
+        y_a_step = 10
+    else:
+        y_a_step = 20
+    ax_a.set_ylim(0.0, y_a_top)
 
     # Reference vertical lines
     ax_a.axvline(0.0, color=NC_PALETTE["ink"], lw=0.85, zorder=3)
@@ -182,21 +189,22 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
     # Clean, collision-free vertical line callouts strictly inside Panel A
     ax_a.annotate(
         f"LOCO\n{_fmt_signed(loco4_delta)} pp",
-        xy=(loco4_delta, max_cnt * 0.78),
-        xytext=(loco4_delta - 0.35, max_cnt * 0.78),
+        xy=(loco4_delta, 17.8),
+        xytext=(-0.25, 17.8),
         ha="right",
         va="center",
         fontsize=6.9,
         fontweight="semibold",
         color=NC_PALETTE["fusion"],
         linespacing=1.12,
+        bbox=dict(boxstyle="square,pad=0.08", facecolor="#F5F7FA", edgecolor="none", alpha=0.90),
         arrowprops=dict(arrowstyle="-", color=NC_PALETTE["fusion"], lw=0.7, shrinkA=0, shrinkB=1),
         zorder=5,
     )
     ax_a.annotate(
         f"Mean\n{_fmt_signed(mean_g)} pp",
-        xy=(mean_g, max_cnt * 1.07),
-        xytext=(mean_g + 0.55, max_cnt * 1.07),
+        xy=(mean_g, 17.8),
+        xytext=(mean_g + 0.55, 17.8),
         ha="left",
         va="center",
         fontsize=6.9,
@@ -206,27 +214,28 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
         zorder=5,
     )
     ax_a.annotate(
-        "+5 pp\nbar",
-        xy=(5.0, max_cnt * 0.58),
-        xytext=(4.65, max_cnt * 0.58),
+        "+5 pp\nthreshold",
+        xy=(5.0, 14.8),
+        xytext=(4.78, 14.8),
         ha="right",
         va="center",
         fontsize=6.9,
         fontweight="semibold",
         color="#9E4A10",
-        linespacing=1.12,
+        linespacing=1.10,
+        bbox=dict(boxstyle="square,pad=0.08", facecolor="white", edgecolor="none", alpha=0.85),
         arrowprops=dict(arrowstyle="-", color="#B85A18", lw=0.7, shrinkA=0, shrinkB=1),
         zorder=5,
     )
 
     ax_a.set_xticks([-4, -2, 0, 2, 4, 6])
-    ax_a.set_yticks([0, 20, 40, 60, 80])
+    ax_a.set_yticks(np.arange(0, int(np.floor(y_a_top)) + 1, y_a_step))
     ax_a.tick_params(labelsize=7.0)
     ax_a.set_xlabel(r"Held-out $\Delta$ DP-P@24 vs ESM-2 (pp)", fontsize=7.4, labelpad=3.5)
     ax_a.set_ylabel(f"Evaluations (n = {n_evals})", fontsize=7.4, labelpad=3.5)
     ax_a.yaxis.grid(True, color=NC_PALETTE["border"], lw=0.45, ls=":", zorder=1)
     ax_a.set_axisbelow(True)
-    set_panel_title(ax_a, "A", "200-split simplex vs LOCO", pad=5.0, fontsize=8.4)
+    set_panel_title(ax_a, "A", "50-split simplex vs LOCO", pad=5.0, fontsize=8.4)
 
     # =========================================================================
     # PANEL B: 14-fold LOCO mean weights (horizontal bars + 14-fold scatter + SD)
@@ -239,7 +248,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
         ("ESM-2\n(PLM)", 0, NC_PALETTE["esm2"], "#0E3C5C"),
         ("SaProt\n(Struct-PLM)", 1, NC_PALETTE["saprot"], NC_PALETTE["saprot_text"]),
         ("ESM-IF1\n(Inv. fold)", 2, NC_PALETTE["if1"], NC_PALETTE["if1_edge"]),
-        ("ThermoMPNN\n(ddG)", 3, NC_PALETTE["thermo"], NC_PALETTE["thermo_text"]),
+        ("ThermoMPNN\n($\\Delta\\Delta G$)", 3, NC_PALETTE["thermo"], NC_PALETTE["thermo_text"]),
     ]
     rows_b = []
     for label, col_idx, fc, ec in raw_specs:
@@ -311,11 +320,11 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
         )
 
     # Rounded stat card in pristine lower-right whitespace
-    top2_pct = (float(np.mean(w_arr[:, 0])) + float(np.mean(w_arr[:, 2]))) * 100.0
+    top3_pct = (float(np.mean(w_arr[:, 0])) + float(np.mean(w_arr[:, 1])) + float(np.mean(w_arr[:, 2]))) * 100.0
     ax_b.text(
         0.97,
         0.055,
-        f"ESM-2 + ESM-IF1\n= {top2_pct:.1f}%",
+        f"SaProt + IF1 + ESM-2\n= {top3_pct:.1f}%",
         transform=ax_b.transAxes,
         ha="right",
         va="bottom",
@@ -355,7 +364,8 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
     w_c = 0.34
 
     ax_c.set_xlim(-0.52, 1.52)
-    ax_c.set_ylim(-0.04, 1.20)
+    ax_c.set_ylim(-0.04, 1.40)
+    ax_c.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
 
     # Soft gray wash for >1,022 aa window-split regime + subtle divider
     ax_c.axvspan(0.50, 1.52, facecolor="#F2F4F7", edgecolor="none", zorder=0)
@@ -476,7 +486,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
         fontsize=7.0,
         linespacing=1.12,
     )
-    ax_c.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8])
+    ax_c.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
     ax_c.tick_params(axis="y", labelsize=7.0)
     ax_c.set_ylabel(r"Spearman $\rho$ with ESM-2", fontsize=7.4, labelpad=3.5)
     ax_c.yaxis.grid(True, color=NC_PALETTE["border"], lw=0.45, ls=":", zorder=1)
@@ -492,12 +502,12 @@ def main() -> None:
     parser.add_argument(
         "--results-dir",
         type=Path,
-        default=Path("results"),
+        default=Path("06_results"),
     )
     parser.add_argument(
         "--out",
         type=Path,
-        default=Path("figures/final/figS9_simplex_longchain_v2"),
+        default=Path("figures/figS9_simplex_longchain_v2"),
     )
     args = parser.parse_args()
     build_figure(args.results_dir, args.out)

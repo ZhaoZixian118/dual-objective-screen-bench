@@ -46,7 +46,7 @@ DATA: Dict[str, Any] = {
     "height_mm": 44.5,
     # Left panel: 24-well dual-objective screen yield comparison
     "left_header": "24-well dual-objective screen",
-    "esm2_label": "ESM-2 (single)",
+    "esm2_label": "ESM-2 (seq.-only)",
     "esm2_bar_text": "13.2% (2.6×)",
     "esm2_dp_p24": 0.132,              # 13.2% dual-positive precision @ 24
     "fusion_label": "Post hoc fusion",
@@ -57,7 +57,7 @@ DATA: Dict[str, Any] = {
     "burial_shift_val": "+4.5 Cα",
     "burial_shift_sub": "shifted to core",
     # Bottom take-home banner
-    "banner_text": "Single-model ESM-2 matches burial; skip post hoc fusion",
+    "banner_text": "SaProt 15.3% / ESM-2 13.2% lead; skip post hoc fusion",
     # Color palette (100% migrated to unified editorial NC_PALETTE)
     "colors": {
         "esm2_blue": NC_PALETTE["esm2"],             # #165B8C

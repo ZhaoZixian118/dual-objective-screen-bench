@@ -5,7 +5,7 @@
 Visual DNA aligned with Nature Communications `02_benchmark.png` & `figS5_multiverse_hv_v2.png`:
   - 183.0 mm double-column width, >= 6.9 pt DejaVu Sans, Type 42 vector PDF, 300 dpi PNG + graycheck
   - Soft cool/warm tinted background zones, top 576-slot partition strip, crisp rounded stat cards
-  - Zero hardcoded numbers: all values computed dynamically from results/*.json and *.csv
+  - Zero hardcoded numbers: all values computed dynamically from 05_results/*.json and *.csv
 
 Usage:
     python3 plot_figS8_alluvial_hydrophobic_v2.py \
@@ -28,7 +28,7 @@ from matplotlib.transforms import blended_transform_factory
 import numpy as np
 
 _HERE = Path(__file__).resolve().parent
-for cand in [_HERE, Path("_HERE")]:
+for cand in [_HERE, Path("code/plotting")]:
     if (cand / "nature_style.py").exists() and str(cand) not in sys.path:
         sys.path.insert(0, str(cand))
         break
@@ -299,7 +299,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
         zorder=6,
     )
     ax_a.text(
-        0.24, 80.5,
+        0.24, 85.0,
         f"{_fmt_signed(hy_delta_pp, 1)} pp ({hy_ratio:.2f}\u00d7)\nhydrophobic/arom. shift",
         ha="center", va="center", fontsize=6.9, fontweight="semibold",
         color="#7A4D00", linespacing=1.16,
@@ -402,7 +402,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
     # Top rounded summary card in dedicated headroom (cleanly inside panel bounds)
     ax_b.text(
         0.50, n_prots + 0.95,
-        f"{n_buried_deeper} / {n_prots} proteins buried deeper\n(max +{max_burial:.1f} C\u03b1)",
+        f"{n_buried_deeper} / {n_prots} proteins shift deeper\n(max +{max_burial:.1f} C\u03b1)",
         transform=blended_transform_factory(ax_b.transAxes, ax_b.transData),
         ha="center", va="center", fontsize=6.9, fontweight="semibold",
         color="#7D2F14", linespacing=1.18,
@@ -436,7 +436,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
     genes_c = [r["entity"] for r in ops_nz]
     is_rescued = [float(r["delta_zhr_vs_free"]) < -0.5 for r in ops_nz]
 
-    x_c_min, x_c_max = -28.0, 25.0
+    x_c_min, x_c_max = -30.0, 33.0
     ax_c.set_xlim(x_c_min, x_c_max)
     ax_c.set_ylim(-1.65, len(ops_nz) + 1.45)
 
@@ -503,10 +503,10 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
 
     # Bottom-right rounded callout card (strictly right of x=0 and inside panel bounds)
     ax_c.annotate(
-        f"Penalizes MRAS\nsite-stacking\n(14c: {_fmt_signed(agg14_dp_pp, 1)} pp)",
+        f"Multi-variant\nsites (MRAS)\n(14c: {_fmt_signed(agg14_dp_pp, 1)} pp)",
         xy=(-1.8, 0.0),
-        xytext=(13.2, 3.3),
-        ha="center", va="center", fontsize=6.9, fontweight="semibold",
+        xytext=(2.2, 2.8),
+        ha="left", va="center", fontsize=6.9, fontweight="semibold",
         color="#7D2F14", linespacing=1.16,
         bbox=dict(boxstyle="round,pad=0.20", fc="white", ec=NC_PALETTE["fusion"], lw=0.75),
         arrowprops=dict(
@@ -527,10 +527,11 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
         transform=blended_transform_factory(ax_c.transAxes, ax_c.transData),
         ha="center", va="center", fontsize=6.9, fontstyle="italic",
         color=NC_PALETTE["muted"], zorder=6,
+        bbox=dict(boxstyle="round,pad=0.18", fc="white", ec="none", alpha=0.85),
     )
 
     ax_c.set_xticks([-20, -10, 0, 10, 20])
-    ax_c.set_xlabel(r"$\Delta$ DP-P@24 vs. free (pp)", fontsize=7.6, labelpad=3.5)
+    ax_c.set_xlabel(r"$\Delta$ DP-P@24 vs. unconstrained (pp)", fontsize=7.6, labelpad=3.5)
     set_panel_title(ax_c, "C", "One-per-site (B = 24)", pad=6.0)
 
     save_nature_figure(fig, out_stem, expected_width_mm=183.0, check_gray=True)

@@ -4,10 +4,10 @@
 Two-tier editorial layout: 183.0 mm x 148.0 mm double-column figure:
   Top row    (height_ratio=0.86) — Editorial Biological Context Diptych:
              Left  (unlettered conceptual header above Panel A): In-cell HSP90 chaperone buffering
-             Right (Panel C): In-vitro purified SHP2 construct mismatch (n=79 shared, aggregate rho=+0.252)
+             Right (Panel B): In vitro purified SHP2 construct mismatch (n=79 shared, aggregate rho=+0.252)
   Bottom row (height_ratio=1.00, width_ratios=[1.05, 1.05], wspace=0.30):
              Panel A: Expanded HSP90i slopegraph (10 individual Tier 2 genes + 3 bold model means)
-             Panel B: Purified in vitro enzymes (BglB n=78 & SHP2 PTP n=87 grouped bars)
+             Panel C: Purified in vitro enzymes (BglB n=78 & SHP2 PTP n=87 grouped bars, five models)
 
 LEGAL / LICENSE COMPLIANCE:
   SHP2 (CC-BY-NC-ND 4.0) per-variant measurements are NEVER read, stored, or plotted.
@@ -59,27 +59,57 @@ PALETTE: Dict[str, str] = {
     "ESM-2": NC_PALETTE["esm2"],
     "ThermoMPNN": NC_PALETTE["thermo"],
     "ThermoMPNN_text": NC_PALETTE["thermo_text"],  # WCAG & grayscale legible darkened amber
+    "SaProt-650M": NC_PALETTE["saprot"],
+    "SaProt-650M_text": NC_PALETTE["saprot_text"],
+    "ESM-IF1": NC_PALETTE["if1"],
+    "ESM-IF1_text": NC_PALETTE["if1_text"],
 }
 
 MODEL_STYLE: Dict[str, Dict[str, Any]] = {
     "ProteinMPNN": {
         "color": PALETTE["ProteinMPNN"],
+        "edge": "#115A45",
         "text_color": PALETTE["ProteinMPNN"],
         "marker": "s",
         "linestyle": "--",
     },
     "ESM-2": {
         "color": PALETTE["ESM-2"],
+        "edge": "#0E3C5C",
         "text_color": PALETTE["ESM-2"],
         "marker": "o",
         "linestyle": "-",
     },
     "ThermoMPNN": {
         "color": PALETTE["ThermoMPNN"],
+        "edge": "#9E6600",
         "text_color": PALETTE["ThermoMPNN_text"],
         "marker": "^",
         "linestyle": "-.",
     },
+    "SaProt-650M": {
+        "color": PALETTE["SaProt-650M"],
+        "edge": "#8E4468",
+        "text_color": PALETTE["SaProt-650M_text"],
+        "marker": "D",
+        "linestyle": "-",
+    },
+    "ESM-IF1": {
+        "color": PALETTE["ESM-IF1"],
+        "edge": "#4A8BB8",
+        "text_color": PALETTE["ESM-IF1_text"],
+        "marker": "v",
+        "linestyle": ":",
+    },
+}
+
+MODEL_ORDER_5: List[str] = ["ESM-2", "SaProt-650M", "ESM-IF1", "ProteinMPNN", "ThermoMPNN"]
+MODEL_KEY_MAP: Dict[str, str] = {
+    "esm2_650m": "ESM-2",
+    "saprot_650m": "SaProt-650M",
+    "esmif1": "ESM-IF1",
+    "mpnn": "ProteinMPNN",
+    "thermompnn": "ThermoMPNN",
 }
 
 # =============================================================================
@@ -143,17 +173,19 @@ DATA: Dict[str, Any] = {
         ],
     },
     "fig8c": {
-        "models": ["ESM-2", "ProteinMPNN", "ThermoMPNN"],
+        "models": list(MODEL_ORDER_5),
         "enzymes": [
             {
                 "name": "BglB",
                 "n": 78,
-                "subtitle": r"$T_{\mathrm{m}}$ & $k_{\mathrm{cat}}/K_{\mathrm{M}}$",
+                "subtitle": r"apparent $T_{\mathrm{m}}$ & $k_{\mathrm{cat}}/K_{\mathrm{M}}$",
                 "assays": [
                     {
                         "label": "Activity",
                         "values": {
                             "ESM-2": 0.68,
+                            "SaProt-650M": 0.69,
+                            "ESM-IF1": 0.59,
                             "ProteinMPNN": 0.07,
                             "ThermoMPNN": 0.16,
                         },
@@ -162,6 +194,8 @@ DATA: Dict[str, Any] = {
                         "label": "Stability",
                         "values": {
                             "ESM-2": -0.24,
+                            "SaProt-650M": -0.16,
+                            "ESM-IF1": -0.11,
                             "ProteinMPNN": 0.21,
                             "ThermoMPNN": 0.19,
                         },
@@ -177,6 +211,8 @@ DATA: Dict[str, Any] = {
                         "label": "Activity",
                         "values": {
                             "ESM-2": 0.27,
+                            "SaProt-650M": -0.01,
+                            "ESM-IF1": -0.14,
                             "ProteinMPNN": -0.08,
                             "ThermoMPNN": 0.00,
                         },
@@ -185,7 +221,9 @@ DATA: Dict[str, Any] = {
                         "label": "Stability",
                         "values": {
                             "ESM-2": 0.61,
-                            "ProteinMPNN": 0.64,
+                            "SaProt-650M": 0.58,
+                            "ESM-IF1": 0.68,
+                            "ProteinMPNN": 0.63454,
                             "ThermoMPNN": 0.59,
                         },
                     },
@@ -459,6 +497,81 @@ def load_data_from_repo(
     return data
 
 
+def load_fig8c_from_summary(data: Dict[str, Any], repo_root: Path, allow_fallback_demo: bool = False) -> Dict[str, Any]:
+    """Load 5-model Tier 3 aggregate Spearman rho and p values from the summary CSV.
+
+    Reads ONLY the aggregate file (never any per-variant SHP2 CSV; CC-BY-NC-ND 4.0).
+    """
+    candidates = [
+        repo_root / "results" / "aggregate" / "tier3_saprot_esmif1_summary.csv",
+        repo_root / "results" / "tier3_saprot_esmif1_summary.csv",
+    ]
+    csv_path = next((p for p in candidates if p.is_file()), None)
+    if csv_path is None:
+        if allow_fallback_demo:
+            print("[WARN] --allow-fallback-demo: tier3 summary CSV missing; using embedded 5-model DATA.", file=sys.stderr)
+            return data
+        raise FileNotFoundError(f"Tier 3 summary CSV not found in {candidates}")
+    import csv as _csv
+    rows = list(_csv.DictReader(csv_path.open(newline="", encoding="utf-8")))
+    by_ds: Dict[str, Dict[str, Dict[str, float]]] = {}
+    for r in rows:
+        ds = r["dataset"].strip()
+        m = MODEL_KEY_MAP.get(r["model"].strip())
+        if m is None:
+            continue
+        by_ds.setdefault(ds, {})[m] = {
+            "activity": float(r["rho_activity"]),
+            "activity_p": float(r["p_activity"]),
+            "stability": float(r["rho_stability"]),
+            "stability_p": float(r["p_stability"]),
+        }
+    enzymes = []
+    for ds, display, n, subtitle in [
+        ("BglB", "BglB", 78, r"apparent $T_{\mathrm{m}}$ & $k_{\mathrm{cat}}/K_{\mathrm{M}}$"),
+        ("SHP2", "SHP2 PTP", 87, r"urea $\Delta G$ & $k_{\mathrm{cat}}/K_{\mathrm{M}}$"),
+    ]:
+        dvals = by_ds.get(ds, {})
+        if not all(m in dvals for m in MODEL_ORDER_5):
+            if allow_fallback_demo:
+                return data
+            raise KeyError(f"Missing model rows in {csv_path} for dataset {ds}: found {sorted(dvals)}")
+        enzymes.append({
+            "name": display,
+            "n": n,
+            "subtitle": subtitle,
+            "assays": [
+                {
+                    "label": "Activity",
+                    "values": {m: dvals[m]["activity"] for m in MODEL_ORDER_5},
+                    "p_values": {m: dvals[m]["activity_p"] for m in MODEL_ORDER_5},
+                    "raw_key": "activity",
+                },
+                {
+                    "label": "Stability",
+                    "values": {m: dvals[m]["stability"] for m in MODEL_ORDER_5},
+                    "p_values": {m: dvals[m]["stability_p"] for m in MODEL_ORDER_5},
+                    "raw_key": "stability",
+                },
+            ],
+        })
+    data["fig8c"] = {"models": list(MODEL_ORDER_5), "enzymes": enzymes}
+    print(f"[INFO] --auto-load refreshed Panel 8C (5 models x 2 enzymes x 2 readouts) from: {csv_path}")
+    return data
+
+
+def _significance_stars(p: float | None) -> str:
+    if p is None or not math.isfinite(p):
+        return ""
+    if p < 1e-3:
+        return "***"
+    if p < 1e-2:
+        return "**"
+    if p < 0.05:
+        return "*"
+    return ""
+
+
 # =============================================================================
 # TOP DIPTYCH: Unlettered HSP90 Conceptual Header (left) + Panel C SHP2 (right)
 # =============================================================================
@@ -545,7 +658,7 @@ def draw_panel_a(
     ax.text(
         0.24,
         0.985,
-        "In-cell HSP90 chaperone buffering",
+        r"$\mathbf{A}$  In-cell HSP90 chaperone buffering",
         transform=ax.transAxes,
         ha="center",
         va="top",
@@ -608,7 +721,7 @@ def draw_panel_a(
     ax.text(
         0.525,
         0.985,
-        r"$\mathbf{C}$  In-vitro purified SHP2 construct mismatch",
+        r"$\mathbf{B}$  In vitro purified SHP2 construct mismatch",
         transform=ax.transAxes,
         ha="left",
         va="top",
@@ -670,12 +783,12 @@ def draw_panel_a(
 # PANEL A (bottom-left): Expanded HSP90i Slopegraph (10 genes + 3 bold means)
 # =============================================================================
 def draw_panel_b(ax: mpl.axes.Axes, d: Dict[str, Any]) -> None:
-    set_panel_title(
-        ax,
-        "A",
+    ax.set_title(
         "HSP90 inhibition unmasks stability signal",
-        pad=4.5,
+        loc="left",
         fontsize=7.8,
+        pad=4.5,
+        color=NC_PALETTE["ink"],
     )
 
     # Expanded slopegraph occupies left ~46% of panel; compact callouts occupy right ~54%
@@ -834,28 +947,26 @@ def draw_panel_b(ax: mpl.axes.Axes, d: Dict[str, Any]) -> None:
 def draw_panel_c(ax: mpl.axes.Axes, d: Dict[str, Any]) -> None:
     set_panel_title(
         ax,
-        "B",
+        "C",
         "Purified in vitro enzymes",
         pad=4.5,
         fontsize=7.8,
     )
 
     models = d["models"]
-    bar_w = 0.28
-    offsets = [-bar_w, 0.0, bar_w]
+    assert models == MODEL_ORDER_5, f"Unexpected Panel C model order: {models}"
+    bar_w = 0.165
+    offsets = [-0.36, -0.18, 0.0, 0.18, 0.36]
+    group_centers = [0.0, 1.18, 2.66, 3.84]
+    divider_x = 1.92
 
-    # Four assay groups: BglB (0.0, 1.06) and SHP2 PTP (2.46, 3.52) with clean divider at 1.76
-    group_centers = [0.0, 1.06, 2.46, 3.52]
-    divider_x = 1.76
-
-    ax.set_xlim(-0.56, 4.08)
-    ax.set_ylim(-0.36, 0.94)
+    ax.set_xlim(-0.56, 4.40)
+    ax.set_ylim(-0.38, 0.98)
 
     ax.yaxis.grid(True, linestyle=":", linewidth=0.55, color=NC_PALETTE["border"], zorder=0)
     ax.set_axisbelow(True)
     ax.axhline(0.0, color=NC_PALETTE["ink"], linewidth=0.75, zorder=3)
-    # Stop vertical dashed divider cleanly below BglB & SHP2 PTP headers (ymax=0.80)
-    ax.axvline(divider_x, ymax=0.80, color=NC_PALETTE["muted"], linestyle="--", linewidth=0.8, alpha=0.70, zorder=2)
+    ax.axvline(divider_x, ymax=0.82, color=NC_PALETTE["muted"], linestyle="--", linewidth=0.8, alpha=0.70, zorder=2)
 
     assay_flat = []
     for enz in d["enzymes"]:
@@ -863,9 +974,9 @@ def draw_panel_c(ax: mpl.axes.Axes, d: Dict[str, Any]) -> None:
             assay_flat.append(assay)
 
     for g_idx, (gx, assay) in enumerate(zip(group_centers, assay_flat)):
-        vals_in_group = [assay["values"][m] for m in models]
         for m_idx, (mname, dx) in enumerate(zip(models, offsets)):
-            val = vals_in_group[m_idx]
+            val = float(assay["values"][mname])
+            pval = assay.get("p_values", {}).get(mname)
             st = MODEL_STYLE[mname]
             x_pos = gx + dx
 
@@ -882,89 +993,54 @@ def draw_panel_c(ax: mpl.axes.Axes, d: Dict[str, Any]) -> None:
                 ax.bar(
                     x_pos,
                     val,
-                    width=bar_w * 0.74,
+                    width=bar_w,
                     color=st["color"],
-                    edgecolor="none",
-                    linewidth=0.0,
+                    edgecolor=st["edge"],
+                    linewidth=0.35,
                     zorder=3,
                 )
 
-            # Crisp horizontal numbers above/below bar tips (zero rotated vertical text!)
-            lbl = f"{val:.2f}" if val >= 0 else f"−{abs(val):.2f}"
-            x_lbl = x_pos
-            y_bump = 0.0
-
-            # Gentle horizontal & vertical de-crowding for tight positive trios/pairs (e.g., SHP2 Stability 0.61/0.64/0.59)
-            if g_idx == 3:  # SHP2 Stability: 0.61, 0.64, 0.59
-                if m_idx == 0:
-                    x_lbl -= 0.055
-                elif m_idx == 1:
-                    y_bump = 0.042
-                elif m_idx == 2:
-                    x_lbl += 0.055
-            elif g_idx == 0 and m_idx == 1:  # BglB Activity: lift 0.07 cleanly above y=0.22 with crisp vertical leader
-                x_lbl = x_pos + 0.045
-                y_text_top = 0.285
-                y_bump = y_text_top - (val + 0.018)
-                ax.plot(
-                    [x_pos, x_pos],
-                    [val + 0.010, y_text_top - 0.012],
-                    color=st["text_color"],
-                    lw=0.65,
-                    alpha=0.80,
-                    solid_capstyle="round",
-                    zorder=4,
-                )
-            elif g_idx == 1 and m_idx in (1, 2):  # BglB Stability: 0.21, 0.19
-                if m_idx == 1:
-                    x_lbl -= 0.035
-                    y_bump = 0.035
-                elif m_idx == 2:
-                    x_lbl += 0.035
-
-            if val > 0.0:
-                ax.text(
-                    x_lbl,
-                    val + 0.018 + y_bump,
-                    lbl,
-                    ha="center",
-                    va="bottom",
-                    fontsize=6.9,
-                    fontweight="bold",
-                    color=st["text_color"],
-                    zorder=5,
-                )
-            elif abs(val) < 1e-6:
-                ax.text(
-                    x_lbl,
-                    0.020,
-                    "0.00",
-                    ha="center",
-                    va="bottom",
-                    fontsize=6.9,
-                    fontweight="bold",
-                    color=st["text_color"],
-                    zorder=5,
-                )
+            lbl = f"{val:+.2f}".replace("-", "\u2212") + _significance_stars(pval)
+            # Tall positive bars: vertical label inside the bar near the top (prevents
+            # collision with the enzyme group headers above the 0.98 y-limit). Short or
+            # negative bars: label outside the bar tip.
+            if val > 0.40:
+                y_lbl, va = val - 0.028, "top"
+                lbl_color = "white" if mname in ("ESM-2", "ProteinMPNN") else NC_PALETTE["ink"]
+            elif val > 0.0:
+                y_lbl, va = val + 0.022, "bottom"
+                lbl_color = st["text_color"]
+            elif val < 0.0:
+                if val <= -0.17:
+                    # Deep bar: extend upward inside the bar without crossing y = 0
+                    y_lbl, va = val + 0.012, "bottom"
+                    lbl_color = "white" if mname in ("ESM-2", "ProteinMPNN") else NC_PALETTE["ink"]
+                else:
+                    # Shallow negative bar: place colored label below tip to prevent white-on-white clipping
+                    y_lbl, va = val - 0.022, "top"
+                    lbl_color = st["text_color"]
             else:
-                ax.text(
-                    x_lbl,
-                    val - 0.020,
-                    lbl,
-                    ha="center",
-                    va="top",
-                    fontsize=6.9,
-                    fontweight="bold",
-                    color=st["text_color"],
-                    zorder=5,
-                )
+                y_lbl, va = 0.022, "bottom"
+                lbl = "0.00"
+                lbl_color = st["text_color"]
+            ax.text(
+                x_pos,
+                y_lbl,
+                lbl,
+                ha="center",
+                va=va,
+                rotation=90,
+                fontsize=6.9,
+                fontweight="bold",
+                color=lbl_color,
+                zorder=5,
+            )
 
-    # Enzyme group headers & assay subtitles (strictly above ymax=0.80 divider)
-    enz_centers = [0.53, 2.99]
+    enz_centers = [0.59, 3.25]
     for enz, cx in zip(d["enzymes"], enz_centers):
         ax.text(
             cx,
-            0.915,
+            0.955,
             f"{enz['name']} (n = {enz['n']})",
             ha="center",
             va="top",
@@ -974,7 +1050,7 @@ def draw_panel_c(ax: mpl.axes.Axes, d: Dict[str, Any]) -> None:
         )
         ax.text(
             cx,
-            0.825,
+            0.875,
             enz["subtitle"],
             ha="center",
             va="top",
@@ -987,16 +1063,14 @@ def draw_panel_c(ax: mpl.axes.Axes, d: Dict[str, Any]) -> None:
     ax.set_yticks([-0.2, 0.0, 0.2, 0.4, 0.6, 0.8])
     ax.set_ylabel("Spearman ρ", fontsize=7.6, labelpad=2.0)
 
-    # Unified solid legend below x-axis (>= 1.5 mm clearance above bottom page edge)
     legend_handles = [
-        Patch(facecolor=PALETTE["ESM-2"], edgecolor="none", label="ESM-2"),
-        Patch(facecolor=PALETTE["ProteinMPNN"], edgecolor="none", label="ProteinMPNN"),
-        Patch(facecolor=PALETTE["ThermoMPNN"], edgecolor="none", label="ThermoMPNN"),
+        Patch(facecolor=MODEL_STYLE[m]["color"], edgecolor=MODEL_STYLE[m]["edge"], linewidth=0.4, label=m)
+        for m in models
     ]
     ax.legend(
         handles=legend_handles,
         loc="upper center",
-        bbox_to_anchor=(0.50, -0.130),
+        bbox_to_anchor=(0.50, -0.145),
         ncol=3,
         frameon=False,
         fontsize=7.0,
@@ -1094,6 +1168,11 @@ def main() -> None:
     data = copy.deepcopy(DATA)
     if args.auto_load:
         data = load_data_from_repo(
+            data,
+            root,
+            allow_fallback_demo=args.allow_fallback_demo,
+        )
+        data = load_fig8c_from_summary(
             data,
             root,
             allow_fallback_demo=args.allow_fallback_demo,

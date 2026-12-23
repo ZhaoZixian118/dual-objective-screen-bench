@@ -10,3 +10,6 @@ release/Source_Data_NC.xlsx
 
 # SHP2 measurements are CC-BY-NC-ND 4.0 and are not redistributed
 data/processed/tier3/
+# SHP2 per-variant inputs/scores are CC-BY-NC-ND 4.0 and must stay local-only
+data/private_shp2/
+release/Source_Data.xlsx

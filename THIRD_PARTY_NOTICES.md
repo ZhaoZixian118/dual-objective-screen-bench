@@ -44,5 +44,9 @@ Model weights (`data/models/`, ~6.5 GB) are **not** redistributed in this reposi
 | **ProteinMPNN** | `v_48_020` | Baker Lab (`dauparas/ProteinMPNN`, MIT License) |
 | **ThermoMPNN** | Official release | Kuhlman Lab (`Kuhlman-Lab/ThermoMPNN`, MIT License) |
 | **SaProt-650M-AF2** | Hugging Face release | Westlake University (`westlake-repl/SaProt`, MIT License) |
+| **ESM-C 600M** | `esmc-600m-2024-12` | EvolutionaryScale (`esm` package; upstream model license) |
+| **GEMME** | Docker `elodielaine/gemme:gemme` | Laine Lab (`elodielaine/GEMME`; upstream license) |
+| **VespaG** | v0.1.0 (`esm2.pt` FNN head) | VespaG upstream release (upstream license) |
+| **FoldX 5.1** | `foldx_1_20270131` | Centre for Genomic Regulation (academic license; not redistributed) |
 | **Foldseek** | commit `8dc75c74` | Steinegger Lab (`steineggerlab/foldseek`, GPL-3.0) |
 | **MMseqs2** | `20.ae60e` | Steinegger Lab (`soedinglab/MMseqs2`, GPL-3.0) |

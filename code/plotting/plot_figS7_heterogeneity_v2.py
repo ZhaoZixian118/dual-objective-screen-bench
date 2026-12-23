@@ -2,7 +2,7 @@
 Per-protein and biological-stratum heterogeneity, cluster-weighting shift,
 and four-paradigm single vs. fusion DP-P@24 comparison.
 
-All quantitative values are loaded dynamically from results/:
+All quantitative values are loaded dynamically from 05_results/:
   - cascade_results.csv       (per-protein B=24 DP-P@24 for S_act, C2, C4)
   - canonical_results.json    (24p / 14c / 8c estimates and 95% t-CIs)
   - four_paradigm_stats.json  (14-cluster DP-P@24 for 5 single models & 3 fusions)
@@ -30,7 +30,7 @@ import numpy as np
 _HERE = Path(__file__).resolve().parent
 for _cand in [
     _HERE,
-    Path("_HERE"),
+    Path("code/plotting"),
 ]:
     if (_cand / "nature_style.py").exists() and str(_cand) not in sys.path:
         sys.path.insert(0, str(_cand))
@@ -241,7 +241,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
         color=c4_fill,
         edgecolor=c4_edge,
         linewidth=0.48,
-        label=f"C4 Cascade {MINUS} ESM-2 ({c4_wtl_all[0]}W/{c4_wtl_all[1]}T/{c4_wtl_all[2]}L)",
+        label=f"C4 (stability-first) {MINUS} ESM-2 ({c4_wtl_all[0]}+/{c4_wtl_all[1]}=/{c4_wtl_all[2]}\u2212)",
         zorder=3,
     )
     ax_a.barh(
@@ -251,7 +251,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
         color=c2_fill,
         edgecolor=c2_edge,
         linewidth=0.48,
-        label=f"C2 RRF {MINUS} ESM-2 ({c2_wtl_all[0]}W/{c2_wtl_all[1]}T/{c2_wtl_all[2]}L)",
+        label=f"C2 RRF {MINUS} ESM-2 ({c2_wtl_all[0]}+/{c2_wtl_all[1]}=/{c2_wtl_all[2]}\u2212)",
         zorder=3,
     )
 
@@ -275,9 +275,9 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
 
     # Clean rounded stat cards placed strictly in open right-hand whitespace (zero bar overlap)
     t1_card = (
-        f"C4: {c4_wtl_t1[0]}W/{c4_wtl_t1[1]}T/{c4_wtl_t1[2]}L "
+        f"C4: {c4_wtl_t1[0]}+/{c4_wtl_t1[1]}=/{c4_wtl_t1[2]}\u2212 "
         f"({_fmt_signed(float(np.mean(d_c4_t1)))} pp)\n"
-        f"C2: {c2_wtl_t1[0]}W/{c2_wtl_t1[1]}T/{c2_wtl_t1[2]}L "
+        f"C2: {c2_wtl_t1[0]}+/{c2_wtl_t1[1]}=/{c2_wtl_t1[2]}\u2212 "
         f"({_fmt_signed(float(np.mean(d_c2_t1)))} pp)"
     )
     ax_a.text(
@@ -300,9 +300,9 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
     )
 
     t2_card = (
-        f"C4: {c4_wtl_t2[0]}W/{c4_wtl_t2[1]}T/{c4_wtl_t2[2]}L "
+        f"C4: {c4_wtl_t2[0]}+/{c4_wtl_t2[1]}=/{c4_wtl_t2[2]}\u2212 "
         f"({_fmt_signed(float(np.mean(d_c4_t2)))} pp)\n"
-        f"C2: {c2_wtl_t2[0]}W/{c2_wtl_t2[1]}T/{c2_wtl_t2[2]}L "
+        f"C2: {c2_wtl_t2[0]}+/{c2_wtl_t2[1]}=/{c2_wtl_t2[2]}\u2212 "
         f"({_fmt_signed(float(np.mean(d_c2_t2)))} pp)"
     )
     ax_a.text(
@@ -387,7 +387,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
             dz_y1 + 0.36,
             NC_PALETTE["muted"],
             NC_PALETTE["muted"],
-            f"Non-catalytic\ndead zone (n = {len(genes_dead)})",
+            f"Non-catalytic\nsignaling (n = {len(genes_dead)})",
         ),
     ]
     for y0, y1, bcol, tcol, blbl in bracket_specs:
@@ -434,7 +434,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
         [(float(c4_can[s]["ci_t"][1]) - float(c4_can[s]["estimate"])) * 100.0 for s in schemes],
     ]
 
-    y_b_min, y_b_max = -6.8, 6.8
+    y_b_min, y_b_max = -6.8, 7.0
     ax_b.set_xlim(-0.52, 2.74)
     ax_b.set_ylim(y_b_min, y_b_max)
 
@@ -451,12 +451,12 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
     bar_col = "#B35C1E"
     ax_b.axhline(5.0, color=bar_col, lw=1.05, ls="--", zorder=2)
     ax_b.text(
-        2.66,
-        5.22,
-        "+5 pp bar",
+        2.70,
+        5.18,
+        "+5 pp",
         ha="right",
         va="bottom",
-        fontsize=6.9,
+        fontsize=6.6,
         fontweight="semibold",
         color="#8C4212",
         zorder=4,
@@ -480,7 +480,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
         capsize=2.6,
         capthick=0.95,
         elinewidth=1.1,
-        label=f"C4 Cascade {MINUS} ESM-2",
+        label=f"C4 (stability-first) {MINUS} ESM-2",
         zorder=4,
     )
     ax_b.errorbar(
@@ -591,7 +591,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
     single_keys = ["esm2", "if1", "saprot", "thermo", "mpnn"]
     single_lbls = ["ESM-2", "ESM-IF1", "SaProt", "ThermoMPNN", "ProteinMPNN"]
     cfg_keys = ["E1", "E2", "E6"]
-    cfg_lbls = ["E1 (+SaProt)", "E2 (+IF1)", "E6 (All 5)"]
+    cfg_lbls = ["E1 (+SaProt)", "E2 (+IF1)", "E6 (5 core)"]
 
     single_vals = [float(fp["single"][k]["dp_p14"]) * 100.0 for k in single_keys]
     cfg_vals = [float(fp["configs"][k]["dp_p14"]) * 100.0 for k in cfg_keys]
@@ -669,7 +669,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
     ax_c.text(
         float(np.mean(xc_single)),
         18.2,
-        "Single models (5)",
+        "Core models (5)",
         ha="center",
         va="center",
         fontsize=6.9,
@@ -696,7 +696,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
     ax_c.set_yticks([0, 4, 8, 12, 16])
     ax_c.tick_params(axis="y", labelsize=6.9)
     ax_c.set_ylabel("14-cluster DP-P@24 (%)", fontsize=7.5, labelpad=3.0)
-    set_panel_title(ax_c, "C", "Four-paradigm DP-P@24", pad=5.0)
+    set_panel_title(ax_c, "C", "Core 4-paradigm DP-P@24", pad=5.0)
 
     save_nature_figure(fig, out_stem, expected_width_mm=183.0, check_gray=True)
     plt.close(fig)

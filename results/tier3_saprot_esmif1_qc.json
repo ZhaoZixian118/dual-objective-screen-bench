@@ -1,0 +1,73 @@
+{
+  "tier3_csv": "data/processed/tier3/tier3_paired.csv",
+  "datasets": [
+    "BglB",
+    "SHP2"
+  ],
+  "saprot_650m": {
+    "model": "data/models/SaProt_650M_AF2",
+    "dtype": "bfloat16",
+    "datasets": {
+      "BglB": {
+        "n_seq": 445,
+        "offset": 3,
+        "is_alphafold": false,
+        "n_low_plddt": 0,
+        "n_variants": 78,
+        "n_skipped": 0,
+        "score_min": -12.697369419891201,
+        "score_max": 3.249984125330288,
+        "n_nonfinite": 0,
+        "peak_vram_gb": 1.432,
+        "seconds": 6.4,
+        "private_output": false
+      },
+      "SHP2": {
+        "n_seq": 593,
+        "offset": 0,
+        "is_alphafold": true,
+        "n_low_plddt": 88,
+        "n_variants": 87,
+        "n_skipped": 0,
+        "score_min": -14.695051219173141,
+        "score_max": 2.5936497520420487,
+        "n_nonfinite": 0,
+        "peak_vram_gb": 1.463,
+        "seconds": 2.5,
+        "private_output": true
+      }
+    }
+  },
+  "esmif1": {
+    "model": "data/models/esm_if1_gvp4_t16_142M_UR50.pt",
+    "bf16_amp": true,
+    "datasets": {
+      "BglB": {
+        "n_seq": 445,
+        "offset": 3,
+        "n_variants": 78,
+        "n_skipped": 0,
+        "wt_sum_loss": 440.1763,
+        "score_min": -14.592132568359375,
+        "score_max": 4.37713623046875,
+        "n_nonfinite": 0,
+        "peak_vram_gb": 2.602,
+        "seconds": 6.6,
+        "private_output": false
+      },
+      "SHP2": {
+        "n_seq": 593,
+        "offset": 0,
+        "n_variants": 87,
+        "n_skipped": 0,
+        "wt_sum_loss": 791.8607,
+        "score_min": -17.96954345703125,
+        "score_max": 2.772216796875,
+        "n_nonfinite": 0,
+        "peak_vram_gb": 2.854,
+        "seconds": 1.5,
+        "private_output": true
+      }
+    }
+  }
+}

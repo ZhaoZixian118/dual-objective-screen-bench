@@ -25,8 +25,8 @@ v4 Publication-Grade Polish (aligned with `02_benchmark.png` & `figS5_multiverse
 
 Usage:
     python3 plot_fig9_nc_v4.py \
-        --results-dir /working_dir/c_0b5cabd450d74699/workspace_29/05_results \
-        --out /working_dir/c_0b5cabd450d74699/artifacts/file_generation/ttl=63d/output/09_four_paradigm_v4
+        --results-dir results \
+        --out figures/final/09_four_paradigm_v4
 """
 
 from __future__ import annotations
@@ -47,7 +47,7 @@ import numpy as np
 _HERE = Path(__file__).resolve().parent
 for _cand in [
     _HERE,
-    Path("/working_dir/c_0b5cabd450d74699/workspace_29/04_code/code/plotting"),
+    Path("code/plotting"),
 ]:
     if (_cand / "nature_style.py").is_file() and str(_cand) not in sys.path:
         sys.path.insert(0, str(_cand))
@@ -59,6 +59,7 @@ from nature_style import (  # noqa: E402
     NC_PALETTE,
     PARADIGM_MARKERS,
     apply_nature_style,
+    get_repo_root,
     get_with_warn,
     save_nature_figure,
     set_panel_title,
@@ -98,7 +99,7 @@ EDITORIAL_PARADIGM_EDGE_COLORS: Dict[str, str] = {
 EDITORIAL_BANNER_TEXT_COLORS: Dict[str, str] = {
     "ESM-2": NC_PALETTE["esm2"],
     "SaProt": NC_PALETTE["saprot_text"],
-    "ProteinMPNN": "#007F5C",
+    "ProteinMPNN": NC_PALETTE["mpnn"],
     "ESM-IF1": NC_PALETTE["if1_text"],
     "ThermoMPNN": NC_PALETTE["thermo_text"],
 }
@@ -106,15 +107,39 @@ EDITORIAL_BANNER_TEXT_COLORS: Dict[str, str] = {
 # Editorial neutrals & semantic washes
 INK_CHARCOAL = NC_PALETTE["ink"]
 MUTED_TEXT = NC_PALETTE["muted"]
-MUTED_SLATE = "#64748B"
+MUTED_SLATE = NC_PALETTE["muted"]
 CARD_BG = NC_PALETTE["card_bg"]
 CARD_BORDER = NC_PALETTE["border"]
 E6_BAND_BG = NC_PALETTE["pos_wash"]
 ESM2_BAND_BG = NC_PALETTE["esm2_tint"]
 THRESHOLD_VERMILION = NC_PALETTE["fusion"]
-WARM_WASH = "#FBF1E8"
-COOL_WASH = "#F7FAFC"
-NEUTRAL_WASH = "#FAF8F5"
+WARM_WASH = NC_PALETTE["fusion_tint"]
+COOL_WASH = NC_PALETTE["if1_tint"]
+NEUTRAL_WASH = NC_PALETTE["card_bg"]
+
+# Six-paradigm clean-panel display names & NC_PALETTE-derived bar colours
+SHORT_TO_DISPLAY6: Dict[str, str] = {
+    "esm2": "ESM-2",
+    "esmc": "ESM-C",
+    "saprot": "SaProt",
+    "gemme": "GEMME",
+    "vespag": "VespaG",
+    "mpnn": "ProteinMPNN",
+    "if1": "ESM-IF1",
+    "thermo": "ThermoMPNN",
+    "foldx5": "FoldX 5.1*",
+}
+SIX_PALETTE: Dict[str, str] = {
+    "ESM-2": NC_PALETTE["esm2"],
+    "ESM-C": NC_PALETTE["if1_edge"],
+    "SaProt": NC_PALETTE["saprot"],
+    "GEMME": NC_PALETTE["tier2_edge"],
+    "VespaG": NC_PALETTE["tier2"],
+    "ProteinMPNN": NC_PALETTE["mpnn"],
+    "ESM-IF1": NC_PALETTE["if1"],
+    "ThermoMPNN": NC_PALETTE["thermo"],
+    "FoldX 5.1*": NC_PALETTE["thermo_text"],
+}
 
 
 def _fmt_signed(val: float, decimals: int = 2) -> str:
@@ -335,20 +360,63 @@ def _load_data(
     return mat, single_sorted, e_rows, rand_dpp, mstar_display, loco_mean
 
 
-def build_figure(results_dir: Path, out_stem: Path) -> None:
+def _load_clean_stats(stats_path: Path) -> Dict[str, Any]:
+    """Load the clean six-paradigm panel (code/81c output) with strict validation."""
+    if not stats_path.is_file():
+        raise FileNotFoundError(f"Required clean six-paradigm stats missing: {stats_path}")
+    data = json.loads(stats_path.read_text(encoding="utf-8"))
+    for key in ("full_library_panel", "foldx5_hybrid24_panel"):
+        if key not in data or data[key] is None:
+            raise ValueError(f"{stats_path}: missing top-level '{key}' (not a clean code/81c output)")
+    fl = data["full_library_panel"]
+    fx = data["foldx5_hybrid24_panel"]
+    singles = get_with_warn(fl, "single_models", f"{stats_path.name}['full_library_panel']")
+    full_rows: List[Tuple[str, float]] = []
+    for short_id, rec in singles.items():
+        if rec.get("is_sensitivity"):
+            continue
+        if short_id not in SHORT_TO_DISPLAY6:
+            continue
+        full_rows.append((SHORT_TO_DISPLAY6[short_id], float(rec["dp_p14"])))
+    if len(full_rows) != 8:
+        raise ValueError(f"Expected 8 full-library single models, found {len(full_rows)}: {full_rows}")
+    full_rows.sort(key=lambda kv: kv[1], reverse=True)
+    fx_singles = get_with_warn(fx, "single_models", f"{stats_path.name}['foldx5_hybrid24_panel']")
+    fx_val = float(get_with_warn(fx_singles, "foldx5", "foldx5_hybrid24_panel.single_models")["dp_p14"])
+    mstar_short = str(fl.get("meta", {}).get("mstar", "saprot"))
+    mstar_display = SHORT_TO_DISPLAY6.get(mstar_short, "SaProt")
+    fusions = fl.get("fusions", {})
+    best_name = max(fusions, key=lambda k: float(fusions[k].get("dp_p14", -1.0))) if fusions else ""
+    best = fusions.get(best_name, {})
+    return {
+        "full_rows": full_rows,
+        "foldx_val": fx_val,
+        "foldx_n": int(fx.get("meta", {}).get("n_variants_total", 0)),
+        "n_full_variants": int(fl.get("meta", {}).get("n_variants_total", 0)),
+        "mstar_display": mstar_display,
+        "best_fusion_name": best_name,
+        "best_fusion_delta": float(best.get("delta_vs_mstar_pp", 0.0)),
+        "best_fusion_p": float(best.get("p_wild", 1.0)),
+        "n_full_fusions": len(fusions),
+    }
+
+
+def build_figure(stats_path: Path, results_dir: Path, out_stem: Path) -> None:
     apply_nature_style()
-    mat, single_sorted, e_rows, rand_dpp, mstar_display, loco_mean = _load_data(results_dir)
+    mat, _single_sorted_old, e_rows, rand_dpp, _mstar_old, loco_mean = _load_data(results_dir)
+    clean = _load_clean_stats(stats_path)
+    mstar_display = clean["mstar_display"]
 
-    # 183.0 mm x 112.0 mm double-column Nature Communications figure
-    fig = plt.figure(figsize=(DOUBLE_COL_IN, 112.0 * MM_TO_INCH))
+    # 183.0 mm x 132.0 mm double-column Nature Communications six-paradigm figure
+    fig = plt.figure(figsize=(DOUBLE_COL_IN, 132.0 * MM_TO_INCH))
 
-    # Row 1: Compact 4-paradigm / 5-model visual legend strip (~14.5% of figure height)
-    ax_strip = fig.add_axes([0.014, 0.838, 0.972, 0.145])
+    # Row 1: Compact 4-paradigm / 5-model visual legend strip
+    ax_strip = fig.add_axes([0.014, 0.858, 0.972, 0.128])
     _draw_paradigm_strip(ax_strip)
 
     # Row 2: Explicit axes geometry for exact clearance between Panels A, B, and C
-    row_bot = 0.105
-    row_h = 0.668  # top = 0.773 (~6.5% clean header clearance below strip)
+    row_bot = 0.088
+    row_h = 0.738  # top = 0.826 (~3.2% clean header clearance below strip)
 
     ax_a = fig.add_axes([0.100, row_bot, 0.214, row_h])
     ax_b = fig.add_axes([0.402, row_bot, 0.156, row_h])
@@ -357,7 +425,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
     # =========================================================================
     # PANEL A: Lower-triangular model-model correlation heatmap
     # =========================================================================
-    set_panel_title(ax_a, "A", r"Model–model $\rho$ (median)", pad=5.0)
+    set_panel_title(ax_a, "A", r"Core 5-model $\rho$ (median)", pad=5.0)
     cmap = plt.get_cmap("YlOrBr").copy()
     cmap.set_bad(color="white")
     im = ax_a.imshow(mat, cmap=cmap, vmin=0.30, vmax=0.85, aspect="equal")
@@ -419,48 +487,43 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
     cb.set_label(r"Median $\rho$", fontsize=6.9, labelpad=1.5)
 
     # =========================================================================
-    # PANEL B: Paradigm-colored single-model lollipop (14 clusters)
+    # PANEL B: Six-paradigm single-model bar chart (8 full-library + FoldX hybrid below divider)
     # =========================================================================
-    set_panel_title(ax_b, "B", "Single models (14c)", pad=5.0)
-    y_pos = np.arange(len(single_sorted))[::-1].astype(float)
-    x_b_max = 0.295
+    set_panel_title(ax_b, "B", "6-paradigm singles (14c)", pad=5.0)
 
-    # Soft split background wash (matching 02_benchmark.png Panel B)
+    full_rows = clean["full_rows"]  # 8 full-library models sorted descending by DP-P@14
+    n_full = len(full_rows)
+    y_full = [float(n_full - i) for i in range(n_full)]
+    y_foldx = 0.0
+    divider_y = 0.5
+    x_b_max = 0.285
+
     ax_b.axvspan(0.0, rand_dpp, fc=NEUTRAL_WASH, ec="none", zorder=0)
     ax_b.axvspan(rand_dpp, x_b_max, fc=COOL_WASH, ec="none", zorder=0)
-
-    # Subtle vertical gridlines
     for gx in (0.05, 0.10, 0.15, 0.20):
-        ax_b.axvline(gx, color="#CBD5E1", ls=":", lw=0.5, zorder=0.5)
-
+        ax_b.axvline(gx, color=NC_PALETTE["border"], ls=":", lw=0.5, zorder=0.5)
     ax_b.axvline(rand_dpp, color=MUTED_SLATE, ls="--", lw=0.85, zorder=1.2)
     ax_b.text(
-        rand_dpp + 0.006,
-        0.54,
-        f"Random\n({rand_dpp:.4f})",
+        rand_dpp + 0.004,
+        n_full + 0.52,
+        f"Random ({rand_dpp:.4f})",
         fontsize=6.9,
         color=MUTED_TEXT,
         ha="left",
-        va="center",
-        bbox=dict(boxstyle="round,pad=0.18", fc="white", ec="none", alpha=0.88),
+        va="bottom",
         zorder=3,
     )
 
-    for y, (m, val) in zip(y_pos, single_sorted):
-        col = EDITORIAL_PARADIGM_COLORS[m]
-        ec = EDITORIAL_PARADIGM_EDGE_COLORS[m]
-        mk = PARADIGM_MARKERS[m]
+    # 8 full-library models: solid bars above the horizontal dashed divider
+    for y, (m, val) in zip(y_full, full_rows):
+        col = SIX_PALETTE[m]
         is_mstar = m == mstar_display
-
         if is_mstar:
-            ax_b.axhspan(y - 0.36, y + 0.36, fc=ESM2_BAND_BG, ec="none", zorder=0.8)
-
-        ax_b.hlines(y, 0.0, val, color=col if is_mstar else MUTED_SLATE, lw=1.25 if is_mstar else 1.0, zorder=2)
-        fc = "white" if m == "ESM-IF1" else col
-        ax_b.scatter([val], [y], s=44, marker=mk, facecolors=fc, edgecolors=ec, linewidths=1.2, zorder=4)
+            ax_b.axhspan(y - 0.42, y + 0.42, fc=NC_PALETTE["saprot_tint"], ec="none", zorder=0.8)
+        ax_b.barh(y, val, height=0.62, color=col, edgecolor="white", linewidth=0.4, zorder=2)
         lbl = f"{val:.3f} (M*)" if is_mstar else f"{val:.3f}"
         ax_b.text(
-            val + 0.015,
+            val + 0.008,
             y,
             lbl,
             va="center",
@@ -471,9 +534,48 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
             zorder=4,
         )
 
-    ax_b.set_yticks(y_pos)
-    ax_b.set_yticklabels([m for m, _ in single_sorted], fontsize=6.9)
-    ax_b.set_ylim(-0.55, 4.55)
+    # Horizontal dashed divider: FoldX 5.1* hybrid subsample sits strictly below it
+    ax_b.axhline(divider_y, color=MUTED_SLATE, ls="--", lw=0.9, zorder=1.5)
+
+    # FoldX 5.1* (hybrid subsample; foldx5_hybrid24_panel): hatched bar below the divider
+    fx_val = clean["foldx_val"]
+    ax_b.barh(
+        y_foldx,
+        fx_val,
+        height=0.62,
+        facecolor="white",
+        edgecolor=SIX_PALETTE["FoldX 5.1*"],
+        hatch="///",
+        linewidth=1.0,
+        zorder=2,
+    )
+    ax_b.text(
+        fx_val + 0.008,
+        y_foldx,
+        f"{fx_val:.3f}*",
+        va="center",
+        ha="left",
+        fontsize=6.9,
+        fontweight="bold",
+        color=INK_CHARCOAL,
+        zorder=4,
+    )
+    ax_b.text(
+        0.006,
+        -0.72,
+        f"*Hybrid 24-gene panel\n(n = {clean['foldx_n']:,} variants);\nexcl. from full-library\ncomparisons.",
+        va="top",
+        ha="left",
+        fontsize=6.9,
+        color=MUTED_TEXT,
+        linespacing=1.12,
+        bbox=dict(boxstyle="round,pad=0.14", fc="white", ec="none", alpha=0.90),
+        zorder=4,
+    )
+
+    ax_b.set_yticks(y_full + [y_foldx])
+    ax_b.set_yticklabels([m for m, _ in full_rows] + ["FoldX 5.1*"], fontsize=6.9)
+    ax_b.set_ylim(-2.35, n_full + 1.05)
     ax_b.set_xlim(0.0, x_b_max)
     ax_b.set_xticks([0.0, 0.1, 0.2])
     ax_b.set_xlabel("DP-P@24 (14 clusters)")
@@ -481,7 +583,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
     # =========================================================================
     # PANEL C: E1-E6 Forest Plot + Non-Superiority Statistics Table
     # =========================================================================
-    set_panel_title(ax_c, "C", rf"Post hoc fusions vs. $M^*$ ({mstar_display})", pad=5.0)
+    set_panel_title(ax_c, "C", rf"Core E1–E6 vs. $M^*$ ({mstar_display})", pad=5.0)
 
     # Grouped top-down y coordinates: Pairwise (E1-E4) | divider | Multi-paradigm (E5-E6)
     y_map = {
@@ -508,7 +610,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
 
     # Subtle vertical reference gridlines inside forest plot zone
     for gx in (-10.0, -5.0):
-        ax_c.axvline(gx, color="#CBD5E1", ls=":", lw=0.5, zorder=0.5)
+        ax_c.axvline(gx, color=NC_PALETTE["border"], ls=":", lw=0.5, zorder=0.5)
 
     # Zero line and +5 pp practical threshold line
     ax_c.axvline(0.0, color=INK_CHARCOAL, lw=0.9, zorder=2)
@@ -517,7 +619,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
     ax_c.axvline(x_plot_max, color=CARD_BORDER, lw=0.65, zorder=1.5)
 
     # Horizontal dotted group divider between Pairwise (E1-E4) and Multi-paradigm (E5-E6)
-    ax_c.axhline(divider_y, color="#9FB3C8", ls=":", lw=0.75, zorder=1.5)
+    ax_c.axhline(divider_y, color=NC_PALETTE["tier2"], ls=":", lw=0.75, zorder=1.5)
 
     # Clean white-backed pill label for +5 pp threshold, placed in the open
     # E2/E3 row gap inside the warm band (clear of all bars, spine and table)
@@ -525,7 +627,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
         5.18,
         3.70,
         "+5 pp",
-        fontsize=6.0,
+        fontsize=6.9,
         fontweight="bold",
         color=THRESHOLD_VERMILION,
         ha="left",
@@ -689,7 +791,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
     n_tot = len(e_rows)
     max_p_ns = max(r["p_holm"] for r in e_rows)
     min_p_wild_esm2 = min(r["p_wild"] for r in e_rows if "ESM-2" in r["members"])
-    mstar_dpp = dict(single_sorted)[mstar_display]
+    mstar_dpp = dict(full_rows)[mstar_display]
     loco_delta_pp = (loco_mean - mstar_dpp) * 100.0
 
     card_txt = (
@@ -704,7 +806,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
         transform=ax_c.transAxes,
         ha="center",
         va="bottom",
-        fontsize=6.4,
+        fontsize=6.9,
         color=INK_CHARCOAL,
         linespacing=1.22,
         bbox=dict(boxstyle="round,pad=0.22", fc="white", ec=CARD_BORDER, lw=0.75, alpha=0.97),
@@ -723,20 +825,28 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Generate polished Nature Communications Fig. 4 v4 (Four-paradigm extension)."
+        description="Generate polished Nature Communications Fig. 4 v4 (Six-paradigm extension)."
+    )
+    repo = get_repo_root(Path(__file__))
+    parser.add_argument(
+        "--stats",
+        default=None,
+        help="Clean six-paradigm stats JSON (default: results/v10_clean_six_paradigm_fusion_stats.json).",
     )
     parser.add_argument(
         "--results-dir",
-        default="/working_dir/c_0b5cabd450d74699/workspace_29/05_results",
-        help="Directory containing four_paradigm_stats.json and random_plate_14.json.",
+        default=None,
+        help="Directory containing four_paradigm_stats.json and random_plate_14.json (default: results/).",
     )
     parser.add_argument(
         "--out",
-        default="/working_dir/c_0b5cabd450d74699/artifacts/file_generation/ttl=63d/output/09_four_paradigm_v4",
+        default="figures/final/09_four_paradigm",
         help="Output path stem without extension.",
     )
     args = parser.parse_args()
-    build_figure(Path(args.results_dir), Path(args.out))
+    stats_path = Path(args.stats) if args.stats else repo / "results" / "v10_clean_six_paradigm_fusion_stats.json"
+    results_dir = Path(args.results_dir) if args.results_dir else repo / "results"
+    build_figure(stats_path, results_dir, Path(args.out))
 
 
 if __name__ == "__main__":

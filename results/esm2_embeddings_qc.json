@@ -1,0 +1,222 @@
+{
+  "model": "data/models/esm2_t33_650M_UR50D.pt",
+  "bf16": true,
+  "genes": {
+    "VKORC1": {
+      "gene": "VKORC1",
+      "L": 163,
+      "n_variants": 727,
+      "n_skipped": 0,
+      "peak_vram_gb": 2.79,
+      "seconds": 15.9,
+      "n_nonfinite": 0
+    },
+    "NUDT15": {
+      "gene": "NUDT15",
+      "L": 164,
+      "n_variants": 2844,
+      "n_skipped": 0,
+      "peak_vram_gb": 2.791,
+      "seconds": 39.3,
+      "n_nonfinite": 0
+    },
+    "KRAS": {
+      "gene": "KRAS",
+      "L": 188,
+      "n_variants": 3511,
+      "n_skipped": 0,
+      "peak_vram_gb": 2.814,
+      "seconds": 52.8,
+      "n_nonfinite": 0
+    },
+    "MRAS": {
+      "gene": "MRAS",
+      "L": 208,
+      "n_variants": 3839,
+      "n_skipped": 2,
+      "peak_vram_gb": 2.843,
+      "seconds": 67.9,
+      "n_nonfinite": 0
+    },
+    "GRB2": {
+      "gene": "GRB2",
+      "L": 217,
+      "n_variants": 4070,
+      "n_skipped": 2,
+      "peak_vram_gb": 2.859,
+      "seconds": 74.7,
+      "n_nonfinite": 0
+    },
+    "MAP2K1": {
+      "gene": "MAP2K1",
+      "L": 393,
+      "n_variants": 7118,
+      "n_skipped": 1,
+      "peak_vram_gb": 2.952,
+      "seconds": 273.0,
+      "n_nonfinite": 0
+    },
+    "MAP2K2": {
+      "gene": "MAP2K2",
+      "L": 400,
+      "n_variants": 7328,
+      "n_skipped": 1,
+      "peak_vram_gb": 2.962,
+      "seconds": 284.5,
+      "n_nonfinite": 0
+    },
+    "PTEN": {
+      "gene": "PTEN",
+      "L": 403,
+      "n_variants": 3927,
+      "n_skipped": 0,
+      "peak_vram_gb": 2.966,
+      "seconds": 155.0,
+      "n_nonfinite": 0
+    },
+    "GCK": {
+      "gene": "GCK",
+      "L": 465,
+      "n_variants": 8255,
+      "n_skipped": 0,
+      "peak_vram_gb": 3.064,
+      "seconds": 399.5,
+      "n_nonfinite": 0
+    },
+    "PRKN": {
+      "gene": "PRKN",
+      "L": 465,
+      "n_variants": 8747,
+      "n_skipped": 0,
+      "peak_vram_gb": 3.064,
+      "seconds": 419.7,
+      "n_nonfinite": 0
+    },
+    "CYP2C9": {
+      "gene": "CYP2C9",
+      "L": 490,
+      "n_variants": 4421,
+      "n_skipped": 0,
+      "peak_vram_gb": 3.106,
+      "seconds": 222.2,
+      "n_nonfinite": 0
+    },
+    "G6PD": {
+      "gene": "G6PD",
+      "L": 515,
+      "n_variants": 8217,
+      "n_skipped": 0,
+      "peak_vram_gb": 2.898,
+      "seconds": 448.3,
+      "n_nonfinite": 0
+    },
+    "PTPN11": {
+      "gene": "PTPN11",
+      "L": 593,
+      "n_variants": 10440,
+      "n_skipped": 2,
+      "peak_vram_gb": 2.975,
+      "seconds": 688.5,
+      "n_nonfinite": 0
+    },
+    "ARAF": {
+      "gene": "ARAF",
+      "L": 606,
+      "n_variants": 4999,
+      "n_skipped": 1,
+      "peak_vram_gb": 2.988,
+      "seconds": 333.4,
+      "n_nonfinite": 0
+    },
+    "RAF1": {
+      "gene": "RAF1",
+      "L": 648,
+      "n_variants": 11775,
+      "n_skipped": 1,
+      "peak_vram_gb": 3.035,
+      "seconds": 857.7,
+      "n_nonfinite": 0
+    },
+    "BRAF": {
+      "gene": "BRAF",
+      "L": 766,
+      "n_variants": 12895,
+      "n_skipped": 0,
+      "peak_vram_gb": 2.914,
+      "seconds": 1190.8,
+      "n_nonfinite": 0
+    },
+    "KSR1": {
+      "gene": "KSR1",
+      "L": 923,
+      "n_variants": 12830,
+      "n_skipped": 0,
+      "peak_vram_gb": 3.029,
+      "seconds": 1577.0,
+      "n_nonfinite": 0
+    },
+    "KSR2": {
+      "gene": "KSR2",
+      "L": 950,
+      "n_variants": 8645,
+      "n_skipped": 1,
+      "peak_vram_gb": 3.051,
+      "seconds": 1090.5,
+      "n_nonfinite": 0
+    },
+    "RET": {
+      "gene": "RET",
+      "L": 1114,
+      "n_variants": 8548,
+      "n_skipped": 1,
+      "peak_vram_gb": 3.112,
+      "seconds": 1208.2,
+      "n_nonfinite": 0
+    },
+    "EGFR": {
+      "gene": "EGFR",
+      "L": 1210,
+      "n_variants": 8468,
+      "n_skipped": 1,
+      "peak_vram_gb": 3.112,
+      "seconds": 1242.5,
+      "n_nonfinite": 0
+    },
+    "ERBB2": {
+      "gene": "ERBB2",
+      "L": 1255,
+      "n_variants": 8751,
+      "n_skipped": 2,
+      "peak_vram_gb": 3.112,
+      "seconds": 1270.7,
+      "n_nonfinite": 0
+    },
+    "SOS2": {
+      "gene": "SOS2",
+      "L": 1332,
+      "n_variants": 7587,
+      "n_skipped": 0,
+      "peak_vram_gb": 3.112,
+      "seconds": 1177.7,
+      "n_nonfinite": 0
+    },
+    "SOS1": {
+      "gene": "SOS1",
+      "L": 1333,
+      "n_variants": 7535,
+      "n_skipped": 0,
+      "peak_vram_gb": 3.112,
+      "seconds": 1165.2,
+      "n_nonfinite": 0
+    },
+    "MET": {
+      "gene": "MET",
+      "L": 1390,
+      "n_variants": 7530,
+      "n_skipped": 1,
+      "peak_vram_gb": 3.112,
+      "seconds": 1115.3,
+      "n_nonfinite": 0
+    }
+  }
+}

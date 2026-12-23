@@ -1,0 +1,274 @@
+{
+  "vespag_bin": "vespag",
+  "normalize": false,
+  "genes": {
+    "VKORC1": {
+      "L": 163,
+      "n_scored": 692,
+      "n_syn": 35,
+      "n_skipped": 0,
+      "missing_examples": [],
+      "n_landscape_rows": 3097,
+      "score_scale": "raw (--dont-normalize)",
+      "seconds": 20.6
+    },
+    "NUDT15": {
+      "L": 164,
+      "n_scored": 2844,
+      "n_syn": 0,
+      "n_skipped": 0,
+      "missing_examples": [],
+      "n_landscape_rows": 3116,
+      "score_scale": "raw (--dont-normalize)",
+      "seconds": 14.4
+    },
+    "KRAS": {
+      "L": 188,
+      "n_scored": 3511,
+      "n_syn": 0,
+      "n_skipped": 0,
+      "missing_examples": [],
+      "n_landscape_rows": 3572,
+      "score_scale": "raw (--dont-normalize)",
+      "seconds": 12.4
+    },
+    "MRAS": {
+      "L": 208,
+      "n_scored": 3839,
+      "n_syn": 0,
+      "n_skipped": 2,
+      "missing_examples": [
+        "G258N",
+        "S727K"
+      ],
+      "n_landscape_rows": 3952,
+      "score_scale": "raw (--dont-normalize)",
+      "seconds": 12.0
+    },
+    "GRB2": {
+      "L": 217,
+      "n_scored": 4070,
+      "n_syn": 0,
+      "n_skipped": 2,
+      "missing_examples": [
+        "G258E",
+        "G258N"
+      ],
+      "n_landscape_rows": 4123,
+      "score_scale": "raw (--dont-normalize)",
+      "seconds": 10.1
+    },
+    "MAP2K1": {
+      "L": 393,
+      "n_scored": 7118,
+      "n_syn": 0,
+      "n_skipped": 1,
+      "missing_examples": [
+        "P367N"
+      ],
+      "n_landscape_rows": 7467,
+      "score_scale": "raw (--dont-normalize)",
+      "seconds": 12.5
+    },
+    "MAP2K2": {
+      "L": 400,
+      "n_scored": 7328,
+      "n_syn": 0,
+      "n_skipped": 1,
+      "missing_examples": [
+        "G258N"
+      ],
+      "n_landscape_rows": 7600,
+      "score_scale": "raw (--dont-normalize)",
+      "seconds": 13.1
+    },
+    "PTEN": {
+      "L": 403,
+      "n_scored": 3927,
+      "n_syn": 0,
+      "n_skipped": 0,
+      "missing_examples": [],
+      "n_landscape_rows": 7657,
+      "score_scale": "raw (--dont-normalize)",
+      "seconds": 10.3
+    },
+    "GCK": {
+      "L": 465,
+      "n_scored": 8255,
+      "n_syn": 0,
+      "n_skipped": 0,
+      "missing_examples": [],
+      "n_landscape_rows": 8835,
+      "score_scale": "raw (--dont-normalize)",
+      "seconds": 12.0
+    },
+    "PRKN": {
+      "L": 465,
+      "n_scored": 8747,
+      "n_syn": 0,
+      "n_skipped": 0,
+      "missing_examples": [],
+      "n_landscape_rows": 8835,
+      "score_scale": "raw (--dont-normalize)",
+      "seconds": 10.1
+    },
+    "CYP2C9": {
+      "L": 490,
+      "n_scored": 4421,
+      "n_syn": 0,
+      "n_skipped": 0,
+      "missing_examples": [],
+      "n_landscape_rows": 9310,
+      "score_scale": "raw (--dont-normalize)",
+      "seconds": 12.2
+    },
+    "G6PD": {
+      "L": 515,
+      "n_scored": 8217,
+      "n_syn": 0,
+      "n_skipped": 0,
+      "missing_examples": [],
+      "n_landscape_rows": 9785,
+      "score_scale": "raw (--dont-normalize)",
+      "seconds": 11.2
+    },
+    "PTPN11": {
+      "L": 593,
+      "n_scored": 10440,
+      "n_syn": 0,
+      "n_skipped": 2,
+      "missing_examples": [
+        "G258N",
+        "S727K"
+      ],
+      "n_landscape_rows": 11267,
+      "score_scale": "raw (--dont-normalize)",
+      "seconds": 8.8
+    },
+    "ARAF": {
+      "L": 606,
+      "n_scored": 4999,
+      "n_syn": 0,
+      "n_skipped": 1,
+      "missing_examples": [
+        "S727K"
+      ],
+      "n_landscape_rows": 11514,
+      "score_scale": "raw (--dont-normalize)",
+      "seconds": 12.3
+    },
+    "RAF1": {
+      "L": 648,
+      "n_scored": 11775,
+      "n_syn": 0,
+      "n_skipped": 1,
+      "missing_examples": [
+        "K601D"
+      ],
+      "n_landscape_rows": 12312,
+      "score_scale": "raw (--dont-normalize)",
+      "seconds": 12.5
+    },
+    "BRAF": {
+      "L": 766,
+      "n_scored": 12895,
+      "n_syn": 0,
+      "n_skipped": 0,
+      "missing_examples": [],
+      "n_landscape_rows": 14554,
+      "score_scale": "raw (--dont-normalize)",
+      "seconds": 9.5
+    },
+    "KSR1": {
+      "L": 923,
+      "n_scored": 12830,
+      "n_syn": 0,
+      "n_skipped": 0,
+      "missing_examples": [],
+      "n_landscape_rows": 17537,
+      "score_scale": "raw (--dont-normalize)",
+      "seconds": 13.2
+    },
+    "KSR2": {
+      "L": 950,
+      "n_scored": 8645,
+      "n_syn": 0,
+      "n_skipped": 1,
+      "missing_examples": [
+        "G258N"
+      ],
+      "n_landscape_rows": 18050,
+      "score_scale": "raw (--dont-normalize)",
+      "seconds": 10.5
+    },
+    "RET": {
+      "L": 1114,
+      "n_scored": 8548,
+      "n_syn": 0,
+      "n_skipped": 1,
+      "missing_examples": [
+        "G258N"
+      ],
+      "n_landscape_rows": 21166,
+      "score_scale": "raw (--dont-normalize)",
+      "seconds": 12.7
+    },
+    "EGFR": {
+      "L": 1210,
+      "n_scored": 8468,
+      "n_syn": 0,
+      "n_skipped": 1,
+      "missing_examples": [
+        "P367N"
+      ],
+      "n_landscape_rows": 22990,
+      "score_scale": "raw (--dont-normalize)",
+      "seconds": 12.5
+    },
+    "ERBB2": {
+      "L": 1255,
+      "n_scored": 8751,
+      "n_syn": 0,
+      "n_skipped": 2,
+      "missing_examples": [
+        "G258N",
+        "P367N"
+      ],
+      "n_landscape_rows": 23845,
+      "score_scale": "raw (--dont-normalize)",
+      "seconds": 9.6
+    },
+    "SOS2": {
+      "L": 1332,
+      "n_scored": 7587,
+      "n_syn": 0,
+      "n_skipped": 0,
+      "missing_examples": [],
+      "n_landscape_rows": 25308,
+      "score_scale": "raw (--dont-normalize)",
+      "seconds": 13.1
+    },
+    "SOS1": {
+      "L": 1333,
+      "n_scored": 7535,
+      "n_syn": 0,
+      "n_skipped": 0,
+      "missing_examples": [],
+      "n_landscape_rows": 25327,
+      "score_scale": "raw (--dont-normalize)",
+      "seconds": 12.2
+    },
+    "MET": {
+      "L": 1390,
+      "n_scored": 7530,
+      "n_syn": 0,
+      "n_skipped": 1,
+      "missing_examples": [
+        "G258N"
+      ],
+      "n_landscape_rows": 26410,
+      "score_scale": "raw (--dont-normalize)",
+      "seconds": 13.9
+    }
+  }
+}

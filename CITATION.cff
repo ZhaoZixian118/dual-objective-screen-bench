@@ -17,12 +17,16 @@ keywords:
   - deep mutational scanning
   - model combination
   - ESM-2
+  - ESM-C
+  - GEMME
+  - VespaG
+  - FoldX
   - ThermoMPNN
   - ProteinMPNN
   - SaProt
   - ESM-IF1
 abstract: >-
   Code, preregistered protocols, and curated 24-protein paired abundance-activity
-  benchmark (173,005 single substitutions; 865,025 scores across five predictors
-  spanning four modeling paradigms) evaluating training-free model combination
-  for small-budget (B = 12-96) dual-objective protein screening.
+  benchmark (173,005 single substitutions; 1,412,308 paired variant–model scores
+  across nine predictors spanning six modeling paradigms) evaluating training-free
+  model combination for small-budget (B = 12-96) dual-objective protein screening.

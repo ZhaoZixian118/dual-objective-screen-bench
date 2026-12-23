@@ -20,8 +20,8 @@ Publication-grade refinement matching 02_benchmark.png & figS5_multiverse_hv_v2.
 
 Usage:
     python3 plot_fig7_nc_v4.py \
-        --results-dir /working_dir/c_0b5cabd450d74699/workspace_29/05_results \
-        --out /working_dir/c_0b5cabd450d74699/artifacts/file_generation/ttl=63d/output/07_risk_return_v4
+        --results-dir results \
+        --out figures/final/07_risk_return_v4
 """
 
 from __future__ import annotations
@@ -45,7 +45,7 @@ from matplotlib.lines import Line2D
 _SCRIPT_DIR = Path(__file__).resolve().parent
 _CANDIDATE_STYLE_DIRS = [
     _SCRIPT_DIR,
-    Path("/working_dir/c_0b5cabd450d74699/workspace_29/04_code/code/plotting"),
+    Path("code/plotting"),
 ]
 for _d in _CANDIDATE_STYLE_DIRS:
     if (_d / "nature_style.py").is_file() and str(_d) not in sys.path:
@@ -111,7 +111,7 @@ def _resolve_results_dir(repo: Optional[Path], results_dir: Optional[Path]) -> P
         candidates.extend([
             default_root / "05_results",
             default_root / "results",
-            Path("/working_dir/c_0b5cabd450d74699/workspace_29/05_results"),
+            Path("results"),
         ])
 
     for cand in candidates:
@@ -827,7 +827,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Generate Nature Communications Fig. 7 (v4).")
     parser.add_argument(
         "--out",
-        default="/working_dir/c_0b5cabd450d74699/artifacts/file_generation/ttl=63d/output/07_risk_return_v4",
+        default="figures/final/07_risk_return_v4",
         help="Output path stem (without extension).",
     )
     parser.add_argument(

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Figure 10: biophysical mechanism and first-round decision framework (vector).
 
-Recreates the Gemini schematic with verified numbers and corrected typography
+Recreates the framework schematic with verified numbers and corrected typography
 (C-alpha, x10^-7 / x10^-4 superscripts, multiplication sign).
 """
 from pathlib import Path

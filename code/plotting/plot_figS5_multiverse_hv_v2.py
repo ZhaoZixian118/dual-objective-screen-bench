@@ -4,7 +4,7 @@
 Visual DNA aligned with Nature Communications `02_benchmark.png`:
   - 183.0 mm double-column width, >= 6.9 pt DejaVu Sans, Type 42 vector PDF, 300 dpi PNG + graycheck
   - Soft tinted background washes, left hierarchical square brackets, rounded white stat cards
-  - Zero hardcoded numbers: all values loaded live from results/*.json (SHP2 aggregate-only)
+  - Zero hardcoded numbers: all values loaded live from 05_results/*.json (SHP2 aggregate-only)
 
 Usage:
     python3 plot_figS5_multiverse_hv_v2.py \
@@ -27,7 +27,7 @@ from matplotlib.transforms import blended_transform_factory
 import numpy as np
 
 _HERE = Path(__file__).resolve().parent
-for cand in [_HERE, Path("_HERE")]:
+for cand in [_HERE, Path("code/plotting")]:
     if (cand / "nature_style.py").exists() and str(cand) not in sys.path:
         sys.path.insert(0, str(cand))
         break
@@ -106,7 +106,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
                 "is_primary": True,
             },
             {
-                "label": "MMseqs2 30% (8c, P80)",
+                "label": "Platform-level (8c, P80)",
                 "c2": p8["estimate"] * 100.0,
                 "c2_ci": [x * 100.0 for x in p8["ci_t"]],
                 "c4": c4_8["estimate"] * 100.0,
@@ -283,7 +283,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
     ax_a.text(
         7.05,
         y_hdr,
-        "+5 pp bar",
+        "+5 pp threshold",
         ha="center",
         va="center",
         fontsize=6.9,
@@ -358,7 +358,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
     ax_a.set_xticks([-8, -6, -4, -2, 0, 2, 4, 6, 8])
     ax_a.tick_params(axis="x", labelsize=6.9)
     ax_a.set_xlabel(r"$\Delta$ DP-P@24 vs ESM-2 (pp, 95% $t$-CI)", fontsize=7.5, labelpad=3.5)
-    set_panel_title(ax_a, "A", "Multiverse sensitivity (14 specifications)", pad=5.0)
+    set_panel_title(ax_a, "A", "Sensitivity across 14 specifications", pad=5.0)
 
     # Dedicated bottom headroom: sleek single-line rounded stat pill ABOVE the 2-row legend
     stat_text = (
@@ -395,7 +395,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
             [0], [0],
             color=c4_col, lw=1.10, marker="D", ms=4.5,
             markerfacecolor="white", markeredgecolor=c4_col, markeredgewidth=1.05,
-            label="C4 Cascade \u2212 ESM-2 (exploratory)",
+            label="C4 filter \u2212 ESM-2 (exploratory)",
         ),
     ]
     leg_a = ax_a.legend(
@@ -453,11 +453,11 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
     s_labels = {
         "S_act": "ESM-2",
         "S_stb": "ThermoMPNN",
-        "C1": "C1 Mean-Z",
+        "C1": "C1 z-score",
         "C2": "C2 RRF",
         "C3": "C3 Pareto",
-        "C4": "C4 Cascade",
-        "C5": "C5 Weighted",
+        "C4": "C4 filter",
+        "C5": "C5 ESM-2-first",
     }
     s_colors = {
         "S_act": NC_PALETTE["esm2"],
@@ -503,10 +503,10 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
 
     # Target quadrant label (strictly centered inside open top-right green zone, clear of dashed line)
     ax_b.text(
-        15.30,
+        17.15,
         0.4735,
-        f"Joint win\n({n_joint_win} / {len(strats) - 1})",
-        ha="center",
+        f"Jointly\nsuperior\n({n_joint_win} / {len(strats) - 1})",
+        ha="right",
         va="top",
         fontsize=6.9,
         fontweight="semibold",
@@ -593,7 +593,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
     ax_b.tick_params(labelsize=6.9)
     ax_b.set_xlabel("14-cluster DP-P@24 (%)", fontsize=7.5, labelpad=3.0)
     ax_b.set_ylabel("Normalized Pareto HV (14c)", fontsize=7.5, labelpad=3.0)
-    set_panel_title(ax_b, "B", "Objective reversal (B = 24)", pad=5.0)
+    set_panel_title(ax_b, "B", "Ranking reversal (B = 24)", pad=5.0)
 
     # =========================================================================
     # PANEL C: Delta Pareto HV vs ESM-2 across budgets B = 12..96 (log2 spacing)
@@ -637,7 +637,7 @@ def build_figure(results_dir: Path, out_stem: Path) -> None:
     series_cfg = [
         ("C3", "C3 Pareto", NC_PALETTE["saprot_text"], "--", "^", +0.0014),
         ("C2", "C2 RRF",    NC_PALETTE["fusion"],      "-",  "s", -0.0016),
-        ("C4", "C4 Cascade", NC_PALETTE["tier1"],      "-.", "D",  0.0000),
+        ("C4", "C4 filter", NC_PALETTE["tier1"],      "-.", "D",  0.0000),
     ]
     for s, lbl, col, ls, mk, y_end_nudge in series_cfg:
         deltas = [

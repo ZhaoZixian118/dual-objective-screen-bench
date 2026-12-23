@@ -2,7 +2,7 @@
 """64_build_source_data.py — build release/Source_Data_NC.xlsx.
 
 Source Data for the Nature Communications submission.  One worksheet per
-main-figure panel (20 worksheets, fixed order).  Every numeric cell is read
+main-figure panel plus a README sheet (30 worksheets, fixed order).  Every numeric cell is read
 from results/*.json, results/*.csv or data/processed/*, or recomputed exactly
 as the corresponding figure script in code/ recomputes it.  No value is
 invented and no value is rounded.
@@ -71,6 +71,16 @@ SHEET_NAMES = [
     "Fig9a",
     "Fig9b",
     "Fig9c",
+    "FigS6b_Round2_MLDE",
+    "LongChain_Domain_ESMIF1",
+    "FoldX5_24Gene_Hybrid_QC",
+    "Fig4_SixParadigm_v10_Singles",
+    "Fig4_SixParadigm_v10_Fusions",
+    "FoldX5_Hybrid24_Paired",
+    "Round2_MLDE_Sensitivity",
+    "Fig4a_8x8_Spearman",
+    "Fig4c_Equiv_TOST",
+    "README",
 ]
 
 MAPK = {
@@ -175,7 +185,7 @@ def selection_geometry(gene, tier, cascades):
             for st in ("S_act", "S_stb", "C2")}
 
     order = sorted(keys, key=lambda k: -obs[k][0])
-    best, front = -1.0, set()
+    best, front = float("-inf"), set()
     for k in order:
         if obs[k][1] > best:
             front.add(k)
@@ -665,43 +675,215 @@ def fig8b():
 
 
 def fig8c():
-    paired_rows = list(csv.DictReader(open(TIER3)))
-    # Target values printed by the figure script (3 decimals) for cross-check.
-    expected = {
-        ("BglB", "activity"): [0.682, 0.072, 0.160],
-        ("BglB", "stability"): [-0.238, 0.214, 0.190],
-        ("SHP2", "activity"): [0.272, -0.080, 0.003],
-        ("SHP2", "stability"): [0.608, 0.635, 0.592],
-    }
-    rows = []
-    for dataset, readout in (("BglB", "activity"), ("BglB", "stability"),
-                             ("SHP2", "activity"), ("SHP2", "stability")):
-        sub = [r for r in paired_rows if r["dataset"] == dataset]
-        by_variant = {r["variant"]: r for r in sub}
-        kind_col = "activity_kind" if readout == "activity" else "stability_kind"
-        kind = sub[0][kind_col]
-        values = []
-        for idx, (label, key) in enumerate(MODEL3):
-            scores = {r["variant"]: float(r["score"])
-                      for r in csv.DictReader(
-                          open(SCORES / f"{key}_{dataset}.csv"))}
-            keys = [v for v in by_variant if v in scores]
-            assert len(keys) == len(sub), (dataset, key, len(keys), len(sub))
-            rho = spearmanr(
-                [scores[v] for v in keys],
-                [float(by_variant[v][readout]) for v in keys],
-            )[0]
-            values.append(rho)
-            rows.append([dataset, readout, kind, len(keys), label, rho])
-        for got, want in zip(values, expected[(dataset, readout)]):
-            assert round(got, 3) == want, (dataset, readout, got, want)
-    df = pd.DataFrame(
-        rows,
-        columns=["dataset", "readout", "readout_kind", "n_variants", "model",
-                 "spearman_rho"],
-    )
-    assert len(df) == 12, len(df)
+    """Seven-model Tier 3 aggregate rank correlations (28 long-format rows).
+
+    Reads ONLY the public aggregate summary CSV (`tier3_unified_summary.csv`);
+    never opens any SHP2 per-variant score file (CC-BY-NC-ND 4.0). SHP2 rows
+    are explicitly annotated as aggregate-only.
+    """
+    summary = RES / "aggregate" / "tier3_unified_summary.csv"
+    if not summary.is_file():
+        summary = RES / "tier3_unified_summary.csv"
+    rows = list(csv.DictReader(open(summary, newline="", encoding="utf-8")))
+    out = []
+    for r in rows:
+        note = ("aggregate-only (CC-BY-NC-ND 4.0); no per-variant SHP2 records"
+                if r["dataset"] == "SHP2" else "")
+        for readout in ("stability", "activity"):
+            out.append({
+                "dataset": r["dataset"],
+                "readout": readout,
+                "model": r["model"],
+                "n_variants": int(r["n_variants"]),
+                "spearman_rho": float(r[f"rho_{readout}"]),
+                "p_value": float(r[f"p_{readout}"]),
+                "auroc_dual_p80": float(r["auroc_dual_p80"]),
+                "redistribution_note": note,
+            })
+    df = pd.DataFrame(out)
+    assert len(df) == 28, len(df)
+    assert set(df["dataset"]) == {"BglB", "SHP2"}
+    assert len(df.groupby(["dataset", "readout", "model"])) == 28
     return df
+
+
+def figS6b_round2_mlde():
+    path = RES / "aggregate" / "round2_mlde_hsu_gp.csv"
+    if not path.is_file():
+        path = RES / "round2_mlde_hsu_gp.csv"
+    df = pd.read_csv(path)
+    assert len(df) == 162, len(df)
+    return df
+
+
+def longchain_domain_esmif1():
+    eval_p = RES / "aggregate" / "longchain_domain_eval.json"
+    diag_p = RES / "aggregate" / "longchain_calibration_diag.json"
+    if not eval_p.is_file():
+        eval_p = RES / "longchain_domain_eval.json"
+    if not diag_p.is_file():
+        diag_p = RES / "longchain_calibration_diag.json"
+    ev = jload("longchain_domain_eval.json") if eval_p == RES / "longchain_domain_eval.json" else json.loads(eval_p.read_text())
+    dg = json.loads(diag_p.read_text()) if diag_p.is_file() else {}
+    rows = []
+    for gene in ("EGFR", "ERBB2", "MET", "RET", "SOS1", "SOS2"):
+        w = ev[gene]["windowed_esmif1"]
+        d = ev[gene]["domain_esmif1"]
+        pct = dg.get(gene, {}).get("methods", {}).get("pct_dom", {})
+        rows.append({
+            "gene": gene,
+            "n_variants": int(d["n"]),
+            "windowed_rho_ab": float(w["rho_ab"]),
+            "windowed_rho_act": float(w["rho_act"]),
+            "windowed_dp_p24": float(w["dp_p24"]),
+            "windowed_zhr24": float(w["zhr24"]),
+            "domain_raw_rho_ab": float(d["rho_ab"]),
+            "domain_raw_rho_act": float(d["rho_act"]),
+            "domain_raw_dp_p24": float(d["dp_p24"]),
+            "domain_raw_zhr24": float(d["zhr24"]),
+            "domain_pct_dom_rho_ab": float(pct.get("rho_ab", float("nan"))),
+            "domain_pct_dom_rho_act": float(pct.get("rho_act", float("nan"))),
+            "domain_pct_dom_dp_p24": float(pct.get("dp_p24", float("nan"))),
+        })
+    df = pd.DataFrame(rows)
+    assert len(df) == 6, len(df)
+    return df
+
+
+def foldx5_24gene_hybrid_qc():
+    """24-gene FoldX QC: 9 Tier B + 17 tierA_hybrid targets (incl. BglB & SHP2 aggregate rows)."""
+    qc_tb_path = RES / "aggregate" / "foldx5_qc.json"
+    if not qc_tb_path.is_file():
+        qc_tb_path = RES / "foldx5_qc.json"
+    qc_ta_path = RES / "aggregate" / "foldx5_tierA_hybrid_qc.json"
+    if not qc_ta_path.is_file():
+        qc_ta_path = RES / "foldx5_tierA_hybrid_qc.json"
+    qc_tb = json.loads(qc_tb_path.read_text())
+    qc_ta = json.loads(qc_ta_path.read_text())
+    rows = []
+    for src_mode, qc in (("tierB_hybrid", qc_tb), ("tierA_hybrid", qc_ta)):
+        for gene, rec in qc.get("genes", {}).items():
+            rows.append({
+                "gene": gene,
+                "tier": rec.get("tier", ""),
+                "source_mode": src_mode,
+                "n_mut": int(rec["n_mut"]),
+                "n_syn": int(rec["n_syn"]),
+                "elapsed_s": float(rec["elapsed_s"]),
+                "sec_per_mut": float(rec["sec_per_mut"]),
+            })
+    df = pd.DataFrame(rows)
+    assert len(df) == 26, len(df)
+    assert set(df["source_mode"]) == {"tierB_hybrid", "tierA_hybrid"}
+    return df
+
+
+def _load_clean_six_stats():
+    p = RES / "v10_clean_six_paradigm_fusion_stats.json"
+    if not p.is_file():
+        raise FileNotFoundError(f"Missing clean six-paradigm stats: {p}")
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def fig4_sixparadigm_v10_singles():
+    d = _load_clean_six_stats()
+    sm = d["full_library_panel"]["single_models"]
+    rows = []
+    for model, rec in sm.items():
+        rows.append({
+            "model": model,
+            "dp_p14": float(rec["dp_p14"]),
+            "dp_p8": float(rec["dp_p8"]),
+            "dp_p24": float(rec["dp_p24"]),
+            "zhr14": float(rec["zhr14"]),
+            "is_sensitivity": bool(rec.get("is_sensitivity", False)),
+        })
+    df = pd.DataFrame(rows)
+    assert len(df) == 9, len(df)
+    return df
+
+
+def fig4_sixparadigm_v10_fusions():
+    d = _load_clean_six_stats()
+    fusions = d["full_library_panel"]["fusions"]
+    rows = []
+    for name, rec in fusions.items():
+        rows.append({
+            "strategy": name,
+            "family": rec.get("family", ""),
+            "dp_p14": float(rec["dp_p14"]),
+            "dp_p8": float(rec["dp_p8"]),
+            "dp_p24": float(rec["dp_p24"]),
+            "zhr14": float(rec["zhr14"]),
+            "delta_vs_mstar_pp": float(rec["delta_vs_mstar_pp"]),
+            "ci_lo_pp": float(rec["ci_lo_pp"]),
+            "ci_hi_pp": float(rec["ci_hi_pp"]),
+            "p_wild": float(rec["p_wild"]),
+            "weights": rec.get("weights", ""),
+            "mstar": d["full_library_panel"].get("meta", {}).get("mstar", "saprot"),
+        })
+    df = pd.DataFrame(rows)
+    assert len(df) == 61, len(df)
+    return df
+
+
+def foldx5_hybrid24_paired():
+    d = _load_clean_six_stats()
+    fx = d["foldx5_hybrid24_panel"]
+    sm = fx["single_models"]
+    pw = fx.get("pairwise_vs_refs", {})
+    rows = []
+    for model, rec in sm.items():
+        row = {
+            "model": model,
+            "dp_p14": float(rec["dp_p14"]),
+            "dp_p8": float(rec["dp_p8"]),
+            "dp_p24": float(rec["dp_p24"]),
+            "zhr14": float(rec["zhr14"]),
+        }
+        c = pw.get(f"foldx5_minus_{model}", {})
+        if model == "foldx5" or not c:
+            row.update({
+                "foldx5_minus_ref_cluster_pp": None,
+                "ci_lo_cluster_pp": None,
+                "ci_hi_cluster_pp": None,
+                "p_wild_cluster": None,
+                "foldx5_minus_ref_pergene_pp": None,
+                "ci_lo_pergene_pp": None,
+                "ci_hi_pergene_pp": None,
+                "p_wild_pergene": None,
+            })
+        else:
+            cm = c.get("cluster_mapped", {})
+            pg = c.get("per_gene", {})
+            row.update({
+                "foldx5_minus_ref_cluster_pp": float(cm.get("delta_pp", float("nan"))),
+                "ci_lo_cluster_pp": float(cm.get("ci_lo_pp", float("nan"))),
+                "ci_hi_cluster_pp": float(cm.get("ci_hi_pp", float("nan"))),
+                "p_wild_cluster": float(cm.get("p_wild", float("nan"))),
+                "foldx5_minus_ref_pergene_pp": float(pg.get("delta_pp", float("nan"))),
+                "ci_lo_pergene_pp": float(pg.get("ci_lo_pp", float("nan"))),
+                "ci_hi_pergene_pp": float(pg.get("ci_hi_pp", float("nan"))),
+                "p_wild_pergene": float(pg.get("p_wild", float("nan"))),
+            })
+        rows.append(row)
+    df = pd.DataFrame(rows, dtype=object)
+    assert len(df) == 9, len(df)
+    return df
+
+
+def round2_mlde_sensitivity():
+    frames = []
+    for key in ("mut_delta", "mean_pool"):
+        p = RES / "aggregate" / f"round2_mlde_hsu_gp_{key}.csv"
+        if not p.is_file():
+            p = RES / f"round2_mlde_hsu_gp_{key}.csv"
+        df = pd.read_csv(p)
+        df.insert(0, "embedding_key", key)
+        frames.append(df)
+    out = pd.concat(frames, ignore_index=True)
+    assert len(out) == 324, len(out)
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -781,6 +963,82 @@ def assert_finite(df, name):
                     f"{name}: non-finite value {value!r} in column {col}")
 
 
+def _load_fig4_matrix_equiv():
+    p = RES / "aggregate" / "v10_fig4_six_paradigm_matrix_and_equiv.json"
+    if not p.is_file():
+        p = RES / "v10_fig4_six_paradigm_matrix_and_equiv.json"
+    if not p.is_file():
+        raise FileNotFoundError(f"Missing 81d Fig. 4 matrix/equiv JSON: {p}")
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def fig4a_8x8_spearman():
+    """8x8 median within-protein Spearman matrix across the 24 benchmark genes (81d)."""
+    d = _load_fig4_matrix_equiv()
+    sp = d["spearman_8x8"]
+    models = list(sp["models"])
+    mat = sp["median"]
+    assert int(sp["n_genes"]) == 24, sp["n_genes"]
+    assert len(models) == 8 and len(mat) == 8, (len(models), len(mat))
+    df = pd.DataFrame(
+        [[models[i]] + [float(v) for v in mat[i]] for i in range(8)],
+        columns=["Model"] + models,
+    )
+    assert df.shape == (8, 9), df.shape
+    return df
+
+
+def fig4c_equiv_tost():
+    """Cluster-14 non-superiority, non-inferiority & TOST p-values (Holm) vs. M* (81d)."""
+    d = _load_fig4_matrix_equiv()
+    rows = []
+    for rec in d["equivalence_cluster14"]:
+        row = {
+            "strategy": rec["strategy"],
+            "est_pp": float(rec["est_pp"]),
+            "se_pp": float(rec["se_pp"]),
+        }
+        for mk in ("pm_2pp", "pm_3pp", "pm_5pp"):
+            m = rec["margins"][mk]
+            row[f"{mk}_p_ns_holm"] = float(m["p_ns_holm"])
+            row[f"{mk}_p_ni_holm"] = float(m["p_ni_holm"])
+            row[f"{mk}_p_tost_holm"] = float(m["p_tost_holm"])
+        rows.append(row)
+    df = pd.DataFrame(rows)
+    assert df.shape == (8, 12), df.shape
+    return df
+
+
+def readme():
+    """Short README sheet documenting key names and privacy boundaries."""
+    rows = [
+        ("Item", "Description"),
+        (
+            "Workbook",
+            "Source Data for 'Goal-Matched Single Models Guide Small-Budget "
+            "Dual-Objective Protein Screening'.",
+        ),
+        (
+            "Sheet numbering",
+            "Fig9c uses the preregistered E1-E6 rule labels. Fig4c_Equiv_TOST "
+            "uses exploratory six-paradigm strategy keys RRF_E2_saprot_thermo and "
+            "RRF_E3_saprot_mpnn; these exploratory keys are not the preregistered "
+            "E1-E6 numbering.",
+        ),
+        (
+            "FoldX 5.1",
+            "Evaluated on the paired 24-gene hybrid subsample (N=28,268) using "
+            "full-library P80 cutoffs; excluded from full-library ranking.",
+        ),
+        (
+            "Privacy",
+            "SHP2 (CC-BY-NC-ND 4.0) per-variant data and scores are not redistributed; "
+            "only aggregate statistics are reported.",
+        ),
+    ]
+    return pd.DataFrame(rows[1:], columns=list(rows[0]))
+
+
 def build_all():
     cascades = load_cascades()
 
@@ -820,6 +1078,16 @@ def build_all():
         ("Fig9a", fig9a()),
         ("Fig9b", fig9b()),
         ("Fig9c", fig9c()),
+        ("FigS6b_Round2_MLDE", figS6b_round2_mlde()),
+        ("LongChain_Domain_ESMIF1", longchain_domain_esmif1()),
+        ("FoldX5_24Gene_Hybrid_QC", foldx5_24gene_hybrid_qc()),
+        ("Fig4_SixParadigm_v10_Singles", fig4_sixparadigm_v10_singles()),
+        ("Fig4_SixParadigm_v10_Fusions", fig4_sixparadigm_v10_fusions()),
+        ("FoldX5_Hybrid24_Paired", foldx5_hybrid24_paired()),
+        ("Round2_MLDE_Sensitivity", round2_mlde_sensitivity()),
+        ("Fig4a_8x8_Spearman", fig4a_8x8_spearman()),
+        ("Fig4c_Equiv_TOST", fig4c_equiv_tost()),
+        ("README", readme()),
     ]
     assert [n for n, _ in sheets] == SHEET_NAMES, [n for n, _ in sheets]
 
@@ -841,10 +1109,20 @@ def build_all():
         "Fig7b": 16,
         "Fig8a": 14,      # 10 gene rows + 3 model summaries + 1 control row
         "Fig8b": 1,       # SHP2 construct-mismatch aggregate (no per-variant rows)
-        "Fig8c": 12,
+        "Fig8c": 28,
         "Fig9a": 5,       # 5 x 5 numeric matrix plus label column
         "Fig9b": 5,
         "Fig9c": 6,
+        "FigS6b_Round2_MLDE": 162,
+        "LongChain_Domain_ESMIF1": 6,
+        "FoldX5_24Gene_Hybrid_QC": 26,
+        "Fig4_SixParadigm_v10_Singles": 9,
+        "Fig4_SixParadigm_v10_Fusions": 61,
+        "FoldX5_Hybrid24_Paired": 9,
+        "Round2_MLDE_Sensitivity": 324,
+        "Fig4a_8x8_Spearman": 8,
+        "Fig4c_Equiv_TOST": 8,
+        "README": 4,
     }
     for name, df in sheets:
         assert len(df) == expected_rows[name], (name, len(df),
@@ -864,6 +1142,11 @@ def write_workbook(sheets):
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with pd.ExcelWriter(OUT, engine="openpyxl") as writer:
+        writer.book.properties.title = (
+            "Goal-Matched Single Models Guide Small-Budget Dual-Objective "
+            "Protein Screening - Source Data"
+        )
+        writer.book.properties.creator = "Zixian Zhao"
         for name, df in sheets:
             df.to_excel(writer, sheet_name=name, index=False)
             ws = writer.sheets[name]
@@ -876,7 +1159,17 @@ def write_workbook(sheets):
 def validate_workbook():
     import openpyxl
 
-    wb = openpyxl.load_workbook(OUT, data_only=True)
+    wb = None
+    try:
+        wb = openpyxl.load_workbook(OUT, data_only=True)
+        _validate_workbook_open(wb)
+        return {ws.title: (ws.max_row, ws.max_column) for ws in wb.worksheets}
+    finally:
+        if wb is not None:
+            wb.close()
+
+
+def _validate_workbook_open(wb):
     assert wb.sheetnames == SHEET_NAMES, wb.sheetnames
 
     for ws in wb.worksheets:
@@ -891,6 +1184,28 @@ def validate_workbook():
                 if isinstance(value, (int, float)):
                     assert math.isfinite(float(value)), (
                         ws.title, cell.coordinate, value)
+
+    # Privacy guard: Fig8b/Fig8c must contain ZERO variant identifiers (K12R etc.),
+    # ensuring no SHP2 per-variant record leaked into Source Data.
+    import re
+    variant_re = re.compile(r"\b[ACDEFGHIKLMNPQRSTVWY]\d{1,4}[ACDEFGHIKLMNPQRSTVWY]\b")
+    private_scan_sheets = (
+        "Fig8b", "Fig8c", "FoldX5_24Gene_Hybrid_QC", "Fig4_SixParadigm_v10_Singles",
+        "Fig4_SixParadigm_v10_Fusions", "FoldX5_Hybrid24_Paired", "Round2_MLDE_Sensitivity",
+        "Fig4a_8x8_Spearman", "Fig4c_Equiv_TOST",
+    )
+    for sheet in private_scan_sheets:
+        for row in wb[sheet].iter_rows(values_only=True):
+            for cell in row:
+                if isinstance(cell, str):
+                    m = variant_re.search(cell)
+                    assert m is None, (sheet, "variant-like token in Source Data:", cell)
+    # Hard assertion: no Phase-2 placeholder may remain anywhere in the workbook.
+    for ws in wb.worksheets:
+        for row in ws.iter_rows(values_only=True):
+            for cell in row:
+                if isinstance(cell, str):
+                    assert "PENDING_PHASE2" not in cell, (ws.title, cell)
 
     # Fig2 per-protein counts must sum to the benchmark total.
     ws = wb["Fig2"]
@@ -912,23 +1227,30 @@ def validate_workbook():
     ws = wb["Fig3b"]
     assert ws.max_row == 4 and ws.max_column == 4, (ws.max_row, ws.max_column)
 
-    return wb
+    # README sheet must document the exploratory vs preregistered key naming.
+    readme_text = " ".join(
+        str(v) for row in wb["README"].iter_rows(values_only=True)
+        for v in row if v is not None
+    )
+    assert "RRF_E2_saprot_thermo" in readme_text, readme_text
+    assert "RRF_E3_saprot_mpnn" in readme_text, readme_text
+    assert "E1-E6" in readme_text, readme_text
 
 
 def main():
     ensure_openpyxl()
     sheets = build_all()
     write_workbook(sheets)
-    wb = validate_workbook()
+    dims = validate_workbook()
 
     print("\nSource Data sheet summary (name, data rows, columns):")
     for name, df in sheets:
-        ws = wb[name]
+        rows, cols = dims[name]
         print(f"  {name:12s}  {len(df):6d}  {len(df.columns):2d}"
-              f"   [worksheet {ws.max_row} x {ws.max_column}]")
+              f"   [worksheet {rows} x {cols}]")
     size = OUT.stat().st_size
     print(f"\nwrote {OUT} ({size:,} bytes, {size / 1024 / 1024:.2f} MiB)")
-    print(f"sheets: {len(wb.sheetnames)}")
+    print(f"sheets: {len(dims)}")
 
     # Mirror the workbook for ACS submissions (no _NC suffix) and verify.
     acs_out = OUT.with_name("Source_Data.xlsx")

@@ -1,0 +1,98 @@
+{
+  "generated_by": "code/74_score_tier3_saprot_esmif1.py",
+  "cc_by_nc_nd_notice": "SHP2 statistics are aggregate-only; no per-variant records or scores are stored here.",
+  "datasets": {
+    "BglB": {
+      "n_observed": 78,
+      "n_dual_p80": 2,
+      "models": {
+        "esm2_650m": {
+          "n": 78,
+          "rho_stability": -0.2382,
+          "p_stability": 0.03576,
+          "rho_activity": 0.6819,
+          "p_activity": 6.27e-12,
+          "auroc_dual_p80": 0.5395
+        },
+        "mpnn": {
+          "n": 78,
+          "rho_stability": 0.2144,
+          "p_stability": 0.05948,
+          "rho_activity": 0.072,
+          "p_activity": 0.5313,
+          "auroc_dual_p80": 0.8289
+        },
+        "thermompnn": {
+          "n": 78,
+          "rho_stability": 0.1901,
+          "p_stability": 0.09542,
+          "rho_activity": 0.1605,
+          "p_activity": 0.1605,
+          "auroc_dual_p80": 0.7961
+        },
+        "saprot_650m": {
+          "n": 78,
+          "rho_stability": -0.1616,
+          "p_stability": 0.1575,
+          "rho_activity": 0.6891,
+          "p_activity": 3.053e-12,
+          "auroc_dual_p80": 0.6053
+        },
+        "esmif1": {
+          "n": 78,
+          "rho_stability": -0.1124,
+          "p_stability": 0.3274,
+          "rho_activity": 0.5889,
+          "p_activity": 1.42e-08,
+          "auroc_dual_p80": 0.5921
+        }
+      }
+    },
+    "SHP2": {
+      "n_observed": 87,
+      "n_dual_p80": 2,
+      "models": {
+        "esm2_650m": {
+          "n": 87,
+          "rho_stability": 0.6079,
+          "p_stability": 4.261e-10,
+          "rho_activity": 0.2721,
+          "p_activity": 0.01078,
+          "auroc_dual_p80": 0.7706
+        },
+        "mpnn": {
+          "n": 87,
+          "rho_stability": 0.6345,
+          "p_stability": 4.134e-11,
+          "rho_activity": -0.0802,
+          "p_activity": 0.4601,
+          "auroc_dual_p80": 0.3882
+        },
+        "thermompnn": {
+          "n": 87,
+          "rho_stability": 0.5925,
+          "p_stability": 1.493e-09,
+          "rho_activity": 0.0035,
+          "p_activity": 0.9746,
+          "auroc_dual_p80": 0.4471
+        },
+        "saprot_650m": {
+          "n": 87,
+          "rho_stability": 0.5774,
+          "p_stability": 4.773e-09,
+          "rho_activity": -0.0126,
+          "p_activity": 0.9076,
+          "auroc_dual_p80": 0.6176
+        },
+        "esmif1": {
+          "n": 87,
+          "rho_stability": 0.6786,
+          "p_stability": 5.124e-13,
+          "rho_activity": -0.1428,
+          "p_activity": 0.187,
+          "auroc_dual_p80": 0.6353
+        }
+      }
+    }
+  }
+}

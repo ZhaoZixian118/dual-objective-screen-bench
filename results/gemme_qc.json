@@ -1,0 +1,189 @@
+{
+  "docker_image": "gemme:local",
+  "missing_msa": [],
+  "genes": {
+    "PTEN": {
+      "gene": "PTEN",
+      "n_msa": 19058,
+      "n_scored": 3927,
+      "n_skipped": 0,
+      "seconds": 147.8
+    },
+    "NUDT15": {
+      "gene": "NUDT15",
+      "n_msa": 50000,
+      "n_scored": 2844,
+      "n_skipped": 0,
+      "seconds": 257.3
+    },
+    "PRKN": {
+      "gene": "PRKN",
+      "n_msa": 1457,
+      "n_scored": 8747,
+      "n_skipped": 0,
+      "seconds": 54.0
+    },
+    "CYP2C9": {
+      "gene": "CYP2C9",
+      "n_msa": 50000,
+      "n_scored": 4421,
+      "n_skipped": 0,
+      "seconds": 461.3
+    },
+    "ERBB2": {
+      "gene": "ERBB2",
+      "n_msa": 8311,
+      "n_scored": 8751,
+      "n_skipped": 2,
+      "seconds": 191.2
+    },
+    "GCK": {
+      "gene": "GCK",
+      "n_msa": 24177,
+      "n_scored": 8255,
+      "n_skipped": 0,
+      "seconds": 367.0
+    },
+    "GRB2": {
+      "gene": "GRB2",
+      "n_msa": 33228,
+      "n_scored": 4070,
+      "n_skipped": 2,
+      "seconds": 136.7
+    },
+    "RAF1": {
+      "gene": "RAF1",
+      "n_msa": 9685,
+      "n_scored": 11775,
+      "n_skipped": 1,
+      "seconds": 166.0
+    },
+    "KRAS": {
+      "gene": "KRAS",
+      "n_msa": 50000,
+      "n_scored": 3511,
+      "n_skipped": 0,
+      "seconds": 222.3
+    },
+    "VKORC1": {
+      "gene": "VKORC1",
+      "n_msa": 14510,
+      "n_scored": 727,
+      "n_skipped": 0,
+      "seconds": 89.0
+    },
+    "ARAF": {
+      "gene": "ARAF",
+      "n_msa": 10584,
+      "n_scored": 4999,
+      "n_skipped": 1,
+      "seconds": 356.7
+    },
+    "G6PD": {
+      "gene": "G6PD",
+      "n_msa": 17071,
+      "n_scored": 8217,
+      "n_skipped": 0,
+      "seconds": 334.8
+    },
+    "KSR1": {
+      "gene": "KSR1",
+      "n_msa": 8872,
+      "n_scored": 12830,
+      "n_skipped": 0,
+      "seconds": 499.7
+    },
+    "BRAF": {
+      "gene": "BRAF",
+      "n_msa": 13266,
+      "n_scored": 12895,
+      "n_skipped": 0,
+      "seconds": 777.5
+    },
+    "MAP2K1": {
+      "gene": "MAP2K1",
+      "n_msa": 18927,
+      "n_scored": 7118,
+      "n_skipped": 1,
+      "seconds": 393.0
+    },
+    "KSR2": {
+      "gene": "KSR2",
+      "n_msa": 10471,
+      "n_scored": 8645,
+      "n_skipped": 1,
+      "seconds": 703.8
+    },
+    "MRAS": {
+      "gene": "MRAS",
+      "n_msa": 13493,
+      "n_scored": 3839,
+      "n_skipped": 2,
+      "seconds": 141.1
+    },
+    "MAP2K2": {
+      "gene": "MAP2K2",
+      "n_msa": 18666,
+      "n_scored": 7328,
+      "n_skipped": 1,
+      "seconds": 445.8
+    },
+    "EGFR": {
+      "gene": "EGFR",
+      "n_msa": 15376,
+      "n_scored": 8468,
+      "n_skipped": 1,
+      "seconds": 1425.8
+    },
+    "PTPN11": {
+      "gene": "PTPN11",
+      "n_msa": 22567,
+      "n_scored": 10440,
+      "n_skipped": 2,
+      "seconds": 712.7
+    },
+    "SOS1": {
+      "gene": "SOS1",
+      "n_msa": 11296,
+      "n_scored": 7535,
+      "n_skipped": 0,
+      "seconds": 497.9
+    },
+    "SOS2": {
+      "gene": "SOS2",
+      "n_msa": 10083,
+      "n_scored": 7587,
+      "n_skipped": 0,
+      "seconds": 429.3
+    },
+    "MET": {
+      "gene": "MET",
+      "n_msa": 17684,
+      "n_scored": 7530,
+      "n_skipped": 1,
+      "seconds": 3033.2
+    },
+    "RET": {
+      "gene": "RET",
+      "n_msa": 20324,
+      "n_scored": 8548,
+      "n_skipped": 1,
+      "seconds": 2802.1
+    }
+  },
+  "wt_mismatch_cleanup_v10_phase2": {
+    "total_dropped": 10,
+    "per_gene_dropped": {
+      "MAP2K1": 1,
+      "MAP2K2": 1,
+      "PTPN11": 1,
+      "RAF1": 1,
+      "KSR2": 1,
+      "RET": 1,
+      "EGFR": 1,
+      "ERBB2": 2,
+      "MET": 1
+    },
+    "expected_total_skipped": 16
+  }
+}

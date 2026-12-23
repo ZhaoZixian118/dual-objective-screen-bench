@@ -1,0 +1,278 @@
+{
+  "meta": {
+    "generated_by": "code/81d_fig4_six_paradigm_matrix_and_equiv.py"
+  },
+  "spearman_8x8": {
+    "models": [
+      "esm2",
+      "esmc",
+      "saprot",
+      "gemme",
+      "vespag",
+      "mpnn",
+      "if1",
+      "thermo"
+    ],
+    "n_genes": 24,
+    "median": [
+      [
+        1.0,
+        0.8273,
+        0.8618,
+        0.7871,
+        0.8335,
+        0.5874,
+        0.5741,
+        0.5439
+      ],
+      [
+        0.8273,
+        1.0,
+        0.8929,
+        0.8052,
+        0.8019,
+        0.5793,
+        0.5877,
+        0.5234
+      ],
+      [
+        0.8618,
+        0.8929,
+        1.0,
+        0.8006,
+        0.8008,
+        0.6436,
+        0.6445,
+        0.5875
+      ],
+      [
+        0.7871,
+        0.8052,
+        0.8006,
+        1.0,
+        0.839,
+        0.5683,
+        0.5633,
+        0.5487
+      ],
+      [
+        0.8335,
+        0.8019,
+        0.8008,
+        0.839,
+        1.0,
+        0.5733,
+        0.5659,
+        0.5453
+      ],
+      [
+        0.5874,
+        0.5793,
+        0.6436,
+        0.5683,
+        0.5733,
+        1.0,
+        0.7834,
+        0.7169
+      ],
+      [
+        0.5741,
+        0.5877,
+        0.6445,
+        0.5633,
+        0.5659,
+        0.7834,
+        1.0,
+        0.6118
+      ],
+      [
+        0.5439,
+        0.5234,
+        0.5875,
+        0.5487,
+        0.5453,
+        0.7169,
+        0.6118,
+        1.0
+      ]
+    ]
+  },
+  "equivalence_cluster14": [
+    {
+      "strategy": "RRF_E1_esm2_saprot",
+      "est_pp": -2.2817,
+      "se_pp": 1.1488,
+      "margins": {
+        "pm_2pp": {
+          "p_ns_holm": 0.000775,
+          "p_ni_holm": 1.0,
+          "p_tost_holm": 1.0
+        },
+        "pm_3pp": {
+          "p_ns_holm": 1.7e-05,
+          "p_ni_holm": 0.927599,
+          "p_tost_holm": 0.927599
+        },
+        "pm_5pp": {
+          "p_ns_holm": 0.0,
+          "p_ni_holm": 0.053914,
+          "p_tost_holm": 0.053914
+        }
+      }
+    },
+    {
+      "strategy": "RRF_E2_saprot_thermo",
+      "est_pp": -3.497,
+      "se_pp": 1.7338,
+      "margins": {
+        "pm_2pp": {
+          "p_ns_holm": 0.004565,
+          "p_ni_holm": 1.0,
+          "p_tost_holm": 1.0
+        },
+        "pm_3pp": {
+          "p_ns_holm": 0.000536,
+          "p_ni_holm": 1.0,
+          "p_tost_holm": 1.0
+        },
+        "pm_5pp": {
+          "p_ns_holm": 2e-06,
+          "p_ni_holm": 0.204869,
+          "p_tost_holm": 0.204869
+        }
+      }
+    },
+    {
+      "strategy": "RRF_E3_saprot_mpnn",
+      "est_pp": -1.3393,
+      "se_pp": 1.4468,
+      "margins": {
+        "pm_2pp": {
+          "p_ns_holm": 0.041992,
+          "p_ni_holm": 1.0,
+          "p_tost_holm": 1.0
+        },
+        "pm_3pp": {
+          "p_ns_holm": 0.004803,
+          "p_ni_holm": 0.7531,
+          "p_tost_holm": 0.7531
+        },
+        "pm_5pp": {
+          "p_ns_holm": 1.8e-05,
+          "p_ni_holm": 0.039899,
+          "p_tost_holm": 0.039899
+        }
+      }
+    },
+    {
+      "strategy": "RRF_E4_saprot_if1",
+      "est_pp": -0.496,
+      "se_pp": 1.9625,
+      "margins": {
+        "pm_2pp": {
+          "p_ns_holm": 0.101714,
+          "p_ni_holm": 1.0,
+          "p_tost_holm": 1.0
+        },
+        "pm_3pp": {
+          "p_ns_holm": 0.037423,
+          "p_ni_holm": 0.706939,
+          "p_tost_holm": 0.706939
+        },
+        "pm_5pp": {
+          "p_ns_holm": 0.002551,
+          "p_ni_holm": 0.054328,
+          "p_tost_holm": 0.054328
+        }
+      }
+    },
+    {
+      "strategy": "RRF_E5_4m",
+      "est_pp": -1.1905,
+      "se_pp": 1.8847,
+      "margins": {
+        "pm_2pp": {
+          "p_ns_holm": 0.090485,
+          "p_ni_holm": 1.0,
+          "p_tost_holm": 1.0
+        },
+        "pm_3pp": {
+          "p_ns_holm": 0.026187,
+          "p_ni_holm": 0.842513,
+          "p_tost_holm": 0.842513
+        },
+        "pm_5pp": {
+          "p_ns_holm": 0.001021,
+          "p_ni_holm": 0.070107,
+          "p_tost_holm": 0.070107
+        }
+      }
+    },
+    {
+      "strategy": "RRF_E6_5m",
+      "est_pp": -1.9345,
+      "se_pp": 1.4544,
+      "margins": {
+        "pm_2pp": {
+          "p_ns_holm": 0.017064,
+          "p_ni_holm": 1.0,
+          "p_tost_holm": 1.0
+        },
+        "pm_3pp": {
+          "p_ns_holm": 0.00173,
+          "p_ni_holm": 0.927599,
+          "p_tost_holm": 0.927599
+        },
+        "pm_5pp": {
+          "p_ns_holm": 4e-06,
+          "p_ni_holm": 0.070107,
+          "p_tost_holm": 0.070107
+        }
+      }
+    },
+    {
+      "strategy": "RRF_E7_5p_fulllib",
+      "est_pp": -3.1002,
+      "se_pp": 1.4985,
+      "margins": {
+        "pm_2pp": {
+          "p_ns_holm": 0.002328,
+          "p_ni_holm": 1.0,
+          "p_tost_holm": 1.0
+        },
+        "pm_3pp": {
+          "p_ns_holm": 0.000164,
+          "p_ni_holm": 1.0,
+          "p_tost_holm": 1.0
+        },
+        "pm_5pp": {
+          "p_ns_holm": 0.0,
+          "p_ni_holm": 0.204869,
+          "p_tost_holm": 0.204869
+        }
+      }
+    },
+    {
+      "strategy": "Veto30_saprot_thermo",
+      "est_pp": 0.3224,
+      "se_pp": 0.8821,
+      "margins": {
+        "pm_2pp": {
+          "p_ns_holm": 0.085791,
+          "p_ni_holm": 0.033873,
+          "p_tost_holm": 0.228776
+        },
+        "pm_3pp": {
+          "p_ns_holm": 0.004803,
+          "p_ni_holm": 0.000662,
+          "p_tost_holm": 0.009606
+        },
+        "pm_5pp": {
+          "p_ns_holm": 0.0,
+          "p_ni_holm": 0.0,
+          "p_tost_holm": 0.0
+        }
+      }
+    }
+  ]
+}

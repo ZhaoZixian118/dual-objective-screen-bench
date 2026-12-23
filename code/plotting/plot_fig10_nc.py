@@ -29,6 +29,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -54,7 +55,7 @@ from nature_style import (  # noqa: E402
 EDITORIAL_BLUE = NC_PALETTE["esm2"]
 EDITORIAL_AMBER = NC_PALETTE["thermo_text"]
 EDITORIAL_TEAL = NC_PALETTE["mpnn"]
-EDITORIAL_TEAL_TEXT = "#007F5C"
+EDITORIAL_TEAL_TEXT = NC_PALETTE["mpnn"]
 EDITORIAL_VERMILION = NC_PALETTE["fusion"]
 INK_CHARCOAL = NC_PALETTE["ink"]
 MUTED_TEXT = NC_PALETTE["muted"]
@@ -62,8 +63,8 @@ ROOT_BORDER = NC_PALETTE["tier1"]
 CARD_BG = NC_PALETTE["card_bg"]
 CARD_BORDER = NC_PALETTE["border"]
 CAUTION_BG = NC_PALETTE["warn_wash"]
-CAUTION_BORDER = "#E8C9B5"
-CAUTION_TEXT = "#7C2D12"
+CAUTION_BORDER = NC_PALETTE["border"]
+CAUTION_TEXT = NC_PALETTE["fusion"]
 
 
 def _embed_trimmed_illustration(
@@ -127,15 +128,32 @@ def main() -> None:
     parser.add_argument("--out", default="figures/final/10_framework")
     parser.add_argument("--acs", action="store_true",
                         help="Use ACS Table S numbering inside the figure (Table S12 / Tables S11, S13).")
+    parser.add_argument("--stats", default=None,
+                        help="Clean six-paradigm stats JSON (default: results/v10_clean_six_paradigm_fusion_stats.json).")
     args = parser.parse_args()
     tbl12 = "Table S12" if args.acs else "Supp. Table 12"
     tbl1113 = "Tables S11, S13" if args.acs else "Supp. Tables 11, 13"
+    figs6b = "Fig. S6b" if args.acs else "Supp. Fig. 6b"
 
     apply_nature_style()
     repo = get_repo_root(Path(__file__))
     asset_path = Path(args.asset_10a)
     if not asset_path.is_absolute():
         asset_path = repo / asset_path
+
+    stats_path = Path(args.stats) if args.stats else repo / "results" / "v10_clean_six_paradigm_fusion_stats.json"
+    if not stats_path.is_file():
+        raise SystemExit(f"Missing clean six-paradigm stats: {stats_path}")
+    clean = json.loads(stats_path.read_text(encoding="utf-8"))
+    fl = clean["full_library_panel"]
+    fl_sm = fl["single_models"]
+    saprot_dp14 = float(fl_sm["saprot"]["dp_p14"])
+    esm2_dp14 = float(fl_sm["esm2"]["dp_p14"])
+    fl_fusions = fl.get("fusions", {})
+    n_fus = len(fl_fusions)
+    best_fus = max(fl_fusions.values(), key=lambda v: float(v.get("dp_p14", -1.0))) if fl_fusions else {}
+    best_delta = float(best_fus.get("delta_vs_mstar_pp", 0.0))
+    best_p = float(best_fus.get("p_wild", 1.0))
 
     # 183 mm x 154 mm double-column figure (compact, balanced, aspect="equal")
     fig_h_mm = 154.0
@@ -269,7 +287,7 @@ def main() -> None:
             "title": "Maximize dual-positive yield",
             "action": "Single model matched to objective",
             "pill_bg": NC_PALETTE["esm2_tint"],
-            "metric": "DP-P@24 = 0.153 / 0.132",
+            "metric": f"DP-P@24 = {saprot_dp14:.3f} / {esm2_dp14:.3f}",
             "note": "SaProt-650M with structure;\nESM-2 when sequence-only.",
         },
         {
@@ -297,8 +315,12 @@ def main() -> None:
             "title": "Exceed training-free ceiling",
             "action": "Exploratory design or fine-tuning",
             "pill_bg": NC_PALETTE["mpnn_tint"],
-            "metric": "Needs assay labels or joint tuning",
-            "note": f"Naive top-B 5-feature linear re-ranking\ndid not surpass ESM-2 ({tbl12}).",
+            "metric": "Round-2 MLDE: n.s. vs. SaProt",
+            "note": (
+                "Round-2 MLDE (GP-EHVI, B = 96):\n"
+                f"+2.3 pp, p = 0.36 ({figs6b});\n"
+                "did not surpass zero-shot SaProt."
+            ),
         },
     ]
 
@@ -422,7 +444,7 @@ def main() -> None:
             c["metric"],
             ha="center",
             va="center",
-            fontsize=6.0,
+            fontsize=6.9,
             fontweight="bold",
             color=INK_CHARCOAL,
             zorder=4,
@@ -466,7 +488,8 @@ def main() -> None:
     ax_b.text(
         0.036,
         0.128,
-        f"Skip post hoc fusion without labels: RRF (−1.5 pp) | extended & 4-paradigm fusions ({tbl1113})",
+        f"Skip post hoc fusion without labels: best of {n_fus} strategies {best_delta:+.2f} pp vs. SaProt "
+        f"(p = {best_p:.2f}; {tbl1113})",
         ha="left",
         va="center",
         fontsize=6.9,

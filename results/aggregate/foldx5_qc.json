@@ -1,0 +1,69 @@
+{
+  "mode": "tierB",
+  "workers": 6,
+  "genes": {
+    "BRAF": {
+      "tier": "B",
+      "n_mut": 1266,
+      "n_syn": 0,
+      "elapsed_s": 5141.9,
+      "sec_per_mut": 4.0615
+    },
+    "EGFR": {
+      "tier": "B",
+      "n_mut": 1327,
+      "n_syn": 0,
+      "elapsed_s": 7149.8,
+      "sec_per_mut": 5.3879
+    },
+    "ERBB2": {
+      "tier": "B",
+      "n_mut": 1282,
+      "n_syn": 0,
+      "elapsed_s": 7579.8,
+      "sec_per_mut": 5.9125
+    },
+    "KSR1": {
+      "tier": "B",
+      "n_mut": 1280,
+      "n_syn": 0,
+      "elapsed_s": 5942.9,
+      "sec_per_mut": 4.6429
+    },
+    "KSR2": {
+      "tier": "B",
+      "n_mut": 1262,
+      "n_syn": 0,
+      "elapsed_s": 6582.6,
+      "sec_per_mut": 5.216
+    },
+    "MET": {
+      "tier": "B",
+      "n_mut": 1267,
+      "n_syn": 0,
+      "elapsed_s": 8843.5,
+      "sec_per_mut": 6.9799
+    },
+    "RET": {
+      "tier": "B",
+      "n_mut": 1281,
+      "n_syn": 0,
+      "elapsed_s": 7438.5,
+      "sec_per_mut": 5.8068
+    },
+    "SOS1": {
+      "tier": "B",
+      "n_mut": 1280,
+      "n_syn": 0,
+      "elapsed_s": 8742.8,
+      "sec_per_mut": 6.8303
+    },
+    "SOS2": {
+      "tier": "B",
+      "n_mut": 1304,
+      "n_syn": 0,
+      "elapsed_s": 9110.9,
+      "sec_per_mut": 6.9869
+    }
+  }
+}

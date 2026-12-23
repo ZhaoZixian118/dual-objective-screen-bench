@@ -1,0 +1,125 @@
+{
+  "mode": "tierA_hybrid",
+  "workers": 6,
+  "genes": {
+    "CYP2C9": {
+      "tier": "A",
+      "n_mut": 1070,
+      "n_syn": 0,
+      "elapsed_s": 3697.5,
+      "sec_per_mut": 3.4556
+    },
+    "VKORC1": {
+      "tier": "A",
+      "n_mut": 692,
+      "n_syn": 35,
+      "elapsed_s": 1567.2,
+      "sec_per_mut": 2.2648
+    },
+    "NUDT15": {
+      "tier": "A",
+      "n_mut": 1130,
+      "n_syn": 0,
+      "elapsed_s": 2415.5,
+      "sec_per_mut": 2.1377
+    },
+    "PTEN": {
+      "tier": "A",
+      "n_mut": 1089,
+      "n_syn": 0,
+      "elapsed_s": 3713.1,
+      "sec_per_mut": 3.4097
+    },
+    "GCK": {
+      "tier": "A",
+      "n_mut": 1147,
+      "n_syn": 0,
+      "elapsed_s": 4046.9,
+      "sec_per_mut": 3.5283
+    },
+    "G6PD": {
+      "tier": "A",
+      "n_mut": 1180,
+      "n_syn": 0,
+      "elapsed_s": 3810.5,
+      "sec_per_mut": 3.2292
+    },
+    "PRKN": {
+      "tier": "A",
+      "n_mut": 1188,
+      "n_syn": 0,
+      "elapsed_s": 2995.8,
+      "sec_per_mut": 2.5217
+    },
+    "ARAF": {
+      "tier": "A",
+      "n_mut": 1168,
+      "n_syn": 0,
+      "elapsed_s": 3212.6,
+      "sec_per_mut": 2.7505
+    },
+    "GRB2": {
+      "tier": "A",
+      "n_mut": 1071,
+      "n_syn": 0,
+      "elapsed_s": 2279.4,
+      "sec_per_mut": 2.1283
+    },
+    "KRAS": {
+      "tier": "A",
+      "n_mut": 1114,
+      "n_syn": 0,
+      "elapsed_s": 3458.8,
+      "sec_per_mut": 3.1048
+    },
+    "MAP2K1": {
+      "tier": "A",
+      "n_mut": 1163,
+      "n_syn": 0,
+      "elapsed_s": 3543.8,
+      "sec_per_mut": 3.0471
+    },
+    "MAP2K2": {
+      "tier": "A",
+      "n_mut": 1181,
+      "n_syn": 0,
+      "elapsed_s": 3446.2,
+      "sec_per_mut": 2.918
+    },
+    "MRAS": {
+      "tier": "A",
+      "n_mut": 1101,
+      "n_syn": 0,
+      "elapsed_s": 2814.9,
+      "sec_per_mut": 2.5567
+    },
+    "PTPN11": {
+      "tier": "A",
+      "n_mut": 1155,
+      "n_syn": 0,
+      "elapsed_s": 4240.3,
+      "sec_per_mut": 3.6712
+    },
+    "RAF1": {
+      "tier": "A",
+      "n_mut": 1235,
+      "n_syn": 0,
+      "elapsed_s": 4188.5,
+      "sec_per_mut": 3.3915
+    },
+    "BglB": {
+      "tier": "A",
+      "n_mut": 78,
+      "n_syn": 0,
+      "elapsed_s": 699.5,
+      "sec_per_mut": 8.9683
+    },
+    "SHP2": {
+      "tier": "A",
+      "n_mut": 87,
+      "n_syn": 0,
+      "elapsed_s": 881.9,
+      "sec_per_mut": 10.1362
+    }
+  }
+}
